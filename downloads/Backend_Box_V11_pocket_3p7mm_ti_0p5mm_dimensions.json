@@ -1,0 +1,266 @@
+{
+  "params": {
+    "_comment": "Backend Box V11 master parameters (all dimensions in mm). Zero fillets / zero chamfers by design for clean editing in Autodesk Fusion.",
+    "label": "V11",
+    "placement": "pocket",
+    "pocket_depth": 3.7,
+    "wall_thickness": 0.5,
+    "side_clearance": 0.75,
+    "z_clearance": 0.5,
+    "cable_end_margin": 0.75,
+    "probe_end_margin": 2.5,
+    "stack": {
+      "x_half": 11.32,
+      "y0": -23.525,
+      "y1": 23.525,
+      "y_hump": 6.492,
+      "z_hump": 0.75,
+      "z_slab": 4.45,
+      "z_top": 13.87,
+      "ldo_z0": 6.135,
+      "ldo_z1": 7.645,
+      "asic1_z0": 1.135,
+      "asic4_z1": 12.645
+    },
+    "lid": {
+      "lip_height": 1.0,
+      "lip_thick": 0.6,
+      "lip_gap": 0.15,
+      "closure_play": 0.05
+    },
+    "cable": {
+      "j3_x": 1.005,
+      "j3_y_face": -20.12,
+      "j3_z": 12.259,
+      "slot_w": 8.4,
+      "slot_h": 3.6,
+      "plug_w": 8.0,
+      "plug_t": 3.2,
+      "plug_l": 9.0,
+      "cable_od": 3.6,
+      "face_gap": 0.2
+    },
+    "probe": {
+      "mode": "slots",
+      "count": 2,
+      "center_x": 0.0,
+      "pitch": 3.2,
+      "slot_w": 1.2,
+      "slot_h": 1.2,
+      "z_offset_from_skull": 0.0
+    },
+    "straps": {
+      "enabled": [
+        "rear",
+        "mid",
+        "head"
+      ],
+      "y_rear": -18.5,
+      "y_mid": 1.5,
+      "y_head": 17.5,
+      "slot_w": 3.8,
+      "slot_h": 0.7,
+      "inside_depth": 3.2,
+      "floor_min": 0.35,
+      "head_z_offset": -0.55,
+      "guides": true,
+      "guide_wall": 0.6,
+      "guide_height": 0.9,
+      "plate_t": 0.4,
+      "plate_ring_od": 3.4,
+      "plate_pitch": 9.0,
+      "plate_hole": 1.8,
+      "plate_bar": 1.6
+    },
+    "holders": {
+      "enabled": true,
+      "gap": 0.15,
+      "slab_pad_y": [
+        -11.2,
+        -8.8
+      ],
+      "slab_pad_x_in": 9.6,
+      "hump_pad_y": [
+        15.0,
+        21.0
+      ],
+      "hump_pad_x_in": 9.2,
+      "x_rib_rear_y": [
+        -11.2,
+        -8.8
+      ],
+      "x_rib_head_y": [
+        20.2,
+        22.2
+      ],
+      "y_stop_rear_x": [
+        8.5,
+        10.5
+      ],
+      "y_stop_front_x": [
+        9.0,
+        11.0
+      ],
+      "lid_rear_post_x": [
+        8.6,
+        10.6
+      ],
+      "lid_rear_post_y": [
+        -23.0,
+        -21.0
+      ],
+      "lid_front_post_x": [
+        8.5,
+        10.5
+      ],
+      "lid_front_post_y": [
+        20.2,
+        22.6
+      ]
+    },
+    "bone": {
+      "thickness": 10.0,
+      "pocket_gap": 0.3
+    }
+  },
+  "placement": "pocket",
+  "pocket_depth_mm": 3.7,
+  "fillets": "none",
+  "tub": {
+    "solids": 1,
+    "volume_mm3": 1812.1,
+    "valid": true,
+    "bbox": [
+      -12.57,
+      -24.775,
+      -0.25,
+      12.57,
+      26.525,
+      14.37
+    ]
+  },
+  "lid": {
+    "solids": 1,
+    "volume_mm3": 802.9,
+    "valid": true,
+    "bbox": [
+      -12.57,
+      -24.775,
+      4.7,
+      12.57,
+      26.525,
+      14.87
+    ]
+  },
+  "box": {
+    "width_mm": 25.14,
+    "length_mm": 51.3,
+    "total_height_mm": 15.12,
+    "hump_height_mm": 3.7,
+    "height_above_skull_mm": 11.42,
+    "width_over_straps_mm": 42.54,
+    "plug_captured_inside_mm": 3.955,
+    "pocket_mm": {
+      "depth": 3.7,
+      "width": 25.74,
+      "length": 21.883
+    },
+    "material_mm3": 2615.0,
+    "resin_g": 3.14,
+    "titanium_g": 11.58,
+    "x_inner": 12.07,
+    "z": {
+      "hump_bottom": -0.25,
+      "hump_inner": 0.25,
+      "slab_underside": 3.45,
+      "slab_inner": 3.95,
+      "skull": 3.45,
+      "split": 14.37,
+      "top": 14.87
+    },
+    "y": {
+      "cable_end_out": -24.775,
+      "cable_end_in": -24.275,
+      "hump_out": 5.242,
+      "hump_in": 5.742,
+      "tip_in": 26.025,
+      "tip_out": 26.525
+    },
+    "cable_slot": {
+      "x": [
+        -3.195,
+        5.205
+      ],
+      "z": [
+        10.459,
+        14.059
+      ]
+    },
+    "probe_exits": {
+      "mode": "slots",
+      "count": 2,
+      "x_centers": [
+        -1.6,
+        1.6
+      ],
+      "w": 1.2,
+      "h": 1.2,
+      "z": [
+        3.45,
+        4.65
+      ]
+    },
+    "straps": [
+      {
+        "position": "rear",
+        "y_mm": -18.5,
+        "slot_z": [
+          3.8,
+          4.5
+        ],
+        "plate_z": [
+          3.8,
+          4.2
+        ],
+        "plate_above_skull_mm": 0.35
+      },
+      {
+        "position": "mid",
+        "y_mm": 1.5,
+        "slot_z": [
+          3.8,
+          4.5
+        ],
+        "plate_z": [
+          3.8,
+          4.2
+        ],
+        "plate_above_skull_mm": 0.35
+      },
+      {
+        "position": "head",
+        "y_mm": 17.5,
+        "slot_z": [
+          2.9,
+          3.6
+        ],
+        "plate_z": [
+          3.05,
+          3.45
+        ],
+        "plate_above_skull_mm": -0.4
+      }
+    ],
+    "holders": {
+      "enabled": true,
+      "gap_mm": 0.15,
+      "slab_pad_top_z": 5.985,
+      "hump_pad_top_z": 0.985,
+      "x_rib_inner_x": 11.47,
+      "rear_y_stop": -23.675,
+      "front_y_stop": 23.675,
+      "lid_rear_post_bot_z": 7.795,
+      "lid_front_post_bot_z": 12.795
+    }
+  }
+}

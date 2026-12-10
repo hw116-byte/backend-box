@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backend Box V10 · 4K enclosure</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<style>
+:root{--ink:#172a32;--mute:#53656b;--teal:#126a71;--line:#e0e6e7;--edge:#c8d3d6;--stage:#eef2f2}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:14px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--teal)}
+.layout{display:grid;grid-template-columns:400px 1fr;height:100vh}
+aside{border-right:1px solid var(--line);padding:18px 22px 34px;overflow:auto}
+.back{font-size:12px;text-decoration:none;font-weight:600}
+.kick{display:block;color:var(--teal);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 3px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 14px}
+h2{font-size:13px;color:var(--ink);margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:12px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{padding:4px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}
+ul,ol{margin:0;padding-left:18px}li{margin:4px 0}
+ul.dl{list-style:none;padding:0}ul.dl li{margin:0;padding:5px 0;border-bottom:1px solid var(--line)}ul.dl a{font-weight:600;text-decoration:none;border-bottom:1px solid #126a7166;word-break:break-all}ul.dl a:hover{border-bottom-color:var(--teal)}ul.dl span{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.view{display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;gap:5px;flex-wrap:wrap;padding:7px;border-bottom:1px solid var(--line);align-items:center}.bar span{color:var(--mute);font-size:12px;margin:0 3px}
+button{font:13px Arial,Helvetica,sans-serif;cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--edge);border-radius:3px;padding:6px 10px}button[aria-pressed=true],button:hover{border-color:var(--teal);color:var(--teal)}
+#stage{flex:1;position:relative;min-height:0;background:var(--stage)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#loading{position:absolute;top:12px;left:12px;background:#fffe;padding:8px 10px;pointer-events:none}
+.cap{padding:7px 10px;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+@media(max-width:820px){.layout{grid-template-columns:1fr;height:auto}.view{height:70vh;order:-1}aside{border-right:0}}
+</style>
+<script type="module" src="viewer.js?v=20261210-v10a"></script></head><body>
+<div class="layout">
+<aside>
+<a class="back" href="../index.html">← Backend Box V11 (current)</a>
+<span class="kick">Concept · 10 Dec 2026 · not reviewed, not made</span>
+<h1>Backend Box V10</h1><p class="sub">The 4K enclosure: a box around one head stack (FPGA-LDO board, Frontend board and four ASIC boards), fixed to the skull with four dog bone plates and filled with epoxy. Three versions of one shape; pick one with the buttons above the 3D view.</p>
+<h3 style="margin-top:0">Shown: <span id="which"></span></h3>
+<table id="size"></table>
+
+<h2>The shape</h2>
+<ul><li>A flat slab over the two large boards, with a <b>3.7 mm hump</b> under the four ASIC boards. That step is the shape of the boards themselves.</li>
+<li>One shape, used either way up: <b>hump in a pocket drilled in the skull</b>, or <b>flat side on the skull</b> with the hump under the skin.</li>
+<li>The side under the skin has the roundest edges. No sharp edge anywhere on the outside.</li>
+<li>Open on the flat side. The lid goes on that side.</li></ul>
+
+<h2>Dog bones</h2>
+<ul><li><b>Four bought 2-hole dog bones</b>, two in the middle and two at the back. Each passes through a slot in the side wall.</li>
+<li><b>The inner end is inside the box.</b> The epoxy flows through its ring and locks it.</li>
+<li>The outer end lies beside the box and takes one bone screw. It is a normal plate, so it can be bent to the skull or cut.</li>
+<li><span id="dogtxt"></span></li>
+<li>Slot 3.7 × 0.6 mm. Drawn: a 12.4 × 3.4 × 0.4 mm plate, 3.9 mm of it inside the box.</li></ul>
+
+<h2>Cable</h2>
+<ul><li><b>Up</b>: right-angle plug, the cable leaves straight up through an opening in the lid. A slit from the opening to the end lets the lid go on over the cable. Only with the flat side under the skin: on the other side a board is in the way.</li>
+<li><b>Out of the end</b>: straight plug, round opening in the end wall.</li></ul>
+
+<h2>How it goes together</h2>
+<ol><li>Lay the box flat side up. That whole side is open.</li><li id="dogstep"></li>
+<li>Plug the cable into the boards, then lower boards and cable straight in. The probe lead lies in its slot at the probe end.</li>
+<li>Seal the cable opening, the lead slot and the dog bone slots from outside with silicone.</li><li>Pour epoxy to the rim. The open side is level, so it pours in one go.</li>
+<li>Put the lid on: a rim on the lid goes inside the walls. Top up through the 2 mm hole until epoxy shows at the 1.2 mm hole.</li></ol>
+
+<h2>Clearance</h2>
+<ul><li>0.75 mm between the boards and the side walls, 0.5 mm above and below.</li><li>2.5 mm free at the probe end for the ribbons to fold down to the lead.</li><li>About 8 mm free at the cable end for the plug.</li></ul>
+
+<h2>Making it</h2>
+<ul><li>Test print in resin: 1.0 mm walls. These are the files listed first under each version.</li>
+<li>Titanium: 0.5 mm walls, same inside, 1 mm smaller outside in every direction.</li></ul>
+
+<h2>Still open</h2>
+<ul><li>Pocket depth the vets allow. Drawn: the whole hump (3.7 mm) in the pocket.</li>
+<li>Whether epoxy alone holds the dog bones well enough has not been estimated.</li>
+<li>The dog bone is not chosen. Makers do not publish hole size or bar width; the slot has 0.3 mm play for that.</li>
+<li>Assumed sizes: right-angle plug 13 × 9 mm with 4.5 mm cable, straight plug 8 × 3.2 × 9 mm with 3.6 mm cable, probe lead 3.4 × 1.8 mm, bone screws 1.5 mm. Neither cable is bought.</li>
+<li>The lowest board-to-board connector of the stack (nothing plugs into it) must be left off.</li>
+<li>Not looked at yet: heat, which epoxy, supports for printing.</li></ul>
+
+<h2>Downloads</h2>
+<h3>Everything in one file</h3><ul class="dl"><li><a href="downloads/Backend_Box_V10_3D.zip" download>Backend_Box_V10_3D.zip</a><span>All three versions, resin and titanium, with the README. Without the board stack · 5.6 MB</span></li></ul><h3>Hump in a skull pocket, cable up</h3><ul class="dl"><li><a href="downloads/Backend_Box_V10_pocket_cable_up_assembled.step" download>Backend_Box_V10_pocket_cable_up_assembled.step</a><span>Box, lid, 4 dog bones, bone screws, plug and cable, skull block; named parts. Resin walls · 1.0 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_up_tub.step" download>Backend_Box_V10_pocket_cable_up_tub.step</a><span>Box alone, 1.0 mm walls · 0.6 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_up_lid.step" download>Backend_Box_V10_pocket_cable_up_lid.step</a><span>Lid alone · 0.3 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_up_tub.stl" download>Backend_Box_V10_pocket_cable_up_tub.stl</a><span>Box for the resin print · 1.3 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_up_lid.stl" download>Backend_Box_V10_pocket_cable_up_lid.stl</a><span>Lid for the resin print · 0.7 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_up_dimensions.json" download>Backend_Box_V10_pocket_cable_up_dimensions.json</a><span>Every dimension and assumption of this version · 3 kB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_up_titanium.zip" download>Backend_Box_V10_pocket_cable_up_titanium.zip</a><span>The same five files with 0.5 mm walls, and their dimensions · 1.1 MB</span></li></ul><h3>Hump in a skull pocket, cable out of the end</h3><ul class="dl"><li><a href="downloads/Backend_Box_V10_pocket_cable_end_assembled.step" download>Backend_Box_V10_pocket_cable_end_assembled.step</a><span>Box, lid, 4 dog bones, bone screws, plug and cable, skull block; named parts. Resin walls · 1.0 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_end_tub.step" download>Backend_Box_V10_pocket_cable_end_tub.step</a><span>Box alone, 1.0 mm walls · 0.6 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_end_lid.step" download>Backend_Box_V10_pocket_cable_end_lid.step</a><span>Lid alone · 0.3 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_end_tub.stl" download>Backend_Box_V10_pocket_cable_end_tub.stl</a><span>Box for the resin print · 1.3 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_end_lid.stl" download>Backend_Box_V10_pocket_cable_end_lid.stl</a><span>Lid for the resin print · 0.6 MB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_end_dimensions.json" download>Backend_Box_V10_pocket_cable_end_dimensions.json</a><span>Every dimension and assumption of this version · 3 kB</span></li><li><a href="downloads/Backend_Box_V10_pocket_cable_end_titanium.zip" download>Backend_Box_V10_pocket_cable_end_titanium.zip</a><span>The same five files with 0.5 mm walls, and their dimensions · 1.1 MB</span></li></ul><h3>Flat side on the skull, cable out of the end</h3><ul class="dl"><li><a href="downloads/Backend_Box_V10_surface_cable_end_assembled.step" download>Backend_Box_V10_surface_cable_end_assembled.step</a><span>Box, lid, 4 dog bones, bone screws, plug and cable, skull block; named parts. Resin walls · 0.7 MB</span></li><li><a href="downloads/Backend_Box_V10_surface_cable_end_tub.step" download>Backend_Box_V10_surface_cable_end_tub.step</a><span>Box alone, 1.0 mm walls · 0.5 MB</span></li><li><a href="downloads/Backend_Box_V10_surface_cable_end_lid.step" download>Backend_Box_V10_surface_cable_end_lid.step</a><span>Lid alone · 0.2 MB</span></li><li><a href="downloads/Backend_Box_V10_surface_cable_end_tub.stl" download>Backend_Box_V10_surface_cable_end_tub.stl</a><span>Box for the resin print · 0.7 MB</span></li><li><a href="downloads/Backend_Box_V10_surface_cable_end_lid.stl" download>Backend_Box_V10_surface_cable_end_lid.stl</a><span>Lid for the resin print · 0.6 MB</span></li><li><a href="downloads/Backend_Box_V10_surface_cable_end_dimensions.json" download>Backend_Box_V10_surface_cable_end_dimensions.json</a><span>Every dimension and assumption of this version · 3 kB</span></li><li><a href="downloads/Backend_Box_V10_surface_cable_end_titanium.zip" download>Backend_Box_V10_surface_cable_end_titanium.zip</a><span>The same five files with 0.5 mm walls, and their dimensions · 0.7 MB</span></li></ul><h3>Boards</h3><ul class="dl"><li><a href="../downloads/Board_Stack_Option_A_V7.step" download>Board_Stack_Option_A_V7.step</a><span>Board stack alone, in the same position as every box file: open both and the boards sit inside · 20.1 MB</span></li></ul><ul class="dl"><li><a href="downloads/README.txt" download>README.txt</a><span>What each file is, and what is assumed</span></li></ul>
+</aside>
+<section class="view">
+<div class="bar"><span>Version</span><button data-opt="pocket-cable-up">Hump in a skull pocket · cable up</button><button data-opt="pocket-cable-end">Hump in a skull pocket · cable out of the end</button><button data-opt="surface-cable-end">Flat side on the skull · cable out of the end</button></div>
+<div class="bar"><button id="b-glass" aria-pressed="true">See-through</button><button id="b-open" aria-pressed="false">Open, on the bench</button><button id="b-stack" aria-pressed="true">Boards</button><button id="b-dogs" aria-pressed="true">Dog bones</button><button id="b-skull" aria-pressed="true">Skull</button><button id="v-iso">3D</button><button id="v-side">Side</button><button id="v-end">End</button><button id="v-top">Top</button></div>
+<div id="stage"><canvas id="c"></canvas><div id="loading">Loading…</div></div>
+<div class="cap">Drag to rotate · scroll to zoom<span class="key" style="background:#b9c3cc"></span>box<span class="key" style="background:#5f8f96"></span>lid<span class="key" style="background:#8e8f96"></span>dog bones<span class="key" style="background:#e3d8bd"></span>skull bone, 10 mm<span class="key" style="background:#222"></span>plug and cable<span class="key" style="background:#176849"></span>boards</div>
+</section></div></body></html>
