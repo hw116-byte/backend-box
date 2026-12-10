@@ -1,6 +1,6 @@
 {
   "params": {
-    "_comment": "Backend Box V11 master parameters (all dimensions in mm). Zero fillets / zero chamfers by design for clean editing in Autodesk Fusion.",
+    "_comment": "Backend Box V11 master parameters (all dimensions in mm). Zero fillets / zero chamfers by design for clean editing in Autodesk Fusion; preserves V10 stepped silhouette + surface slope.",
     "label": "V11",
     "placement": "surface",
     "pocket_depth": 0.0,
@@ -9,6 +9,7 @@
     "z_clearance": 0.5,
     "cable_end_margin": 0.75,
     "probe_end_margin": 2.5,
+    "surface_ramp_ratio": 1.0,
     "stack": {
       "x_half": 11.32,
       "y0": -23.525,
@@ -59,13 +60,17 @@
       "y_mid": 1.5,
       "y_head": 17.5,
       "slot_w": 3.8,
-      "slot_h": 0.7,
-      "inside_depth": 3.2,
+      "slot_h": 0.8,
+      "head_slot_h": 0.6,
+      "inside_depth": 3.4,
       "floor_min": 0.5,
-      "head_z_offset": -0.55,
+      "head_z_offset": -0.5,
       "guides": true,
-      "guide_wall": 0.6,
-      "guide_height": 0.9,
+      "guide_wall": 0.5,
+      "guide_height": 0.95,
+      "pin_dia": 1.4,
+      "pin_height": 0.75,
+      "head_tunnel_wall": 0.7,
       "plate_t": 0.4,
       "plate_ring_od": 3.4,
       "plate_pitch": 9.0,
@@ -126,9 +131,10 @@
   "placement": "surface",
   "pocket_depth_mm": 0.0,
   "fillets": "none",
+  "surface_ramp_mm": 3.7,
   "tub": {
     "solids": 1,
-    "volume_mm3": 3494.3,
+    "volume_mm3": 3449.0,
     "valid": true,
     "bbox": [
       -13.07,
@@ -141,7 +147,7 @@
   },
   "lid": {
     "solids": 1,
-    "volume_mm3": 1501.6,
+    "volume_mm3": 1538.0,
     "valid": true,
     "bbox": [
       -13.07,
@@ -158,12 +164,12 @@
     "total_height_mm": 16.12,
     "hump_height_mm": 3.7,
     "height_above_skull_mm": 16.12,
-    "width_over_straps_mm": 42.54,
+    "width_over_straps_mm": 42.14,
     "plug_captured_inside_mm": 3.955,
     "pocket_mm": null,
-    "material_mm3": 4995.9,
-    "resin_g": 6.0,
-    "titanium_g": 22.13,
+    "material_mm3": 4987.0,
+    "resin_g": 5.98,
+    "titanium_g": 22.09,
     "x_inner": 12.07,
     "z": {
       "hump_bottom": -0.75,
@@ -211,39 +217,42 @@
         "position": "rear",
         "y_mm": -18.5,
         "slot_z": [
-          13.67,
+          13.57,
           14.37
         ],
         "plate_z": [
           13.97,
           14.37
         ],
+        "retention": "lid-underside pocket + \u00d81.4 mm locating pin",
         "plate_above_skull_mm": 1.0
       },
       {
         "position": "mid",
         "y_mm": 1.5,
         "slot_z": [
-          13.67,
+          13.57,
           14.37
         ],
         "plate_z": [
           13.97,
           14.37
         ],
+        "retention": "lid-underside pocket + \u00d81.4 mm locating pin",
         "plate_above_skull_mm": 1.0
       },
       {
         "position": "head",
         "y_mm": 17.5,
         "slot_z": [
-          13.67,
+          13.57,
           14.37
         ],
         "plate_z": [
           13.97,
           14.37
         ],
+        "retention": "lid-underside pocket + \u00d81.4 mm locating pin",
         "plate_above_skull_mm": 1.0
       }
     ],

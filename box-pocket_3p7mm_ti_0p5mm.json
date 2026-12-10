@@ -1,6 +1,6 @@
 {
   "params": {
-    "_comment": "Backend Box V11 master parameters (all dimensions in mm). Zero fillets / zero chamfers by design for clean editing in Autodesk Fusion.",
+    "_comment": "Backend Box V11 master parameters (all dimensions in mm). Zero fillets / zero chamfers by design for clean editing in Autodesk Fusion; preserves V10 stepped silhouette + surface slope.",
     "label": "V11",
     "placement": "pocket",
     "pocket_depth": 3.7,
@@ -9,6 +9,7 @@
     "z_clearance": 0.5,
     "cable_end_margin": 0.75,
     "probe_end_margin": 2.5,
+    "surface_ramp_ratio": 1.0,
     "stack": {
       "x_half": 11.32,
       "y0": -23.525,
@@ -59,13 +60,17 @@
       "y_mid": 1.5,
       "y_head": 17.5,
       "slot_w": 3.8,
-      "slot_h": 0.7,
-      "inside_depth": 3.2,
+      "slot_h": 0.8,
+      "head_slot_h": 0.6,
+      "inside_depth": 3.4,
       "floor_min": 0.35,
-      "head_z_offset": -0.55,
+      "head_z_offset": -0.5,
       "guides": true,
-      "guide_wall": 0.6,
-      "guide_height": 0.9,
+      "guide_wall": 0.5,
+      "guide_height": 0.95,
+      "pin_dia": 1.4,
+      "pin_height": 0.75,
+      "head_tunnel_wall": 0.7,
       "plate_t": 0.4,
       "plate_ring_od": 3.4,
       "plate_pitch": 9.0,
@@ -126,9 +131,10 @@
   "placement": "pocket",
   "pocket_depth_mm": 3.7,
   "fillets": "none",
+  "surface_ramp_mm": 0.0,
   "tub": {
     "solids": 1,
-    "volume_mm3": 1812.1,
+    "volume_mm3": 1827.3,
     "valid": true,
     "bbox": [
       -12.57,
@@ -158,16 +164,16 @@
     "total_height_mm": 15.12,
     "hump_height_mm": 3.7,
     "height_above_skull_mm": 11.42,
-    "width_over_straps_mm": 42.54,
+    "width_over_straps_mm": 42.14,
     "plug_captured_inside_mm": 3.955,
     "pocket_mm": {
       "depth": 3.7,
       "width": 25.74,
       "length": 21.883
     },
-    "material_mm3": 2615.0,
-    "resin_g": 3.14,
-    "titanium_g": 11.58,
+    "material_mm3": 2630.2,
+    "resin_g": 3.16,
+    "titanium_g": 11.65,
     "x_inner": 12.07,
     "z": {
       "hump_bottom": -0.25,
@@ -216,12 +222,13 @@
         "y_mm": -18.5,
         "slot_z": [
           3.8,
-          4.5
+          4.6
         ],
         "plate_z": [
           3.8,
           4.2
         ],
+        "retention": "closed floor pocket + \u00d81.4 mm locating pin",
         "plate_above_skull_mm": 0.35
       },
       {
@@ -229,25 +236,27 @@
         "y_mm": 1.5,
         "slot_z": [
           3.8,
-          4.5
+          4.6
         ],
         "plate_z": [
           3.8,
           4.2
         ],
+        "retention": "closed floor pocket + \u00d81.4 mm locating pin",
         "plate_above_skull_mm": 0.35
       },
       {
         "position": "head",
         "y_mm": 17.5,
         "slot_z": [
-          2.9,
-          3.6
+          2.95,
+          3.55
         ],
         "plate_z": [
           3.05,
           3.45
         ],
+        "retention": "snug 4-sided 1.6 mm wall tunnel (Gap 1)",
         "plate_above_skull_mm": -0.4
       }
     ],
