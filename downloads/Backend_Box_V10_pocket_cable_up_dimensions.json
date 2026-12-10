@@ -1,0 +1,247 @@
+{
+ "params": {
+  "label": "V10",
+  "wall": 1.0,
+  "clr": 0.75,
+  "clr_z": 0.5,
+  "stack": {
+   "x": 11.32,
+   "y0": -23.525,
+   "y1": 23.525,
+   "z_hump": 0.75,
+   "z_slab": 4.45,
+   "z1": 13.87,
+   "y_hump": 6.492
+  },
+  "gather": 2.5,
+  "end_room": 11.2,
+  "r_v": 3.5,
+  "r_step": 1.0,
+  "pocket": {
+   "r_top": 3.0,
+   "r_hump": 0.8,
+   "r_slab": 0.5,
+   "ramp": 0.0
+  },
+  "surface": {
+   "r_top": 0.0,
+   "r_hump": 2.0,
+   "r_slab": 2.5,
+   "ramp": 1.0
+  },
+  "plug": {
+   "x": 1.005,
+   "y_face": -20.12,
+   "z": 12.259,
+   "face_gap": 0.2,
+   "W": 8.0,
+   "T": 3.2,
+   "L": 9.0,
+   "od": 3.6
+  },
+  "ra": {
+   "W": 13.0,
+   "D": 9.0,
+   "below": 4.0,
+   "od": 4.5,
+   "hole_x": 14.0,
+   "hole_y": 10.0,
+   "hole_r": 2.0,
+   "hole_gap": 0.0,
+   "slit": 5.0
+  },
+  "lead": {
+   "x": 1.0,
+   "w": 3.4,
+   "h": 1.8
+  },
+  "ear": {
+   "w": 6.0,
+   "c": 3.0,
+   "t": 1.5,
+   "hole": 1.7,
+   "y_mid": 1.5,
+   "y_back": -24.5,
+   "cham": 0.5
+  },
+  "lip": {
+   "h": 1.0,
+   "t": 0.4,
+   "gap": 0.1
+  },
+  "fix": "slots",
+  "slot": {
+   "ys": [
+    -19.5,
+    1.0
+   ],
+   "inside": 2.2,
+   "play": 0.3,
+   "z_play": 0.2,
+   "floor_min": 0.5
+  },
+  "mesh": {
+   "t": null,
+   "ring_od": 3.4,
+   "hole": 1.7,
+   "bar": 1.2,
+   "c1": 2.5,
+   "pitch_x": 5.0,
+   "pitch_y": 6.0,
+   "cols": 2,
+   "rail": 1.0,
+   "end_margin": 1.0
+  },
+  "plate": {
+   "on": true,
+   "t": 0.4,
+   "ring_od": 3.4,
+   "pitch": 9.0,
+   "hole": 1.8,
+   "bar": 1.6,
+   "seat_gap": 0.1
+  },
+  "ports": {
+   "fill": 2.0,
+   "vent": 1.2,
+   "fill_xy": [
+    0.0,
+    -10.0
+   ],
+   "vent_xy": [
+    -5.0,
+    20.0
+   ]
+  },
+  "bone": {
+   "t": 10.0,
+   "gap": 0.3,
+   "pocket_depth": null
+  }
+ },
+ "placement": "pocket",
+ "cable": "up",
+ "tub": {
+  "solids": 1,
+  "volume_mm3": 2888.5,
+  "valid": true,
+  "bbox": [
+   -13.07,
+   -32.32,
+   -0.75,
+   13.07,
+   27.025,
+   11.37
+  ]
+ },
+ "lid": {
+  "solids": 1,
+  "volume_mm3": 1769.3,
+  "valid": true,
+  "bbox": [
+   -13.07,
+   -32.32,
+   4.8,
+   13.07,
+   27.025,
+   15.37
+  ]
+ },
+ "box": {
+  "height_mm": 16.12,
+  "width_mm": 26.14,
+  "length_mm": 59.345,
+  "width_over_ears_mm": null,
+  "hump_height_mm": 3.7,
+  "hump_length_mm": 22.283,
+  "height_above_skull_mm": 12.42,
+  "pocket_mm": {
+   "depth": 3.7,
+   "length": 22.883,
+   "width": 26.74
+  },
+  "material_mm3": 4657.8,
+  "titanium_g": 20.63,
+  "resin_g": 5.59,
+  "outside_radius_mm": {
+   "skin_side_edges": 4.0,
+   "slab_edges_hump_side": 1.5,
+   "upright_corners": 4.5
+  },
+  "z": {
+   "hump_bottom": -0.75,
+   "slab_underside": 2.95,
+   "skull": 2.95,
+   "split": 11.37,
+   "cavity_top": 14.37,
+   "top": 15.37
+  },
+  "y": {
+   "cable_end": -32.32,
+   "cable_end_inner": -31.32,
+   "step_outer": 4.742,
+   "step_inner": 5.742,
+   "tip_inner": 26.025,
+   "tip_end": 27.025
+  },
+  "x_inner": 12.07,
+  "cavity_corner_radius": 3.5,
+  "ears": null,
+  "cable_opening": {
+   "centre_xy": [
+    1.005,
+    -24.82
+   ],
+   "size_xy": [
+    14.0,
+    10.0
+   ]
+  },
+  "dog_bones": {
+   "plates": 4,
+   "plate_mm": [
+    12.4,
+    3.4,
+    0.4
+   ],
+   "slot_mm": [
+    3.7,
+    0.6
+   ],
+   "slot_y": [
+    -19.5,
+    1.0
+   ],
+   "plate_z": [
+    3.45,
+    3.85
+   ],
+   "plate_above_skull_mm": 0.5,
+   "length_inside_mm": 3.9,
+   "skull_holes_xy": [
+    [
+     -18.87,
+     -19.5
+    ],
+    [
+     18.87,
+     -19.5
+    ],
+    [
+     -18.87,
+     1.0
+    ],
+    [
+     18.87,
+     1.0
+    ]
+   ],
+   "width_over_dog_bones_mm": 41.14
+  },
+  "fixing_mesh": null,
+  "lead_exit_z": [
+   2.95,
+   4.75
+  ]
+ }
+}
