@@ -6,7 +6,7 @@ const press=(e,yes)=>e.setAttribute('aria-pressed',String(yes));
 const current=(e,yes)=>yes?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current');
 const progress=e=>e.style.setProperty('--progress',100*e.value/e.max+'%');
 all('i[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i));
-const screens=['model','drawings','dogbone','downloads'];
+const screens=['model','drawings','skull','dogbone','downloads'];
 let screen='',variant='flat',page=0,ratio=1,model;
 const layers=[['tub','Housing','#184d6e'],['lid','Flat lid','#bfdced'],['strips','Mounting strips','#f2b64f'],['dummy','Board & cable dummy','#379978']];
 const controls=layers.map(([id,label,color])=>{
@@ -24,7 +24,7 @@ function travel(){
  $('reason').textContent=gap<0?'Modeled overlap. Stop and check the fit.':gap===0?'The two surfaces touch at this displacement.':step?'Strip C can touch the board within the slot travel. Check with the dummy first.':'The new lid stops leave 0.046 mm after the full modeled travel.';
 }
 function setVersion(v){
- variant=v;const step=v==='step',n=step?14:12;
+ variant=v;skullNotes();const step=v==='step',n=step?14:12;
  all('[data-v]').forEach(b=>press(b,b.dataset.v===v));model?.setVariant(v);
  $('directStep').href='v19/downloads/V19_'+v+'_bench.step';
  $('directStep').textContent=step?'Stepped STEP':'Flat STEP';
@@ -105,6 +105,7 @@ const list=[
  ['Complete V19 kit','STEP, STL, plates, drawings, offline viewer and CAD source','Backend_Box_V19_Kit.zip','56.1 MB'],
  ['Section drawings','23 paired drawings, overview and print layout','Backend_Box_V19_Drawings.pdf','1.5 MB'],
  ['Offline 3D viewer','Open locally in a browser, with both models and all drawings','Backend_Box_V19_Viewer.html','12.6 MB'],
+ ['Sheep skull interface','Flat and stepped views, mounting strips and probe exits','V19_Skull_Interface.pdf','1.1 MB'],
  'Print plates',
  ['Both versions','12 parts on a single plate','Backend_Box_V19_Both.3mf','434 KB'],
  ['Flat side down','6 parts with a connected board and cable dummy','V19_flat.3mf','209 KB'],
@@ -173,6 +174,76 @@ for(const a of all('[data-bundle]')){
  })
 }
 
+let skull,skloading;
+function skullNotes(){
+ const step=variant==='step';
+ $('sk-face').textContent=step?'The lid faces out. On the uncut scan, the step holds the shoulder up.':'The flat lid faces the skull. Curvature leaves space under the strip ends.';
+ $('sk-exits').textContent=step?'Exit centers sit 10.42 mm above the housing shoulder.':'Exit centers sit 1.50 mm above the lid face.';
+ if(skull)skull.setVariant(variant);
+}
+function skFile(src){return new Promise((resolve,reject)=>{
+ const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js';document.head.appendChild(s)
+})}
+function skSync(){
+ const bare=$('sk-bare').checked;
+ for(const part of ['tub','lid','dummy'])skull?.show(part,!bare);
+ skull?.show('guides',$('sk-lines').checked);
+ skull?.show('probes',$('sk-probes').checked&&!bare);
+ $('sk-probes').disabled=bare
+}
+function skView(name){
+ if(name==='end'){$('sk-bare').checked=false;$('sk-probes').checked=true;skSync()}
+ skull?.whole(name==='whole');skull?.preset(name==='whole'?'iso':name)
+}
+function skLift(n){
+ $('sk-lift').value=n;progress($('sk-lift'));skull?.explode(n);
+ $('sk-height').value=+(n*.18).toFixed(1)+' mm';press($('sk-rest'),+n===0);press($('sk-up'),+n===100)
+}
+async function skullStart(){
+ if(skull){skull.redraw();return}
+ if(skloading)return;
+ skloading=true;
+ try{
+  await Promise.all([skFile('ovine'),skFile('mount')]);
+  if(!window.ovineMesh?.v?.length||!window.mountSkull)throw Error('Model unavailable');
+  skull=window.mountSkull($('sk-cad'),({view,ppm,whole,underside})=>{
+   all('[data-sk]').forEach(b=>press(b,whole?b.dataset.sk==='whole':b.dataset.sk===view));
+   const mm=[.1,.2,.5,1,2,5,10,20,50,100,200].filter(n=>n*ppm<Math.min($('sk-field').clientWidth*.235,116)).pop()||.1;
+   $('sk-scale').style.width=mm*ppm+'px';$('sk-scale').firstElementChild.textContent=mm+' mm';
+   $('sk-hidden').hidden=!underside
+  });
+  $('sk-loading').hidden=true;
+  skull.setVariant(variant);skView($('sk-bare').checked?'top':'whole');skSync();skLift(+$('sk-lift').value);
+ }catch(err){$('sk-loading').innerHTML='The 3D model could not load. <a href="v19/downloads/V19_Skull_Interface.pdf">Open the comparison PDF</a>.'}
+ finally{skloading=false}
+}
+all('[data-sk]').forEach(b=>b.onclick=()=>skView(b.dataset.sk));
+$('sk-lines').onchange=$('sk-probes').onchange=skSync;
+$('sk-bare').onchange=()=>{skSync();skView($('sk-bare').checked?'top':'iso')};
+$('sk-up').onclick=()=>skLift(100);$('sk-rest').onclick=()=>skLift(0);
+$('sk-lift').oninput=e=>skLift(+e.target.value);
+$('sk-minus').onclick=()=>skull?.zoom(.8);$('sk-plus').onclick=()=>skull?.zoom(1.25);
+$('sk-fit').onclick=()=>skull?.fit();
+$('sk-reset').onclick=()=>{
+ $('sk-lines').checked=$('sk-probes').checked=true;$('sk-bare').checked=false;skull?.reset();skSync();skLift(0);skView('whole')
+};
+$('sk-max').onclick=()=>{
+ const on=$('sk-stage').classList.toggle('full'),b=$('sk-max');b.innerHTML=icon(on?'collapse':'expand');b.title=on?'Exit expanded view':'Expand skull view';b.setAttribute('aria-label',b.title);skull?.redraw()
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sk-stage').classList.contains('full'))$('sk-max').click()});
+$('sk-risd-btn').onclick=()=>{
+ const box=$('sk-reference'),img=box.querySelector('img'),old=box.querySelector('iframe');
+ if(old){old.remove();img.hidden=false;$('sk-risd-btn').textContent='Load RISD viewer';return}
+ const frame=document.createElement('iframe');
+ frame.title='RISD Nature Lab · Sheep Cranium 36.99';frame.allow='fullscreen; xr-spatial-tracking';frame.allowFullscreen=true;
+ frame.src='https://sketchfab.com/models/9c5119ed83414d5db68462b5e5344dd9/embed';
+ img.hidden=true;box.append(frame);$('sk-risd-btn').textContent='Close RISD viewer'
+};
+for(const a of all('#skull a[href^="#sk-"]'))a.onclick=e=>{
+ e.preventDefault();$(a.getAttribute('href').slice(1)).scrollIntoView({block:'start'})
+};
+skullNotes();
+
 function urlFor(tab){
  const u=new URL(location.href);u.search='';u.hash='';
  if(tab!=='model')u.searchParams.set('view',tab);
@@ -187,7 +258,10 @@ function route(tab,n){
  screen=screens.includes(tab)?tab:'model';
  for(const id of screens)$(id).hidden=id!==screen;
  all('nav a').forEach(a=>current(a,a.dataset.go===screen));
- document.title='Backend Box V19 · '+({'model':'3D model',drawings:'Drawings',dogbone:'Dogbone',downloads:'Downloads'})[screen];
+ document.title='Backend Box V19 · '+({'model':'3D model',drawings:'Drawings',skull:'Sheep skull interface',dogbone:'Dogbone',downloads:'Downloads'})[screen];
+ if(screen==='skull')skullStart();
+ if(screen!=='skull'&&$('sk-reference').querySelector('iframe'))$('sk-risd-btn').click();
+ if(screen!=='skull'&&$('sk-stage').classList.contains('full'))$('sk-max').click();
  if(screen==='model')mount();
  if(screen==='drawings')show(n??page,false);
  window.scrollTo(0,0)

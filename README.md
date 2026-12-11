@@ -1,9 +1,31 @@
 # Backend Box V19
 
-[3D model](https://hw116-byte.github.io/backend-box/) · [Drawings](https://hw116-byte.github.io/backend-box/?view=drawings) · [Four-hole mounting strip](https://hw116-byte.github.io/backend-box/?view=dogbone) · [Downloads](https://hw116-byte.github.io/backend-box/?view=downloads)
+[3D model](https://hw116-byte.github.io/backend-box/) · [Skull interface](https://hw116-byte.github.io/backend-box/?view=skull) · [Drawings](https://hw116-byte.github.io/backend-box/?view=drawings) · [Four-hole mounting strip](https://hw116-byte.github.io/backend-box/?view=dogbone) · [Downloads](https://hw116-byte.github.io/backend-box/?view=downloads)
 
 This mechanical bench revision removes the projecting cable nose. The housing measures 25.14 × 51.80 mm. Both variants keep the outer lid planar and retain the V7 board stack and their original mounting ends. The print plates are unsliced.
 
 Check the [flat version](https://hw116-byte.github.io/backend-box/) with the dummy first. The [stepped version](https://hw116-byte.github.io/backend-box/?v=pocket) has only 0.035 mm of clearance above strip C. See [drawing 14](https://hw116-byte.github.io/backend-box/?view=drawings&sheet=14). The lowest unused DF40 is omitted. No physical fit has been verified.
 
 The website is static. Serve the project root with an HTTP server to preview changes. The archive preserves [V17](https://hw116-byte.github.io/backend-box/v17.html), [V15](https://hw116-byte.github.io/backend-box/v15/), [V11](https://hw116-byte.github.io/backend-box/v11/) and [V10](https://hw116-byte.github.io/backend-box/v10/).
+
+## Sheep skull comparison
+
+The skull viewer and [two-page comparison](v19/downloads/V19_Skull_Interface.pdf) illustrate the two V19 enclosure orientations on one unmodified reference surface. The housing and strip meshes come from V19. The six dashed projections and purple probe tails are illustrative. No fixation hardware, clinical fit or probe path is specified. The original V19 kit and 25 drawing sheets have not changed.
+
+Skull of an adult female Ovis aries, specimen UM_RR_2331, M3#1808
+https://morphomuseum.com/specimenfiles/view/1808
+https://doi.org/10.18563/m3.sf.1808
+
+A. Hemelsdaël, R. Lebrun, C. Guintard, S. Jiménez-Manchón, C. Mureau, M. Jeanjean, A. Guignet and A. Evin (2025). “3D models related to the publication: Skull and Inner Ear Morphometrics in Sheep and Goats: Species and Breed Differentiation with Bioarchaeological Applications.” MorphoMuseuM e280.
+https://doi.org/10.18563/journal.m3.280
+
+With thanks to the Institut des Sciences de l’Évolution de Montpellier (ISEM), Université de Montpellier, France, for curating the physical specimen.
+The skull mesh and derived visualizations are available under CC BY-NC 4.0, for noncommercial use with attribution.
+https://creativecommons.org/licenses/by-nc/4.0/
+https://www.morphomuseum.com/faq
+
+The original micro-CT surface was reoriented using its paired landmarks. A simplified copy is used for the interactive rendering. Enclosure overlays and display colors are illustrative. Neither the authors nor the collection are represented as endorsing the device or its placement.
+
+Sheep Cranium, 36.99, RISD Nature Lab (2021), Sketchfab. Original unmodified preview and embedded viewer, CC BY 4.0.
+https://sketchfab.com/3d-models/sheep-cranium-9c5119ed83414d5db68462b5e5344dd9
+https://creativecommons.org/licenses/by/4.0/
