@@ -1,7 +1,8 @@
-# Backend Box V11 (4K enclosure · Autodesk Fusion parametric)
+# Backend Box V15 (4K enclosure)
 
-Unfilleted, parametric 4K implant enclosure built from Carter Kelly's 10 Dec 2026 review of V10 (concept, not yet printed/made).
+Concept enclosure around one 4K head stack, in two placements (thick part in a skull pocket, or flipped with the lid side on the skull). Not reviewed, not made.
 
-- **Live 3D viewer & downloads:** https://hw116-byte.github.io/backend-box/
-- **Earlier V10 (filleted concept):** https://hw116-byte.github.io/backend-box/v10/
-- **Downloads:** [downloads/](downloads/) — includes `BackendBoxV11_Fusion_Script.zip` (native Autodesk Fusion script with real User Parameters), `Backend_Box_V11_Fusion_Package.zip`, `Board_Stack_Option_A_V7.step`, and unfilleted rigid-component STEP/STL presets.
+- **3D view and downloads:** https://hw116-byte.github.io/backend-box/ (flipped: https://hw116-byte.github.io/backend-box/?v=flipped)
+- **Section drawings:** https://hw116-byte.github.io/backend-box/v15/pocket/details/ and https://hw116-byte.github.io/backend-box/v15/flipped/details/
+- **Earlier:** V11 (Autodesk Fusion parametric) https://hw116-byte.github.io/backend-box/v11/ and V10 https://hw116-byte.github.io/backend-box/v10/
+- **Downloads:** [downloads/](downloads/) holds the V15 STEP/STL files and the V11 files, including `BackendBoxV11_Fusion_Script.zip` and `Board_Stack_Option_A_V7.step`.

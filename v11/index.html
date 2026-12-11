@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backend Box V11 (earlier) · 4K enclosure</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<style>
+:root{--ink:#172a32;--mute:#53656b;--teal:#126a71;--line:#e0e6e7;--edge:#c8d3d6;--stage:#eef2f2;--note:#f3f8f8}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:14px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--teal)}
+.layout{display:grid;grid-template-columns:400px 1fr;height:100vh}
+aside{border-right:1px solid var(--line);padding:18px 22px 34px;overflow:auto}
+.top-links{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.top-links a{text-decoration:none}
+.kick{display:block;color:var(--teal);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 3px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 14px}
+h2{font-size:13px;color:var(--ink);margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:12px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{padding:4px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}
+ul,ol{margin:0;padding-left:18px}li{margin:4px 0}
+ul.dl{list-style:none;padding:0}ul.dl li{margin:0;padding:5px 0;border-bottom:1px solid var(--line)}ul.dl a{font-weight:600;text-decoration:none;border-bottom:1px solid #126a7166;word-break:break-all}ul.dl a:hover{border-bottom-color:var(--teal)}ul.dl span{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.view{display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;gap:5px;flex-wrap:wrap;padding:7px;border-bottom:1px solid var(--line);align-items:center}.bar span{color:var(--mute);font-size:12px;margin:0 3px}
+button{font:13px Arial,Helvetica,sans-serif;cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--edge);border-radius:3px;padding:6px 10px}button[aria-pressed=true],button:hover{border-color:var(--teal);color:var(--teal)}
+#stage{flex:1;position:relative;min-height:0;background:var(--stage)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#loading{position:absolute;top:12px;left:12px;background:#fffe;padding:8px 10px;pointer-events:none}
+.cap{padding:7px 10px;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+@media(max-width:820px){.layout{grid-template-columns:1fr;height:auto}.view{height:70vh;order:-1}aside{border-right:0}}
+</style>
+<script type="module" src="viewer.js?v=20261210-v11b"></script></head><body>
+<div class="layout">
+<aside>
+<div class="top-links">
+  <a href="../">← Current version (V15)</a>
+  <a href="../v10/index.html">Earlier V10 (filleted) →</a>
+</div>
+<span class="kick">Concept · 10 Dec 2026 · Fusion parametric, unfilleted</span>
+<h1>Backend Box V11</h1>
+<p class="sub">The 4K enclosure rebuilt after Carter’s V10 review: same stepped shape around one head stack, 7 mm shorter at the cable end, zero fillets/chamfers so it edits cleanly in Autodesk Fusion, solid lid with no epoxy holes, and locked pockets + pins for the dog bones.</p>
+<h3 style="margin-top:0">Shown: <span id="which"></span></h3>
+<table id="size"></table>
+
+<h2>The shape</h2>
+<ul>
+  <li>A flat slab over the FPGA-LDO and Frontend boards, with a <b>3.7 mm hump</b> under the four ASIC boards (plus V10’s <b>45° slope</b> when placed flat-side-down on the skull).</li>
+  <li><b>Zero fillets and zero chamfers</b> in the CAD files: sharp planar faces so Carter can adjust dimensions directly or add final skin-side vs. minimal skull-pocket fillets at the end of Fusion’s timeline.</li>
+  <li><b>7 mm shorter (52.3 vs. 59.3 mm):</b> rear wall ends 0.75 mm behind FPGA-LDO instead of enclosing empty space around the cable plug.</li>
+  <li>Open on the flat side. <b>Solid flat lid</b> with no epoxy fill or vent holes to minimize exposed epoxy surface.</li>
+</ul>
+
+<h2>Dog bones (locked in place before pouring)</h2>
+<ul>
+  <li><b>Six bought 2-hole dog bones (or multi-hole titanium straps)</b> in three pairs: rear (y −18.5), middle (y +1.5), and head (y +17.5, in the component-free ASIC front zone).</li>
+  <li id="dogtxt"></li>
+  <li>Inner ends sit 3.4 mm inside the wall; epoxy flows around and through the inner rings to permanently lock them. Outer ends take bone screws and can be cut or pre-bent to the skull.</li>
+  <li>Drawn: 12.4 × 3.4 × 0.4 mm plate, Ø1.8 mm holes on 9.0 mm pitch.</li>
+</ul>
+
+<h2>Cable &amp; probes</h2>
+<ul>
+  <li><b>Cable:</b> rear wall sits 4.0 mm behind the J3 Micro-HDMI face so epoxy locks onto the front of the mated plug while the rest exits through a tight top-open rear slot (8.4 × 3.6 mm), closed by the lid.</li>
+  <li><b>Probes:</b> two tight <b>1.2 × 1.2 mm</b> exits on 3.2 mm pitch (2.0 mm solid bridge between them), replacing V10’s single wide slot. Drop-in slots closed by lid fingers so pre-bonded probes drop straight in (1-click switch to closed holes in Fusion).</li>
+</ul>
+
+<h2>How it goes together</h2>
+<ol>
+  <li>Lay the box flat side up (open).</li>
+  <li id="dogstep"></li>
+  <li>Lower the pre-mated boards, cable, and probe leads straight down — internal tub pedestals, side X-ribs, and Y-stops hold the stack centered (0.15 mm slip gap, 0 clashes across all 777 solids).</li>
+  <li id="dogstep2"></li>
+  <li>Seal the tight cable slot, probe slots, and dog-bone slots from outside with silicone.</li>
+  <li>Pour low-viscosity biocompatible underfill epoxy open to the rim (vacuum-degas if needed), then press the solid lid on — 4 lid hold-down posts clamp the stack top and lid fingers close the slots.</li>
+</ol>
+
+<h2>Clearance</h2>
+<ul>
+  <li>0.75 mm to side walls and rear wall, 0.5 mm above and below parts, 0.15 mm slip clearance at internal locating cradles/posts.</li>
+  <li>2.5 mm free at the probe end for ribbon slack.</li>
+  <li>4.0 mm behind J3 captured inside the cavity for epoxy lock on the plug.</li>
+</ul>
+
+<h2>Making it &amp; editing in Fusion</h2>
+<ul>
+  <li><b>Autodesk Fusion:</b> run <code>BackendBoxV11_Fusion.py</code> to create a native parametric design (User Parameters: <code>pocket_depth</code>, <code>wall_thickness</code>, strap positions, pin size, cutouts), or open any unfilleted STEP directly.</li>
+  <li><b>Resin test print (ProJet biocompatible):</b> 1.0 mm walls (default; bump to 1.2–1.5 mm via <code>wall_thickness</code> if needed).</li>
+  <li><b>Titanium (later):</b> 0.5 mm wall preset included (11.4 mm above skull, 11.6 g).</li>
+</ul>
+
+<h2>Still open</h2>
+<ul>
+  <li>Live run of <code>BackendBoxV11_Fusion.py</code> inside Autodesk Fusion’s UI (dry-run verified &lt; 0.001 mm against CadQuery, Fusion UI run next).</li>
+  <li>Pocket depth the vets allow (Lan), exact cable plug &amp; probe lead dimensions (Carter), and calipered dog-bone / strap dimensions.</li>
+  <li>Final fillets (large on skin side, minimal at skull-pocket transition) to be added in Fusion once the core shape is locked.</li>
+  <li>Lowest unused DF40C-80DS connector on ASIC #1 must be left off.</li>
+</ul>
+
+<h2>Downloads</h2>
+<h3>Autodesk Fusion parametric toolkit</h3>
+<ul class="dl">
+  <li><a href="../downloads/BackendBoxV11_Fusion_Script.zip" download>BackendBoxV11_Fusion_Script.zip</a><span>Native Fusion script (real User Parameters, zero fillets, rigid components, dog-bone pockets &amp; pins) + Guide · 16 KB</span></li>
+  <li><a href="../downloads/Backend_Box_V11_Fusion_Package.zip" download>Backend_Box_V11_Fusion_Package.zip</a><span>Everything in one file: Fusion script + guide + all 4 unfilleted STEP/STL presets + params JSON · 1.3 MB</span></li>
+  <li><a href="../downloads/CARTER_FUSION_GUIDE.md" download>CARTER_FUSION_GUIDE.md</a><span>How to run in Fusion, parameter table, and timeline tips · 7 KB</span></li>
+</ul>
+<h3>Hump in a skull pocket (3.7 mm) · 1.0 mm resin</h3><ul class="dl"><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_assembled.step" download>Backend_Box_V11_pocket_3p7mm_assembled.step</a><span>Box, lid, 6 dog bones, bone screws, plug and cable, skull block; rigid named components, zero fillets · 1.0 MB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_tub.step" download>Backend_Box_V11_pocket_3p7mm_tub.step</a><span>Box alone (unfilleted, with dog-bone pockets, pins & board cradles) · 503 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_lid.step" download>Backend_Box_V11_pocket_3p7mm_lid.step</a><span>Solid flat lid alone (no epoxy holes, unfilleted) · 194 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_tub.stl" download>Backend_Box_V11_pocket_3p7mm_tub.stl</a><span>Box STL for resin test print · 125 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_lid.stl" download>Backend_Box_V11_pocket_3p7mm_lid.stl</a><span>Lid STL for resin test print · 10 KB</span></li></ul><h3>Partial skull pocket (2.0 mm) · 1.0 mm resin</h3><ul class="dl"><li><a href="../downloads/Backend_Box_V11_pocket_2p0mm_assembled.step" download>Backend_Box_V11_pocket_2p0mm_assembled.step</a><span>Box, lid, 6 dog bones, bone screws, plug and cable, skull block; rigid named components, zero fillets · 1.0 MB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_2p0mm_tub.step" download>Backend_Box_V11_pocket_2p0mm_tub.step</a><span>Box alone (unfilleted, with dog-bone pockets, pins & board cradles) · 503 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_2p0mm_lid.step" download>Backend_Box_V11_pocket_2p0mm_lid.step</a><span>Solid flat lid alone (no epoxy holes, unfilleted) · 194 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_2p0mm_tub.stl" download>Backend_Box_V11_pocket_2p0mm_tub.stl</a><span>Box STL for resin test print · 125 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_2p0mm_lid.stl" download>Backend_Box_V11_pocket_2p0mm_lid.stl</a><span>Lid STL for resin test print · 10 KB</span></li></ul><h3>Flat side on the skull (0 mm) · 1.0 mm resin</h3><ul class="dl"><li><a href="../downloads/Backend_Box_V11_surface_0p0mm_assembled.step" download>Backend_Box_V11_surface_0p0mm_assembled.step</a><span>Box, lid, 6 dog bones, bone screws, plug and cable, skull block; rigid named components, zero fillets · 1.1 MB</span></li><li><a href="../downloads/Backend_Box_V11_surface_0p0mm_tub.step" download>Backend_Box_V11_surface_0p0mm_tub.step</a><span>Box alone (unfilleted, with dog-bone pockets, pins & board cradles) · 342 KB</span></li><li><a href="../downloads/Backend_Box_V11_surface_0p0mm_lid.step" download>Backend_Box_V11_surface_0p0mm_lid.step</a><span>Solid flat lid alone (no epoxy holes, unfilleted) · 462 KB</span></li><li><a href="../downloads/Backend_Box_V11_surface_0p0mm_tub.stl" download>Backend_Box_V11_surface_0p0mm_tub.stl</a><span>Box STL for resin test print · 18 KB</span></li><li><a href="../downloads/Backend_Box_V11_surface_0p0mm_lid.stl" download>Backend_Box_V11_surface_0p0mm_lid.stl</a><span>Lid STL for resin test print · 170 KB</span></li></ul><h3>Hump in a skull pocket (3.7 mm) · 0.5 mm titanium</h3><ul class="dl"><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_ti_0p5mm_assembled.step" download>Backend_Box_V11_pocket_3p7mm_ti_0p5mm_assembled.step</a><span>Box, lid, 6 dog bones, bone screws, plug and cable, skull block; rigid named components, zero fillets · 1.0 MB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_ti_0p5mm_tub.step" download>Backend_Box_V11_pocket_3p7mm_ti_0p5mm_tub.step</a><span>Box alone (unfilleted, with dog-bone pockets, pins & board cradles) · 504 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_ti_0p5mm_lid.step" download>Backend_Box_V11_pocket_3p7mm_ti_0p5mm_lid.step</a><span>Solid flat lid alone (no epoxy holes, unfilleted) · 194 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_ti_0p5mm_tub.stl" download>Backend_Box_V11_pocket_3p7mm_ti_0p5mm_tub.stl</a><span>Box STL for resin test print · 125 KB</span></li><li><a href="../downloads/Backend_Box_V11_pocket_3p7mm_ti_0p5mm_lid.stl" download>Backend_Box_V11_pocket_3p7mm_ti_0p5mm_lid.stl</a><span>Lid STL for resin test print · 10 KB</span></li></ul>
+<h3>Boards</h3>
+<ul class="dl">
+  <li><a href="../downloads/Board_Stack_Option_A_V7.step" download>Board_Stack_Option_A_V7.step</a><span>Board stack alone, in the exact same coordinate frame (origin 0,0,0) as every box file and the Fusion script · 19.2 MB</span></li>
+</ul>
+</aside>
+<section class="view">
+<div class="bar"><span>Version</span>
+  <button data-opt="pocket_3p7mm">Hump in skull pocket (3.7 mm)</button>
+  <button data-opt="pocket_2p0mm">Partial pocket (2.0 mm)</button>
+  <button data-opt="surface_0p0mm">Flat side on skull (0 mm)</button>
+  <button data-opt="pocket_3p7mm_ti_0p5mm">Titanium 0.5 mm (3.7 mm pocket)</button>
+</div>
+<div class="bar">
+  <button id="b-glass" aria-pressed="true">See-through</button>
+  <button id="b-open" aria-pressed="false">Open, on the bench</button>
+  <button id="b-stack" aria-pressed="true">Boards</button>
+  <button id="b-dogs" aria-pressed="true">Dog bones (6)</button>
+  <button id="b-skull" aria-pressed="true">Skull</button>
+  <button id="v-iso">3D</button><button id="v-side">Side</button><button id="v-end">End</button><button id="v-top">Top</button>
+</div>
+<div id="stage"><canvas id="c"></canvas><div id="loading">Loading V11…</div></div>
+<div class="cap">Drag to rotate · scroll to zoom<span class="key" style="background:#b9c3cc"></span>box<span class="key" style="background:#5f8f96"></span>lid<span class="key" style="background:#8e8f96"></span>dog bones (6)<span class="key" style="background:#e3d8bd"></span>skull bone, 10 mm<span class="key" style="background:#222"></span>plug and cable<span class="key" style="background:#176849"></span>boards</div>
+</section></div></body></html>

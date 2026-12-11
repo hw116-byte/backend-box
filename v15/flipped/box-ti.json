@@ -1,0 +1,466 @@
+{
+ "params": {
+  "label": "V15_flipped_titanium",
+  "placement": "flipped",
+  "lid": 0.8,
+  "wall": 0.5,
+  "floor": null,
+  "clr": 0.75,
+  "clr_z": 0.5,
+  "stack": {
+   "x": 11.32,
+   "y0": -23.525,
+   "y1": 23.525,
+   "z0": 0.75,
+   "z_slab": 4.45,
+   "z1": 13.87,
+   "y_asic": 6.492,
+   "ldo_z0": 6.135,
+   "ldo_z1": 7.645,
+   "asic1_z0": 1.135,
+   "asic1_z1": 1.845,
+   "asic2_z0": 3.635,
+   "asic4_z1": 12.645
+  },
+  "cable_end_margin": 0.75,
+  "probe_end_margin": 2.5,
+  "lip": {
+   "h": 1.0,
+   "t": 1.0,
+   "gap": 0.15,
+   "play": 0.05
+  },
+  "cable": {
+   "x": 1.005,
+   "y_face": -20.12,
+   "z": 12.189,
+   "shell_w": 5.83,
+   "shell_t": 2.2,
+   "shell_L": 6.0,
+   "insert": 4.05,
+   "W": 10.5,
+   "T": 5.5,
+   "L": 15.0,
+   "relief_L": 8.0,
+   "relief_d": 5.2,
+   "od": 4.2,
+   "gap": 0.2,
+   "gland": {
+    "L": 4.0,
+    "gap": 0.8,
+    "lip": 1.0,
+    "wall": 1.0
+   }
+  },
+  "probe": {
+   "xs": [
+    -1.5,
+    1.5
+   ],
+   "w": 1.0,
+   "h": 1.0
+  },
+  "plate": {
+   "t": 0.4,
+   "ring_od": 3.4,
+   "pitch": 9.0,
+   "hole": 1.8,
+   "bar": 1.6
+  },
+  "dog": {
+   "ys": [
+    -19.2,
+    1.5,
+    17.5
+   ],
+   "play": 0.3,
+   "cheek": 1.0,
+   "back": 0.05,
+   "out": 0.3,
+   "head_gap": 0.05,
+   "cap": 1.0,
+   "keepout": 0.2
+  },
+  "screw": {
+   "d": 1.4,
+   "L": 3.0,
+   "head_d": 2.6,
+   "head_h": 0.6,
+   "pilot": 1.15
+  },
+  "holders": {
+   "gap": 0.15,
+   "rear_pad_y": [
+    -20.8,
+    -18.8
+   ],
+   "slab_pad_y": [
+    -11.2,
+    -8.8
+   ],
+   "slab_pad_x_in": 9.6,
+   "hump_pad_y": [
+    12.2,
+    21.0
+   ],
+   "hump_pad_x_in": 9.2,
+   "x_rib_rear_y": [
+    -11.2,
+    -8.8
+   ],
+   "x_rib_head_y": [
+    20.4,
+    22.4
+   ],
+   "y_stop_rear_x": [
+    8.5,
+    10.5
+   ],
+   "y_stop_front_x": [
+    10.6,
+    12.3
+   ],
+   "lid_rear_post_x": [
+    8.6,
+    10.6
+   ],
+   "lid_rear_post_y": [
+    -23.0,
+    -21.0
+   ],
+   "lid_front_post_x": [
+    8.75,
+    10.75
+   ],
+   "lid_front_post_y": [
+    12.1,
+    14.1
+   ]
+  },
+  "bone": {
+   "t": 10.0,
+   "gap": 0.3
+  }
+ },
+ "placement": "flipped: lid and plug side on the skull, stepped side under the skin, no pocket",
+ "flipped": true,
+ "cable": "end, in a sleeve",
+ "tub": {
+  "solids": 1,
+  "volume_mm3": 2419.6,
+  "valid": true,
+  "bbox": [
+   -16.32,
+   -28.775,
+   -0.25,
+   16.32,
+   26.525,
+   15.17
+  ]
+ },
+ "lid": {
+  "solids": 1,
+  "volume_mm3": 1211.1,
+  "valid": true,
+  "bbox": [
+   -12.57,
+   -28.775,
+   7.795,
+   12.57,
+   26.525,
+   15.17
+  ]
+ },
+ "box": {
+  "height_mm": 15.42,
+  "width_mm": 25.14,
+  "length_mm": 51.3,
+  "height_above_skull_mm": 15.42,
+  "thin_part_above_skull_mm": 11.72,
+  "lid_mm": 0.8,
+  "length_with_sleeve_mm": 55.3,
+  "wall_mm": 0.5,
+  "floor_mm": 0.5,
+  "step_mm": 3.7,
+  "thick_part_length_mm": 21.283,
+  "thin_part_height_mm": 11.72,
+  "pocket_mm": null,
+  "pour": {
+   "lid_goes_into_epoxy_mm3": 194.5,
+   "open_area_mm2": 1214.2,
+   "level_rise_mm": 0.16
+  },
+  "material_mm3": 3630.7,
+  "titanium_g": 16.08,
+  "resin_g": 4.36,
+  "fillets": 0,
+  "z": {
+   "bottom": -0.25,
+   "hump_bottom": -0.25,
+   "thin_part_underside": 3.45,
+   "thin_floor": 3.95,
+   "thick_floor": 0.25,
+   "skull": 15.17,
+   "split": 14.37,
+   "top": 15.17
+  },
+  "y": {
+   "cable_end": -24.775,
+   "cable_end_inner": -24.275,
+   "step_outer": 5.242,
+   "step_inner": 5.742,
+   "tip_inner": 26.025,
+   "tip_end": 26.525
+  },
+  "x_inner": 12.07,
+  "cavity_corner_radius": 0.0,
+  "plug_inside_mm": 2.2,
+  "plug_outside_mm": 12.3,
+  "cable_slot": {
+   "x": [
+    -4.445,
+    6.455
+   ],
+   "z": [
+    9.239,
+    14.37
+   ]
+  },
+  "plug": {
+   "shell_rear_y": -22.07,
+   "shell_front_y": -16.07,
+   "moulding_top_z": 14.939,
+   "moulding_bottom_z": 9.439,
+   "moulding_over_rim_mm": 0.569,
+   "moulding_under_lid_top_mm": 0.231,
+   "lid_over_plug": "notch",
+   "moulding_to_skull_mm": 0.231,
+   "sleeve": {
+    "length_mm": 4.0,
+    "y": [
+     -28.775,
+     -24.775
+    ],
+    "x": [
+     -6.045,
+     8.055
+    ],
+    "bed_x": [
+     -5.045,
+     7.055
+    ],
+    "bed_y": [
+     -27.775,
+     -24.775
+    ],
+    "bed_z0": 8.639,
+    "bottom_z": 7.639,
+    "bed_gap_mm": 0.8,
+    "tight_gap_mm": 0.2,
+    "lip_mm": 1.0,
+    "wall_mm": 1.0,
+    "moulding_held_mm": 6.705,
+    "moulding_free_mm": 8.295
+   }
+  },
+  "probe_exits": {
+   "x": [
+    -1.5,
+    1.5
+   ],
+   "size_mm": [
+    1.0,
+    1.0
+   ],
+   "z": [
+    13.37,
+    14.37
+   ],
+   "above_skull_mm": -1.8
+  },
+  "dog_bones": {
+   "plates": 6,
+   "plate_mm": [
+    12.4,
+    3.4,
+    0.4
+   ],
+   "tunnel_mm": [
+    3.7,
+    1.05
+   ],
+   "slot_y": [
+    -19.2,
+    1.5,
+    17.5
+   ],
+   "pairs": [
+    {
+     "y": -19.2,
+     "where": "ear outside the wall, beside the lid, on the skull",
+     "through_the_wall": false,
+     "held_by": "screw from the skull side: head under the dog bone, thread in the ear",
+     "screw_length_mm": 3.0,
+     "thread_mm": 2.6,
+     "solid_above_thread_mm": 1.0,
+     "plate_z": [
+      14.12,
+      14.52
+     ],
+     "plate_above_skull_mm": 0.65,
+     "head_above_skull_mm": 0.05,
+     "ear_mm": {
+      "out_from_wall": 3.75,
+      "along": 5.7,
+      "high_above_skull": 4.65,
+      "cheek": 1.0
+     }
+    },
+    {
+     "y": 1.5,
+     "where": "ear outside the wall, beside the lid, on the skull",
+     "through_the_wall": false,
+     "held_by": "screw from the skull side: head under the dog bone, thread in the ear",
+     "screw_length_mm": 3.0,
+     "thread_mm": 2.6,
+     "solid_above_thread_mm": 1.0,
+     "plate_z": [
+      14.12,
+      14.52
+     ],
+     "plate_above_skull_mm": 0.65,
+     "head_above_skull_mm": 0.05,
+     "ear_mm": {
+      "out_from_wall": 3.75,
+      "along": 5.7,
+      "high_above_skull": 4.65,
+      "cheek": 1.0
+     }
+    },
+    {
+     "y": 17.5,
+     "where": "ear outside the wall, beside the lid, on the skull",
+     "through_the_wall": false,
+     "held_by": "screw from the skull side: head under the dog bone, thread in the ear",
+     "screw_length_mm": 3.0,
+     "thread_mm": 2.6,
+     "solid_above_thread_mm": 1.0,
+     "plate_z": [
+      14.12,
+      14.52
+     ],
+     "plate_above_skull_mm": 0.65,
+     "head_above_skull_mm": 0.05,
+     "ear_mm": {
+      "out_from_wall": 3.75,
+      "along": 5.7,
+      "high_above_skull": 4.65,
+      "cheek": 1.0
+     }
+    }
+   ],
+   "pad_trimmed_for_parts": [],
+   "seat": {
+    "ear_xc": 14.32,
+    "ear_xe": 16.32,
+    "half_width": 2.85,
+    "h_head": 0.05,
+    "h_plate": 0.65,
+    "h_roof": 1.05,
+    "h_ear": 4.65,
+    "ear_z": [
+     10.52,
+     15.17
+    ],
+    "plate_z": [
+     14.12,
+     14.52
+    ],
+    "tunnel_z": [
+     14.12,
+     15.17
+    ],
+    "head_z": [
+     14.52,
+     15.12
+    ],
+    "pilot_z": [
+     11.47,
+     14.12
+    ]
+   },
+   "box_screw_xy": [
+    [
+     -14.32,
+     -19.2
+    ],
+    [
+     14.32,
+     -19.2
+    ],
+    [
+     -14.32,
+     1.5
+    ],
+    [
+     14.32,
+     1.5
+    ],
+    [
+     -14.32,
+     17.5
+    ],
+    [
+     14.32,
+     17.5
+    ]
+   ],
+   "skull_holes_xy": [
+    [
+     -23.32,
+     -19.2
+    ],
+    [
+     23.32,
+     -19.2
+    ],
+    [
+     -23.32,
+     1.5
+    ],
+    [
+     23.32,
+     1.5
+    ],
+    [
+     -23.32,
+     17.5
+    ],
+    [
+     23.32,
+     17.5
+    ]
+   ],
+   "width_over_dog_bones_mm": 50.04,
+   "width_over_ears_mm": 32.64
+  },
+  "holders": {
+   "gap_mm": 0.15,
+   "rear_pad_y": [
+    -20.8,
+    -18.8
+   ],
+   "pad_top_z": 5.985,
+   "thick_pad_top_z": 0.985,
+   "rib_top_z": 13.07,
+   "lid_post_bottom_z": [
+    7.795,
+    12.795
+   ]
+  },
+  "free_past_boards_mm": {
+   "probe_end": 2.5,
+   "cable_end": 0.75
+  }
+ }
+}
