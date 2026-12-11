@@ -26,10 +26,10 @@ function travel(){
 function setVersion(v){
  variant=v;skullNotes();const step=v==='step',n=step?14:12;
  all('[data-v]').forEach(b=>press(b,b.dataset.v===v));model?.setVariant(v);
- $('directStep').href='v19/downloads/V19_'+v+'_bench.step';
+ $('directStep').href='v19/downloads/V19_'+v+'_bench.step?wing=10';
  $('directStep').textContent=step?'Stepped STEP':'Flat STEP';
  $('hgt').textContent=step?'15.62':'15.87';
- $('dimnote').textContent=step?'Housing in mm. The step extends 3.70 mm below the seating plane.':'Housing in mm. The mounting strips span 35.40 mm overall.';
+ $('dimnote').textContent=step?'Housing in mm. Each wing extends 10 mm. The step projects 3.70 mm below the shoulder.':'Housing in mm. With both 10 mm wings, the strip spans 45.14 mm.';
  $('feature').textContent=step?'Strip C to ASIC 2':'Strip A to HDMI';
  $('check').classList.toggle('warning',step);
  $('critical').textContent='Drawing '+n;$('critical').href='?view=drawings&sheet='+n;$('critical').dataset.sheet=n;
@@ -80,7 +80,7 @@ function scale(n){
 }
 function show(n,commit=true){
  page=Math.max(0,Math.min(24,parseInt(n,10)||0));
- const src='v19/drawings/'+String(page).padStart(2,'0')+'.svg';
+ const src='v19/drawings/'+String(page).padStart(2,'0')+'.svg?wing=10';
  $('diagram').src=src;$('diagram').alt='V19 · '+titles[page];$('dlpage').href=src;$('dlpage').download='V19_'+page+'_'+titles[page].replaceAll(' ','_')+'.svg';
  $('pagecount').textContent='Page '+(page+1)+' / 25';$('prev').disabled=page===0;$('next').disabled=page===24;
  $('sheetSelect').value=page;nav.forEach((b,i)=>current(b,page===i));
@@ -102,34 +102,34 @@ document.addEventListener('keydown',e=>{
 });
 const list=[
  'Project files',
- ['Complete V19 kit','STEP, STL, plates, drawings, offline viewer and CAD source','Backend_Box_V19_Kit.zip','56.1 MB'],
+ ['Complete V19 kit','10 mm wings, CAD, plates, drawings and offline viewer','Backend_Box_V19_Kit.zip','56.3 MB'],
  ['Section drawings','23 paired drawings, overview and print layout','Backend_Box_V19_Drawings.pdf','1.5 MB'],
  ['Offline 3D viewer','Open locally in a browser, with both models and all drawings','Backend_Box_V19_Viewer.html','12.6 MB'],
  ['Sheep skull interface','Flat and stepped views, mounting strips and probe exits','V19_Skull_Interface.pdf','1.1 MB'],
  'Print plates',
- ['Both versions','12 parts on a single plate','Backend_Box_V19_Both.3mf','434 KB'],
- ['Flat side down','6 parts with a connected board and cable dummy','V19_flat.3mf','209 KB'],
- ['Step side down','6 parts for fit comparison','V19_step.3mf','227 KB'],
+ ['Both versions','12 parts on a single plate','Backend_Box_V19_Both.3mf','446 KB'],
+ ['Flat side down','6 parts with a connected board and cable dummy','V19_flat.3mf','214 KB'],
+ ['Step side down','6 parts for fit comparison','V19_step.3mf','232 KB'],
  'Bench assemblies',
- ['Flat side down','Housing, lid, strips and dummy','V19_flat_bench.step','1.4 MB'],
- ['Step side down','Housing, lid, strips and dummy','V19_step_bench.step','1.4 MB'],
+ ['Flat side down','Housing, lid, strips and dummy','V19_flat_bench.step','1.3 MB'],
+ ['Step side down','Housing, lid, strips and dummy','V19_step_bench.step','1.3 MB'],
  'Dogbone',
- ['Supplier package','DXF, dimensioned PDF, STEP and quote request','V19_Dogbone.zip','59 KB'],
+ ['Supplier package','45.14 mm strip, DXF, PDF, STEP and quote request','V19_Dogbone.zip','59 KB'],
  ['Mounting strip drawing','Hole locations and finished dimensions','V19_Dogbone.pdf','53 KB'],
  ['Cut profile','Full size in millimeters','V19_Dogbone.dxf','16 KB'],
- ['Solid model','Nominal thickness of 0.40 mm','V19_Dogbone.step','36 KB']];
+ ['Solid model','Nominal thickness of 0.40 mm','V19_Dogbone.step','31 KB']];
 for(const row of list){
  if(typeof row==='string'){const h=document.createElement('h2');h.textContent=row;$('files').append(h);continue}
  const [name,sub,file,size]=row,a=document.createElement('a');
  a.className='download';
  if(file==='Backend_Box_V19_Kit.zip'||file==='Backend_Box_V19_Viewer.html'){
    a.dataset.bundle=a.id=file.endsWith('.zip')?'kit':'viewer';
- }else{a.href='v19/downloads/'+file;a.download=file}
+ }else{a.href='v19/downloads/'+file+'?wing=10';a.download=file}
  a.innerHTML='<em>'+file.split('.').pop().toUpperCase()+'</em><div>'+name+'<small>'+sub+'</small></div><small>'+size+'</small><i>'+icon('get')+'</i>';
  $('files').append(a)
 }
 // The two large downloads are stored in pieces. Verify the full file before saving it.
-const bundles={"Backend_Box_V19_Kit.zip": [["kit-00.bin", "kit-01.bin", "kit-02.bin", "kit-03.bin", "kit-04.bin", "kit-05.bin", "kit-06.bin", "kit-07.bin", "kit-08.bin", "kit-09.bin", "kit-10.bin", "kit-11.bin", "kit-12.bin", "kit-13.bin", "kit-14.bin", "kit-15.bin", "kit-16.bin", "kit-17.bin", "kit-18.bin", "kit-19.bin", "kit-20.bin", "kit-21.bin", "kit-22.bin", "kit-23.bin", "kit-24.bin", "kit-25.bin", "kit-26.bin", "kit-27.bin", "kit-28.bin"], "f8cf000189a2cd567a5f2190ea34f5caf2875c59bca0c909da4cd163e6003938", 56091689], "Backend_Box_V19_Viewer.html": [["viewer-00.bin", "viewer-01.bin", "viewer-02.bin", "viewer-03.bin", "viewer-04.bin", "viewer-05.bin", "viewer-06.bin"], "3b60f9a3200a4fc0b62708d4893fa4a98fec9f5f19804f0efe73eb20c7f17bb1", 12637035]};
+const bundles={"Backend_Box_V19_Kit.zip": [["kit-00.bin", "kit-01.bin", "kit-02.bin", "kit-03.bin", "kit-04.bin", "kit-05.bin", "kit-06.bin", "kit-07.bin", "kit-08.bin", "kit-09.bin", "kit-10.bin", "kit-11.bin", "kit-12.bin", "kit-13.bin", "kit-14.bin", "kit-15.bin", "kit-16.bin", "kit-17.bin", "kit-18.bin", "kit-19.bin", "kit-20.bin", "kit-21.bin", "kit-22.bin", "kit-23.bin", "kit-24.bin", "kit-25.bin", "kit-26.bin", "kit-27.bin", "kit-28.bin"], "6a23ec9abe14a749a1ba6b6a64779349f7c57f026dc9a75d1b815dd087a5ac2e", 56336505], "Backend_Box_V19_Viewer.html": [["viewer-00.bin", "viewer-01.bin", "viewer-02.bin", "viewer-03.bin", "viewer-04.bin", "viewer-05.bin", "viewer-06.bin"], "a523049f6b7b861a6dc7ebd9a97211f772b8d66718da17e2d05ed99cf8ebc7d1", 12643207]};
 const transfers=new Set();
 const namedFiles={kit:'Backend_Box_V19_Kit.zip',viewer:'Backend_Box_V19_Viewer.html'};
 async function downloadBundle(tag){
@@ -144,7 +144,7 @@ async function downloadBundle(tag){
  try{
   for(let i=0;i<paths.length;i+=4){
    await Promise.all(paths.slice(i,i+4).map(async(p,j)=>{
-    const r=await fetch('v19/downloads/data/'+p);
+    const r=await fetch('v19/downloads/data/'+p+'?build='+digest.slice(0,12));
     if(!r.ok)throw Error('Part unavailable');
     const buf=await r.arrayBuffer();
     chunks[i+j]=buf;loaded+=buf.byteLength;
@@ -182,7 +182,7 @@ function skullNotes(){
  if(skull)skull.setVariant(variant);
 }
 function skFile(src){return new Promise((resolve,reject)=>{
- const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js';document.head.appendChild(s)
+ const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?wing=10';document.head.appendChild(s)
 })}
 function skSync(){
  const bare=$('sk-bare').checked;
@@ -214,7 +214,7 @@ async function skullStart(){
   });
   $('sk-loading').hidden=true;
   skull.setVariant(variant);skView($('sk-bare').checked?'top':'whole');skSync();skLift(+$('sk-lift').value);
- }catch(err){$('sk-loading').innerHTML='The 3D model could not load. <a href="v19/downloads/V19_Skull_Interface.pdf">Open the comparison PDF</a>.'}
+ }catch(err){$('sk-loading').innerHTML='The 3D model could not load. <a href="v19/downloads/V19_Skull_Interface.pdf?wing=10">Open the comparison PDF</a>.'}
  finally{skloading=false}
 }
 all('[data-sk]').forEach(b=>b.onclick=()=>skView(b.dataset.sk));

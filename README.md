@@ -2,7 +2,9 @@
 
 [3D model](https://hw116-byte.github.io/backend-box/) · [Skull interface](https://hw116-byte.github.io/backend-box/?view=skull) · [Drawings](https://hw116-byte.github.io/backend-box/?view=drawings) · [Four-hole mounting strip](https://hw116-byte.github.io/backend-box/?view=dogbone) · [Downloads](https://hw116-byte.github.io/backend-box/?view=downloads)
 
-This mechanical bench revision removes the projecting cable nose. The housing measures 25.14 × 51.80 mm. Both variants keep the outer lid planar and retain the V7 board stack and their original mounting ends. The print plates are unsliced.
+This mechanical bench revision removes the projecting cable nose. The housing measures 25.14 × 51.80 mm. Both variants keep the outer lid planar and retain the V7 board stack and the original hole centers. The print plates are unsliced.
+
+The three [four-hole strips](v19/downloads/V19_Dogbone.pdf) are 45.14 × 3.40 × 0.40 mm. Each flat wing extends 10.00 mm beyond the 25.14 mm housing. The outer holes remain 32.00 mm apart, with their centers 3.43 mm outside the side walls. The added length lies beyond those holes. The model shows undeformed strips and does not establish fit to the skull.
 
 Check the [flat version](https://hw116-byte.github.io/backend-box/) with the dummy first. The [stepped version](https://hw116-byte.github.io/backend-box/?v=pocket) has only 0.035 mm of clearance above strip C. See [drawing 14](https://hw116-byte.github.io/backend-box/?view=drawings&sheet=14). The lowest unused DF40 is omitted. No physical fit has been verified.
 
@@ -10,7 +12,7 @@ The website is static. Serve the project root with an HTTP server to preview cha
 
 ## Sheep skull comparison
 
-The skull viewer and [two-page comparison](v19/downloads/V19_Skull_Interface.pdf) illustrate the two V19 enclosure orientations on one unmodified reference surface. The housing and strip meshes come from V19. The six dashed projections and purple probe tails are illustrative. No fixation hardware, clinical fit or probe path is specified. The original V19 kit and 25 drawing sheets have not changed.
+The skull viewer and [two-page comparison](v19/downloads/V19_Skull_Interface.pdf) illustrate the two V19 enclosure orientations on one unmodified reference surface. The housing and strip meshes come from V19. The six dashed projections and purple probe tails are illustrative. No fixation hardware, clinical fit or probe path is specified.
 
 Skull of an adult female Ovis aries, specimen UM_RR_2331, M3#1808
 https://morphomuseum.com/specimenfiles/view/1808
