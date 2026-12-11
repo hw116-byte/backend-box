@@ -7,10 +7,10 @@
 <meta name="description" content="Inspect the 4K enclosure, compare both mounting orientations and download the V19 drawings, STEP models and print plates.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23126a71'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='22' font-family='Arial'%3E4K%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="v19/style.css?skull=1">
-<script defer src="v19/sheets.js"></script>
-<script defer src="v19/model.js"></script>
-<script defer src="v19/site.js?skull=1"></script>
+<link rel="stylesheet" href="v19/style.css?wing=10">
+<script defer src="v19/sheets.js?wing=10"></script>
+<script defer src="v19/model.js?wing=10"></script>
+<script defer src="v19/site.js?wing=10"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -61,7 +61,7 @@
 <h2>Enclosure</h2>
 <div class="variants"><button data-v="flat" aria-pressed="true">Flat side down</button><button data-v="step" aria-pressed="false">Step side down</button></div>
 <div class="stats"><div><span>Length</span><b>51.80</b></div><div><span>Width</span><b>25.14</b></div><div><span>Height</span><b id="hgt">15.87</b></div></div>
-<p id="dimnote">Maximum dimensions in mm, excluding the strips and cable.</p>
+<p id="dimnote">Housing in mm. Each wing extends 10 mm beyond the wall.</p>
 </section>
 <section><div class="row"><h2>Parts</h2><button class="under" id="all">Show all</button></div>
 <div id="parts"></div></section>
@@ -72,11 +72,11 @@
 <div class="row"><label for="travel">Relative motion</label><output for="travel" id="motion"></output></div>
 <input id="travel" type="range" min="0" max="150" value="0" aria-label="Relative motion toward contact in micrometres"><p id="motionNote"></p></details>
 </section>
-<section class="bench"><h2>Bench files</h2><p>Test the connected dummy first. The plates are unsliced.</p><div class="bench-links"><a href="v19/downloads/Backend_Box_V19_Drawings.pdf" download>Drawing PDF</a><a href="v19/downloads/Backend_Box_V19_Both.3mf" download>Both sets · 3MF</a><a id="directStep" href="v19/downloads/V19_flat_bench.step" download>Flat STEP</a></div></section>
+<section class="bench"><h2>Bench files</h2><p>Test the connected dummy first. The plates are unsliced.</p><div class="bench-links"><a href="v19/downloads/Backend_Box_V19_Drawings.pdf?wing=10" download>Drawing PDF</a><a href="v19/downloads/Backend_Box_V19_Both.3mf?wing=10" download>Both sets · 3MF</a><a id="directStep" href="v19/downloads/V19_flat_bench.step?wing=10" download>Flat STEP</a></div></section>
 </aside>
 </div>
 <div id="drawings" class="workspace" hidden>
-<aside class="sheetnav"><div class="row"><h2>Drawings</h2><a href="v19/downloads/Backend_Box_V19_Drawings.pdf" class="under" download><i data-i="get"></i>PDF</a></div>
+<aside class="sheetnav"><div class="row"><h2>Drawings</h2><a href="v19/downloads/Backend_Box_V19_Drawings.pdf?wing=10" class="under" download><i data-i="get"></i>PDF</a></div>
 <div id="sheets"></div><select id="sheetSelect" aria-label="Choose drawing"></select></aside>
 <section class="reader" aria-label="Drawing viewer">
 <div class="toolbar">
@@ -113,8 +113,8 @@
 <p id="sk-face"></p>
 </section>
 <section><div class="row"><h2>Mounting strips</h2><a class="under" href="?view=drawings&amp;sheet=11" data-go="drawings" data-sheet="11">Drawing 11</a></div>
-<p>Gold strips A, B and C cross the box. Two holes per strip extend outside the walls. The dashed lines project them onto the skull.</p>
-<p><b>All six ends leave gaps in this pose.</b> No fasteners or bone recess are modeled.</p>
+<p>Each gold strip has two <a class="wing-link" href="?view=dogbone" data-go="dogbone">10 mm wings</a>. The dashed lines project the six outer holes onto the skull.</p>
+<p><b>All six outer holes sit above the bone in this pose.</b> No fasteners or bone recess are modeled.</p>
 <div class="sk-flags"><label><input id="sk-lines" type="checkbox" checked> Show projections</label><label><input id="sk-bare" type="checkbox"> Isolate strips</label></div>
 </section>
 <section><div class="row"><h2>Probe tails</h2><a href="?view=drawings&amp;sheet=22" data-go="drawings" data-sheet="22" class="under">Drawing 22</a></div>
@@ -123,21 +123,21 @@
 <div class="sk-flags"><label><input id="sk-probes" type="checkbox" checked> Show probes</label></div>
 </section>
 <section><h2>Compare the designs</h2>
-<div class="bench-links"><a href="v19/downloads/V19_Skull_Interface.pdf" target="_blank" rel="noopener">Open PDF</a><a href="#sk-compare">Side by side ↓</a></div>
+<div class="bench-links"><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" target="_blank" rel="noopener">Open PDF</a><a href="#sk-compare">Side by side ↓</a></div>
 <a href="#sk-risd" class="under sk-risd-link">RISD Nature Lab scan ↓</a>
 </section>
 </aside>
 </div>
 <p class="sk-credit"><strong>Illustrative alignment only.</strong> The overlay uses an adult sheep micro-CT scan, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. Fit, fixation and probe routing remain unverified.</p>
 <section id="sk-compare">
-<div class="row"><h2>Flat and stepped enclosures</h2><a href="v19/downloads/V19_Skull_Interface.pdf" download class="under">Download comparison PDF</a></div>
+<div class="row"><h2>Flat and stepped enclosures</h2><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" download class="under">Download comparison PDF</a></div>
 <div class="sk-pair">
-<figure><img src="v19/skull/flat.jpg" alt="Flat lid down with exposed gold strips and two purple probes at the low edge" width="960" height="513" loading="lazy">
+<figure><img src="v19/skull/flat.jpg?wing=10" alt="Flat lid down with exposed gold strips and two purple probes at the low edge" width="960" height="513" loading="lazy">
 <figcaption><h3>Flat side down</h3><p>The lid faces the skull. The undersides of A, B and C sit 1.05 mm above the lid face. Both probe openings are centered 1.50 mm above it.</p></figcaption></figure>
-<figure><img src="v19/skull/step.jpg" alt="Stepped housing down, lid facing out and two purple probes leaving the upper edge" width="960" height="513" loading="lazy">
+<figure><img src="v19/skull/step.jpg?wing=10" alt="Stepped housing down, lid facing out and two purple probes leaving the upper edge" width="960" height="513" loading="lazy">
 <figcaption><h3>Step side down</h3><p>The step projects 3.70 mm below the shoulder. A and B sit 1.00 mm above the shoulder, while C is flush with it. The probe centers sit 10.42 mm above the shoulder.</p></figcaption></figure>
 </div>
-<p class="sk-note">The close-ups lift each housing 5 mm to reveal the strips. Both designs use two 1 × 1 mm exits spaced 3 mm apart. The stepped version has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm between C and ASIC board 2</a> inside the box.</p>
+<p class="sk-note">Each housing is lifted 5 mm here. The wider strip spans 45.14 mm. Its outer holes remain 3.43 mm beyond the housing walls. Both designs use two 1 × 1 mm exits spaced 3 mm apart. The stepped version has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm between C and ASIC board 2</a> inside the box.</p>
 </section>
 <section id="sk-risd">
 <div class="sk-reference">
@@ -151,19 +151,36 @@
 </section>
 </div>
 <article id="dogbone" hidden>
-<div class="pagehead"><div><h2 class="title">Four-hole dogbone</h2><p>One straight titanium strip fits all three mounting stations in the CAD model.</p></div><a class="primary" href="v19/downloads/V19_Dogbone.zip" download><i data-i="get"></i>Quote package</a></div>
+<div class="pagehead"><div><h2 class="title">Four-hole dogbone</h2><p>Each wing extends 10 mm beyond the housing. All three strips share the same four-hole pattern.</p></div><a class="primary" href="v19/downloads/V19_Dogbone.zip?wing=10" download><i data-i="get"></i>Quote package</a></div>
 <div class="blueprint">
-<svg viewBox="0 0 780 220" role="img" aria-label="Rounded 35.40 by 3.40 millimeter strip, 32.00 millimeters across the outer hole centers, 4 through holes diameter 1.80">
-<defs><linearGradient id="gold" x2="0" y2="100%"><stop stop-color="#ffd786"/><stop offset="1" stop-color="#f1ac3a"/></linearGradient></defs>
-<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M71.4 102V22m637.2 80V22M71.4 28h637.2M67 33l9-10m628 10 9-10M100 110h610m-608-12v96m576-96v96M102 189h576m-581 5 10-10m566 10 10-10" /><path d="M675 79.4h72m-72 61.2h72m-5 0V79.4m-5 5 10-10m-10 71 10-10"/></g>
-<path fill="url(#gold)" stroke="#a6690e" stroke-width="1.2" fill-rule="evenodd" d="M102 79.4h576a30.6 30.6 0 0 1 0 61.2H102a30.6 30.6 0 0 1 0-61.2M85.8 110a16.2 16.2 0 1 1 32.4 0 16.2 16.2 0 1 1-32.4 0M277.86 110a16.2 16.2 0 1 1 32.4 0 16.2 16.2 0 1 1-32.4 0M469.74 110a16.2 16.2 0 1 1 32.4 0 16.2 16.2 0 1 1-32.4 0M661.8 110a16.2 16.2 0 1 1 32.4 0 16.2 16.2 0 1 1-32.4 0"/>
-<path stroke="currentColor" stroke-dasharray="9 4 2 4" d="M55 110h665M294.06 86V136m191.88-50v50"/>
-<g font-size="17" font-weight="600" text-anchor="middle" fill="currentColor" stroke="#f2f6f8" stroke-width="10" paint-order="stroke"><text x="390" y="34">35.40 mm</text><text x="390" y="195">32.00 mm</text><text transform="translate(748 110)rotate(-90)">3.40</text></g>
+<svg viewBox="0 0 810 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="45.14 mm strip across a 25.14 mm housing. Both wings extend 10 mm beyond the walls. Hole centers remain 32 mm apart.">
+<defs><linearGradient id="gold" x2="0" y2="100%"><stop stop-color="#ffda89"/><stop offset="1" stop-color="#ecab39"/></linearGradient></defs>
+<g stroke="#465f6b" stroke-width="1.25" fill="none">
+<path d="M43.88 121V15M766.12 121V15M43.88 25H329M481 25H766.12M38.88 30l10-10M761.12 30l10-10"/>
+<path d="M43.88 71H61M186 71H203.88M606.12 71H624M749 71H766.12M38.88 76l10-10M198.88 76l10-10M601.12 76l10-10M761.12 76l10-10" stroke="#126a71" stroke-width="1.8"/>
+</g>
+<g font-size="20" font-weight="600" text-anchor="middle">
+<text x="405" y="32" fill="#172a32">45.14 mm</text>
+<text x="123.88" y="78" fill="#126a71">10.00 mm</text>
+<text x="686.12" y="78" fill="#126a71">10.00 mm</text>
+</g>
+<path fill="#dfebf0" d="M203.88 50h402.24v130H203.88z"/>
+<text x="405" y="78" font-size="19" text-anchor="middle" fill="#2f5467">Housing · 25.14 mm</text>
+<rect x="43.88" y="99.8" width="722.24" height="54.4" rx="27.2" fill="url(#gold)" stroke="#a3660f" stroke-width="1.4"/>
+<g stroke="#875911" fill="#fff" stroke-width="1.2">
+<circle cx="149" cy="127" r="14.4"/><circle cx="319.72" cy="127" r="14.4"/><circle cx="490.28" cy="127" r="14.4"/><circle cx="661" cy="127" r="14.4"/>
+</g>
+<path d="M203.88 50V180M606.12 50V180" stroke="#126a71" stroke-width="1.6" stroke-dasharray="5 3"/>
+<g stroke="#425967" stroke-width="1.15" fill="none">
+<path d="M32 127H778M149 104V160M661 104V160M319.72 104V150M490.28 104V150" stroke-dasharray="9 4 2 4"/>
+<path d="M149 158V219M661 158V219M149 209H276M534 209H661M144 214l10-10M656 214l10-10"/>
+</g>
+<text x="405" y="216" font-size="19" font-weight="600" text-anchor="middle" fill="#172a32">32.00 mm hole spacing</text>
 </svg>
-<div class="striplinks"><a href="v19/downloads/V19_Dogbone.pdf" target="_blank" rel="noopener">Drawing PDF</a><a href="v19/downloads/V19_Dogbone.dxf" download>Cut profile DXF</a><a href="v19/downloads/V19_Dogbone.step" download>Solid STEP</a></div>
+<div class="striplinks"><a href="v19/downloads/V19_Dogbone.pdf?wing=10" target="_blank" rel="noopener">Drawing PDF</a><a href="v19/downloads/V19_Dogbone.dxf?wing=10" download>Cut profile DXF</a><a href="v19/downloads/V19_Dogbone.step?wing=10" download>Solid STEP</a></div>
 </div>
 <div class="cols"><section><h2>Nominal dimensions</h2>
-<dl><dt>Length × width × thickness</dt><dd>35.40 × 3.40 × 0.40 mm</dd><dt>Four through holes</dt><dd>Ø1.80 mm</dd><dt>Outer hole centers</dt><dd>32.00 mm</dd><dt>Successive spacings</dt><dd>10.67 / 10.66 / 10.67 mm</dd><dt>Quantity</dt><dd>3 per enclosure</dd></dl>
+<dl><dt>Length × width × thickness</dt><dd>45.14 × 3.40 × 0.40 mm</dd><dt>Wall to wing tip</dt><dd>10.00 mm</dd><dt>Wall to outer hole center</dt><dd>3.43 mm</dd><dt>Outer hole center to tip</dt><dd>6.57 mm</dd><dt>Four through holes</dt><dd>Ø1.80 mm</dd><dt>Outer hole spacing</dt><dd>32.00 mm</dd><dt>Successive spacings</dt><dd>10.67 / 10.66 / 10.67 mm</dd><dt>Quantity</dt><dd>3 per enclosure</dd></dl>
 </section><section><h2>Where to order</h2><p>No verified stock match. Request a quote for six flat, deburred strips to test both enclosures. Send the DXF and PDF to either shop.</p>
 <a class="supplier" href="https://patriotbolt.com/contact/" target="_blank" rel="noopener">Patriot Bolt <span>Humble, TX</span><i data-i="more"></i></a>
 <a class="supplier" href="https://www.gatewaylaser.com/laser-cutting.html" target="_blank" rel="noopener">Gateway Laser <span>Maryland Heights, MO</span><i data-i="more"></i></a>
@@ -171,12 +188,12 @@
 <div class="caution"><i data-i="info"></i><p><b>For bench testing only.</b> Confirm grade, finished thickness, flatness and hole positions before ordering. The stepped model has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm above strip C</a>. Implant suitability has not been evaluated.</p></div>
 </article>
 <article id="downloads" hidden>
-<div class="pagehead"><div><h2 class="title">Downloads</h2><p>V19 files for mechanical review and bench testing.</p></div></div>
+<div class="pagehead"><div><h2 class="title">Downloads</h2><p>V19 with 10 mm wings on both sides. Straight strips measure 45.14 mm overall.</p></div></div>
 <div id="files"></div>
 <div class="caution"><i data-i="info"></i><p>All print plates are unsliced. Select a printer, material and supports before printing. The CAD model omits the unused bottom DF40 connector.</p></div>
 
 </article>
 </main>
 <div id="transfer" hidden role="status"><span id="transferText"></span><button id="dismiss" aria-label="Dismiss">×</button></div>
-<noscript>Enable JavaScript to inspect the assembly, or <a href="v19/downloads/Backend_Box_V19_Drawings.pdf">open the drawings</a>.</noscript>
+<noscript>Enable JavaScript to inspect the assembly, or <a href="v19/downloads/Backend_Box_V19_Drawings.pdf?wing=10">open the drawings</a>.</noscript>
 </body></html>
