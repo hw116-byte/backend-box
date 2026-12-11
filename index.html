@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Backend Box V15 · 4K enclosure</title><link rel="icon" href="data:,">
+<title>Backend Box V17 · 4K enclosure</title><link rel="icon" href="data:,">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <style>
 :root{--ink:#172a32;--mute:#53656b;--teal:#126a71;--line:#e0e6e7;--edge:#c8d3d6;--stage:#eef2f2;--note:#f3f8f8}
@@ -26,55 +26,59 @@ button{font:13px Arial,Helvetica,sans-serif;cursor:pointer;background:#fff;color
 @media(max-width:820px){.layout{grid-template-columns:1fr;height:auto}.view{height:70vh;order:-1}aside{border-right:0}}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:13px;padding:10px 0;list-style-position:outside}summary:hover{color:var(--teal)}details>*:not(summary){margin-bottom:12px}
 td{white-space:normal!important}td:last-child{white-space:normal!important}.zip{display:block;margin:16px 0 18px;padding:10px 12px;border:1px solid var(--teal);border-radius:4px;text-decoration:none;font-weight:600;text-align:center}.zip:hover{background:var(--note)}.zip span{display:block;font-weight:400;font-size:12px;color:var(--mute)}
-.cmp td{font-weight:400!important;text-align:left!important;padding-right:8px}.cmp tr:first-child td{font-weight:600!important}</style>
-<script type="module" src="viewer.js?v=20261210-v15c"></script></head><body>
+.cmp td{font-weight:400!important;text-align:left!important;padding-right:8px}.cmp tr:first-child td{font-weight:600!important}.zip{margin:10px 0}.zip.primary{background:var(--teal);color:#fff}.zip.primary span{color:#d9efef}.zip.primary:hover{background:#0e555b;color:#fff}</style>
+<script type="module" src="viewer.js?v=20261211-v17a"></script></head><body>
 <div class="layout">
 <aside>
 <div class="top-links">
   <a href="https://hw116-byte.github.io/4K-System/">← 4K System</a>
-  <a href="v11/">Earlier V11 →</a>
+  <a href="v15/">Earlier V15 →</a>
 </div>
-<span class="kick">Concept · 10 Dec 2026</span>
-<h1>Backend Box V15</h1>
-<p class="sub">The 4K enclosure around one head stack, in two ways of placing it on the skull.</p>
+<span class="kick">Concept · 11 Dec 2026</span>
+<h1>Backend Box V17</h1>
+<p class="sub">4K enclosure with flat side on the skull, three 4-hole mounting strips potted inside the box, 0.25 mm board clearances, and a form-fitting cable nose.</p>
 <span id="which" hidden></span>
 <table id="size"></table>
-<a class="zip" href="downloads/Backend_Box_V15_all_files.zip" download>Download all files<span>STEP, STL and drawings · 1.6 MB</span></a>
+<a class="zip primary" href="downloads/Backend_Box_V17_all_files.zip" download>Download all V17 files (ZIP)<span>STEP, STL, Bambu X1C plate &amp; drawings · 2.3 MB</span></a>
+<a class="zip" href="downloads/Backend_Box_V17_flipped_print_plate_X1C_PLA.gcode.3mf" download>Download 3D print plate (Bambu X1C)<span>7 parts incl. board-stack dummy · 1 h 21 min · 16.4 g PLA · 1.5 MB</span></a>
 
-<details><summary>Pocket or flipped</summary>
-<table class="cmp"><tr><td></td><td>Pocket</td><td>Flipped</td></tr>
-<tr><td>On the skull</td><td>thin part; thick part in a pocket</td><td>the lid; no pocket</td></tr>
-<tr><td>Above the skull</td><td>12.4 mm</td><td>12.4 to 16.1 mm</td></tr>
-<tr><td>Plug above the skull</td><td>6.5 mm</td><td>0.4 mm</td></tr>
-<tr><td>Probe holes above the skull</td><td>10.4 mm</td><td>1.0 mm</td></tr></table>
-<p style="margin-top:8px">Box, lid, boards and plug sleeve are the same parts in both.</p></details>
+<details><summary>What changed in V17</summary>
+<ul><li><b>Flat side on skull (primary):</b> 1.0 mm flat lid on the skull, no pocket; both the 3 strips and the 2 probe exits lie flat against the bone.</li>
+<li><b>Inside-box potted strips:</b> middle halves (6 inner holes at ±5.33 mm) sit inside top-open rim notches potted in epoxy, locking X, Y, and Z (no side ears, no M1.4 screws; 35.4 mm wide vs 51.0 mm in V15).</li>
+<li><b>Smaller 0.25 mm clearances:</b> main box shrinks to 25.1 × 51.8 mm.</li>
+<li><b>Form-fitting cable nose:</b> replaces V15's bulky silicone trough; hugs the plug moulding (0.25 mm gap) down to a Ø5.7 mm rear cable exit.</li></ul></details>
 
-<details><summary>How the plug is sealed</summary>
-<ul><li>A 4 mm sleeve around the plug holds 7.2 mm of it.</li>
-<li>Epoxy has to pass a tight slot, a 3 mm bed of silicone and a second tight slot.</li>
-<li>Pour to 0.2 mm under the rim; the lid pushes the level up.</li></ul></details>
+<details><summary>Flat on skull vs skull pocket</summary>
+<table class="cmp"><tr><td></td><td>Flat on skull (primary)</td><td>Skull pocket</td></tr>
+<tr><td>On the skull</td><td>1.0 mm flat lid; no pocket</td><td>1.0 mm floor; 4.0 mm pocket</td></tr>
+<tr><td>Above the skull</td><td>12.2 to 15.9 mm</td><td>11.9 mm</td></tr>
+<tr><td>3 mounting strips</td><td>All 3 flat under lid</td><td>Station 3 steps 2.7 mm</td></tr>
+<tr><td>Probe exits</td><td>1–2 mm (flat on skull)</td><td>9.9–10.9 mm</td></tr></table>
+</details>
 
 <details><summary>How it goes together</summary>
-<ol><li>Silicone in the sleeve bed.</li><li>Cable plugged in; boards and plug lowered in from the open side.</li><li>Probes into the two holes in the rim; silicone on them and on the plug.</li><li>Epoxy, then the lid.</li>
-<li>A dog bone under each ear, one screw each.</li><li><span data-ver="pocket">Thick part into the skull pocket; six bone screws.</span><span data-ver="flipped" hidden>Turned over onto the skull; six bone screws.</span></li></ol></details>
+<ol><li>Plug cable into the Frontend HDMI socket; lower the board stack and plug into the open tub (cable into the rear U-slot).</li>
+<li>Lay the probes into the two 1 × 1 mm rim holes; dab silicone around the rear cable exit and probe holes.</li>
+<li><span data-ver="flipped">Pour epoxy to 0.19 mm under the rim, drop all 3 strips into the rim notches (into wet epoxy), dab silicone outside the 6 tight wall slots, and close the lid.</span><span data-ver="pocket" hidden>Tack/glue Strips 1–3 inside the floor slots before board drop-in, dab silicone outside the wall slots, pour epoxy to 0.19 mm under the rim, and close the lid.</span></li>
+<li>Bend the outer titanium strip ends (16 mm) down ~1.0 mm to the bone, then fasten with six bone screws.</li></ol></details>
 
-<details><summary>Assumed sizes</summary>
-<ul><li>Plug 10.5 × 5.5 × 15 mm, cable 4.2 mm: typical values, no cable chosen. The sleeve must be made to the real plug.</li>
-<li>Box screws M1.4 × 3, bone screws 1.5 mm, dog bone 12.4 × 3.4 × 0.4 mm.</li><li>Chips 0.30 mm thick.</li><li>The lowest board connector, which nothing plugs into, is left off.</li>
-<li>Not tested: silicone seal, screw threads, printing, bend of the probes.</li></ul></details>
+<details><summary>Assumed sizes &amp; notes</summary>
+<ul><li>Plug moulding 10.5 × 5.5 × 15 mm, strain relief Ø5.2 mm, cable Ø4.2 mm (assumed; resize nose to real cable).</li>
+<li>4-hole titanium strip 35.4 × 3.4 × 0.4 mm, bone screws 1.5 mm (assumed).</li>
+<li>Lowest unused DF40 connector (J3) left off; 0.25 mm clearances sized for resin/SLA (PLA test prints may need light filing).</li>
+<li>Not yet printed or bench-tested.</li></ul></details>
 
 <details><summary>Single files</summary>
-<h3>Pocket · resin, 1.0 mm walls</h3><ul class="dl"><li><a href="downloads/Backend_Box_V15_pocket_resin_assembled.step" download>Backend_Box_V15_pocket_resin_assembled.step</a><span>Box, lid, 6 dog bones, box screws, bone screws, plug and cable, skull block, as named parts; no rounded edges · 1.1 MB</span></li><li><a href="downloads/Backend_Box_V15_pocket_resin_tub.step" download>Backend_Box_V15_pocket_resin_tub.step</a><span>Box alone · 726 KB</span></li><li><a href="downloads/Backend_Box_V15_pocket_resin_lid.step" download>Backend_Box_V15_pocket_resin_lid.step</a><span>Lid alone · 183 KB</span></li><li><a href="downloads/Backend_Box_V15_pocket_resin_tub.stl" download>Backend_Box_V15_pocket_resin_tub.stl</a><span>Box alone, for printing · 178 KB</span></li><li><a href="downloads/Backend_Box_V15_pocket_resin_lid.stl" download>Backend_Box_V15_pocket_resin_lid.stl</a><span>Lid alone, for printing · 9 KB</span></li><li><a href="downloads/Backend_Box_V15_pocket_resin_dimensions.json" download>Backend_Box_V15_pocket_resin_dimensions.json</a><span>Every size and parameter of this build · 7 KB</span></li></ul>
-<h3>Pocket · titanium, 0.5 mm walls</h3><ul class="dl"><li><a href="downloads/Backend_Box_V15_pocket_titanium_assembled.step" download>Backend_Box_V15_pocket_titanium_assembled.step</a><span>Box, lid, 6 dog bones, box screws, bone screws, plug and cable, skull block, as named parts; no rounded edges · 1.1 MB</span></li><li><a href="downloads/Backend_Box_V15_pocket_titanium_tub.step" download>Backend_Box_V15_pocket_titanium_tub.step</a><span>Box alone · 726 KB</span></li><li><a href="downloads/Backend_Box_V15_pocket_titanium_lid.step" download>Backend_Box_V15_pocket_titanium_lid.step</a><span>Lid alone · 183 KB</span></li><li><a href="downloads/Backend_Box_V15_pocket_titanium_tub.stl" download>Backend_Box_V15_pocket_titanium_tub.stl</a><span>Box alone, for printing · 178 KB</span></li><li><a href="downloads/Backend_Box_V15_pocket_titanium_lid.stl" download>Backend_Box_V15_pocket_titanium_lid.stl</a><span>Lid alone, for printing · 9 KB</span></li><li><a href="downloads/Backend_Box_V15_pocket_titanium_dimensions.json" download>Backend_Box_V15_pocket_titanium_dimensions.json</a><span>Every size and parameter of this build · 7 KB</span></li></ul>
-<h3>Flipped · resin, 1.0 mm walls</h3><ul class="dl"><li><a href="downloads/Backend_Box_V15_flipped_resin_assembled.step" download>Backend_Box_V15_flipped_resin_assembled.step</a><span>Box, lid, 6 dog bones, box screws, bone screws, plug and cable, skull block, as named parts; no rounded edges · 1.2 MB</span></li><li><a href="downloads/Backend_Box_V15_flipped_resin_tub.step" download>Backend_Box_V15_flipped_resin_tub.step</a><span>Box alone · 825 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_resin_lid.step" download>Backend_Box_V15_flipped_resin_lid.step</a><span>Lid alone · 183 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_resin_tub.stl" download>Backend_Box_V15_flipped_resin_tub.stl</a><span>Box alone, for printing · 183 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_resin_lid.stl" download>Backend_Box_V15_flipped_resin_lid.stl</a><span>Lid alone, for printing · 9 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_resin_dimensions.json" download>Backend_Box_V15_flipped_resin_dimensions.json</a><span>Every size and parameter of this build · 7 KB</span></li></ul>
-<h3>Flipped · titanium, 0.5 mm walls</h3><ul class="dl"><li><a href="downloads/Backend_Box_V15_flipped_titanium_assembled.step" download>Backend_Box_V15_flipped_titanium_assembled.step</a><span>Box, lid, 6 dog bones, box screws, bone screws, plug and cable, skull block, as named parts; no rounded edges · 1.2 MB</span></li><li><a href="downloads/Backend_Box_V15_flipped_titanium_tub.step" download>Backend_Box_V15_flipped_titanium_tub.step</a><span>Box alone · 825 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_titanium_lid.step" download>Backend_Box_V15_flipped_titanium_lid.step</a><span>Lid alone · 183 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_titanium_tub.stl" download>Backend_Box_V15_flipped_titanium_tub.stl</a><span>Box alone, for printing · 183 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_titanium_lid.stl" download>Backend_Box_V15_flipped_titanium_lid.stl</a><span>Lid alone, for printing · 9 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_titanium_dimensions.json" download>Backend_Box_V15_flipped_titanium_dimensions.json</a><span>Every size and parameter of this build · 7 KB</span></li></ul>
-<h3>Section drawings</h3><ul class="dl"><li><a href="downloads/Backend_Box_V15_pocket_section_drawings.html" download>Backend_Box_V15_pocket_section_drawings.html</a><span>Pocket version; opens in a browser · 305 KB</span></li><li><a href="downloads/Backend_Box_V15_flipped_section_drawings.html" download>Backend_Box_V15_flipped_section_drawings.html</a><span>Flipped version; opens in a browser · 368 KB</span></li></ul>
-<h3>Boards</h3><ul class="dl"><li><a href="downloads/Board_Stack_Option_A_V7.step" download>Board_Stack_Option_A_V7.step</a><span>Board stack alone, same coordinate frame as the box files · 20.1 MB</span></li></ul>
+<h3>3D Print Set · Flat on skull (primary)</h3><ul class="dl"><li><a href="downloads/Backend_Box_V17_flipped_print_plate_X1C_PLA.gcode.3mf" download>Backend_Box_V17_flipped_print_plate_X1C_PLA.gcode.3mf</a><span>Bambu Lab X1C sliced plate (7 parts incl. board-stack dummy, 0.12 mm PLA, 1 h 21 min, 16.4 g) · 1.5 MB</span></li><li><a href="downloads/Backend_Box_V17_flipped_print_plate.stl" download>Backend_Box_V17_flipped_print_plate.stl</a><span>Combined 7-part plate STL (z = 0, ready for any slicer) · 427 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_tub.stl" download>Backend_Box_V17_flipped_tub.stl</a><span>Tub alone, print-oriented open rim up · 33 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_lid.stl" download>Backend_Box_V17_flipped_lid.stl</a><span>Lid alone, print-oriented flat skull face down (zero supports) · 15 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_standin_board_stack_printable.stl" download>Backend_Box_V17_flipped_standin_board_stack_printable.stl</a><span>1-piece printable board-stack dummy with HDMI socket cutout for dry-fit · 19 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_standin_plug.stl" download>Backend_Box_V17_flipped_standin_plug.stl</a><span>Plug and cable stand-in · 35 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_standin_strip.stl" download>Backend_Box_V17_flipped_standin_strip.stl</a><span>4-hole mounting strip stand-in (print 3×) · 85 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_standin_board_stack_detailed_stl.zip" download>Backend_Box_V17_flipped_standin_board_stack_detailed_stl.zip</a><span>Optional full-detail 777-solid board-stack STL (ZIP) · 8.5 MB</span></li></ul>
+<h3>CAD Files · Flat on skull (primary)</h3><ul class="dl"><li><a href="downloads/Backend_Box_V17_flipped_assembled.step" download>Backend_Box_V17_flipped_assembled.step</a><span>Tub, lid, 3 strips, bone screws, plug &amp; cable, skull block (named parts, no fillets) · 973 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_tub.step" download>Backend_Box_V17_flipped_tub.step</a><span>Tub STEP alone · 402 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_lid.step" download>Backend_Box_V17_flipped_lid.step</a><span>Lid STEP alone · 304 KB</span></li><li><a href="downloads/Backend_Box_V17_flipped_dimensions.json" download>Backend_Box_V17_flipped_dimensions.json</a><span>Every dimension and parameter of the flat-on-skull build · 7 KB</span></li></ul>
+<h3>Skull pocket comparison</h3><ul class="dl"><li><a href="downloads/Backend_Box_V17_pocket_assembled.step" download>Backend_Box_V17_pocket_assembled.step</a><span>Tub, lid, 3 strips (Station 3 stepped), bone screws, plug &amp; cable, skull pocket block · 989 KB</span></li><li><a href="downloads/Backend_Box_V17_pocket_tub.step" download>Backend_Box_V17_pocket_tub.step</a><span>Pocket tub STEP alone · 455 KB</span></li><li><a href="downloads/Backend_Box_V17_pocket_lid.step" download>Backend_Box_V17_pocket_lid.step</a><span>Pocket lid STEP alone · 222 KB</span></li><li><a href="downloads/Backend_Box_V17_pocket_tub.stl" download>Backend_Box_V17_pocket_tub.stl</a><span>Pocket tub STL · 38 KB</span></li><li><a href="downloads/Backend_Box_V17_pocket_lid.stl" download>Backend_Box_V17_pocket_lid.stl</a><span>Pocket lid STL · 18 KB</span></li><li><a href="downloads/Backend_Box_V17_pocket_dimensions.json" download>Backend_Box_V17_pocket_dimensions.json</a><span>Every dimension and parameter of the pocket comparison build · 7 KB</span></li></ul>
+<h3>Section drawings</h3><ul class="dl"><li><a href="downloads/Backend_Box_V17_flipped_section_drawings.html" download>Backend_Box_V17_flipped_section_drawings.html</a><span>Flat on skull (primary) · 23 to-scale section drawings (HTML) · 419 KB</span></li><li><a href="downloads/Backend_Box_V17_pocket_section_drawings.html" download>Backend_Box_V17_pocket_section_drawings.html</a><span>Skull pocket comparison · 23 to-scale section drawings (HTML) · 328 KB</span></li></ul>
+<h3>Reference board stack</h3><ul class="dl"><li><a href="downloads/Board_Stack_Option_A_V7.step" download>Board_Stack_Option_A_V7.step</a><span>Full board stack STEP, same coordinate frame as the box files · 20.1 MB</span></li></ul>
 </details>
 </aside>
 <section class="view">
-<div class="bar"><button data-mode="3d" aria-pressed="true">3D model</button><button data-mode="drawings" aria-pressed="false">Section drawings</button><span>·</span><button data-opt="pocket">Pocket</button><button data-opt="flipped">Flipped</button><div class="only3d" style="display:contents"><span>·</span>
-<button id="b-glass" aria-pressed="true">See-through</button><button id="b-open" aria-pressed="false">Lid off</button><button id="b-stack" aria-pressed="true">Boards</button><button id="b-skull" aria-pressed="true">Skull</button><button id="b-dogs" aria-pressed="true" hidden>Dog bones</button><span>·</span><button id="v-iso">3D</button><button id="v-side">Side</button><button id="v-top">Top</button><button id="v-end" hidden>End</button><button id="v-bot" hidden>Bottom</button></div></div>
+<div class="bar"><button data-mode="3d" aria-pressed="true">3D model</button><button data-mode="drawings" aria-pressed="false">Section drawings</button><span>·</span><button data-opt="flipped">Flat on skull</button><button data-opt="pocket">Skull pocket</button><div class="only3d" style="display:contents"><span>·</span>
+<button id="b-glass" aria-pressed="true">See-through</button><button id="b-open" aria-pressed="false">On the bench</button><button id="b-stack" aria-pressed="true">Boards</button><button id="b-skull" aria-pressed="true">Skull</button><button id="b-dogs" aria-pressed="true" hidden>Strips</button><span>·</span><button id="v-iso">3D</button><button id="v-side">Side</button><button id="v-top">Top</button><button id="v-end" hidden>End</button><button id="v-bot" hidden>Bottom</button></div></div>
 <div id="stage"><canvas id="c"></canvas><div id="loading">Loading…</div></div>
 <iframe id="draw" title="Section drawings" style="display:none;flex:1;min-height:0;width:100%;border:0;background:#fff"></iframe>
 <div class="cap" id="cap">Drag to rotate · scroll to zoom</div>

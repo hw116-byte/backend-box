@@ -1,0 +1,477 @@
+{
+ "params": {
+  "label": "V17",
+  "placement": "pocket",
+  "lid": null,
+  "wall": 1.0,
+  "floor": null,
+  "clr": 0.25,
+  "clr_z": 0.25,
+  "stack": {
+   "x": 11.32,
+   "y0": -23.525,
+   "y1": 23.525,
+   "z0": 0.75,
+   "z_slab": 4.45,
+   "z1": 13.87,
+   "y_asic": 6.492,
+   "ldo_z0": 6.135,
+   "ldo_z1": 7.645,
+   "asic1_z0": 1.135,
+   "asic1_z1": 1.845,
+   "asic2_z0": 3.635,
+   "asic4_z1": 12.645
+  },
+  "cable_end_margin": 0.25,
+  "probe_end_margin": 2.5,
+  "lip": {
+   "h": 1.0,
+   "t": 1.0,
+   "gap": 0.15,
+   "play": 0.05
+  },
+  "cable": {
+   "x": 1.005,
+   "y_face": -20.12,
+   "z": 12.189,
+   "shell_w": 5.83,
+   "shell_t": 2.2,
+   "shell_L": 6.0,
+   "insert": 4.05,
+   "W": 10.5,
+   "T": 5.5,
+   "L": 15.0,
+   "relief_L": 8.0,
+   "relief_d": 5.2,
+   "od": 4.2,
+   "gap": 0.25
+  },
+  "probe": {
+   "xs": [
+    -1.5,
+    1.5
+   ],
+   "w": 1.0,
+   "h": 1.0
+  },
+  "strip": {
+   "ys": [
+    -19.0,
+    1.5,
+    16.3
+   ],
+   "t": 0.4,
+   "w": 3.4,
+   "hole": 1.8,
+   "inner_x": 5.33,
+   "outer_x": 16.0,
+   "slot_play": 0.3,
+   "slot_z_play": 0.1,
+   "guide_h": 0.45,
+   "guide_w": 0.8,
+   "step_leg_gap": 0.15
+  },
+  "holders": {
+   "gap": 0.15,
+   "rear_pad_y": [
+    -20.8,
+    -18.8
+   ],
+   "slab_pad_y": [
+    -11.2,
+    -8.8
+   ],
+   "slab_pad_x_in": 9.6,
+   "hump_pad_y": [
+    12.2,
+    21.0
+   ],
+   "hump_pad_x_in": 9.2,
+   "x_rib_rear_y": [
+    -11.2,
+    -8.8
+   ],
+   "x_rib_head_y": [
+    20.4,
+    22.4
+   ],
+   "y_stop_rear_x": [
+    8.5,
+    10.5
+   ],
+   "y_stop_front_x": [
+    10.4,
+    11.77
+   ],
+   "lid_rear_post_x": [
+    8.6,
+    10.6
+   ],
+   "lid_rear_post_y": [
+    -23.0,
+    -21.0
+   ],
+   "lid_front_post_x": [
+    8.75,
+    10.75
+   ],
+   "lid_front_post_y": [
+    12.1,
+    14.1
+   ]
+  },
+  "bone": {
+   "t": 10.0,
+   "gap": 0.8
+  }
+ },
+ "placement": "thick part in 4.0 mm skull pocket, 3 strips inside box potted in epoxy, form-fitting cable nose",
+ "flipped": false,
+ "cable": "end, form-fitting nose",
+ "tub": {
+  "solids": 1,
+  "volume_mm3": 3537.1,
+  "valid": true,
+  "bbox": [
+   -12.57,
+   -38.32,
+   -0.5,
+   12.57,
+   27.025,
+   14.12
+  ]
+ },
+ "lid": {
+  "solids": 1,
+  "volume_mm3": 1720.6,
+  "valid": true,
+  "bbox": [
+   -12.57,
+   -38.32,
+   7.795,
+   12.57,
+   27.025,
+   16.189
+  ]
+ },
+ "box": {
+  "height_mm": 15.62,
+  "width_mm": 25.14,
+  "length_mm": 51.8,
+  "height_above_skull_mm": 11.92,
+  "thin_part_above_skull_mm": 11.92,
+  "lid_mm": 1.0,
+  "length_with_nose_mm": 65.345,
+  "wall_mm": 1.0,
+  "floor_mm": 1.0,
+  "step_mm": 3.7,
+  "thick_part_length_mm": 21.783,
+  "thin_part_height_mm": 11.92,
+  "pocket_mm": {
+   "depth": 4.0,
+   "length": 23.383,
+   "width": 26.74
+  },
+  "pour": {
+   "lid_goes_into_epoxy_mm3": 184.0,
+   "open_area_mm2": 1152.4,
+   "level_rise_mm": 0.16
+  },
+  "material_mm3": 5257.7,
+  "titanium_g": 23.29,
+  "resin_g": 6.31,
+  "fillets": 0,
+  "z": {
+   "bottom": -0.5,
+   "hump_bottom": -0.5,
+   "thin_part_underside": 3.2,
+   "thin_floor": 4.2,
+   "thick_floor": 0.5,
+   "skull": 3.2,
+   "split": 14.12,
+   "top": 15.12,
+   "pocket_bottom": -0.8
+  },
+  "y": {
+   "cable_end": -24.775,
+   "cable_end_inner": -23.775,
+   "step_outer": 5.242,
+   "step_inner": 6.242,
+   "tip_inner": 26.025,
+   "tip_end": 27.025
+  },
+  "x_inner": 11.57,
+  "cavity_corner_radius": 0.0,
+  "plug_inside_mm": 1.7,
+  "plug_outside_mm": 12.3,
+  "cable_slot": {
+   "x": [
+    -4.495,
+    6.505
+   ],
+   "z": [
+    9.189,
+    14.12
+   ]
+  },
+  "plug": {
+   "shell_rear_y": -22.07,
+   "shell_front_y": -16.07,
+   "moulding_rear_y": -37.07,
+   "moulding_top_z": 14.939,
+   "moulding_bottom_z": 9.439,
+   "moulding_over_rim_mm": 0.819,
+   "moulding_under_lid_top_mm": 0.181,
+   "lid_over_plug": "closed_hood",
+   "moulding_to_skull_mm": 6.239,
+   "nose": {
+    "y": [
+     -38.32,
+     -24.775
+    ],
+    "y_in": -37.32,
+    "hood_y_end": -20.82,
+    "x": [
+     -5.495,
+     7.505
+    ],
+    "x_in": [
+     -4.495,
+     6.505
+    ],
+    "z_bot_out": 8.189,
+    "z_bot_in": 9.189,
+    "z_top_in": 15.189,
+    "z_top_out": 16.189,
+    "width_mm": 13.0,
+    "length_mm": 13.545,
+    "exit_hole_d_mm": 5.7,
+    "exit_hole_bare_cable_d_mm": 4.7,
+    "gap_mm": 0.25,
+    "wall_mm": 1.0
+   }
+  },
+  "probe_exits": {
+   "x": [
+    -1.5,
+    1.5
+   ],
+   "size_mm": [
+    1.0,
+    1.0
+   ],
+   "z": [
+    13.12,
+    14.12
+   ],
+   "above_skull_mm": 9.92
+  },
+  "strips": {
+   "mode": "inside_box_potted",
+   "count": 3,
+   "strip_mm": [
+    35.4,
+    3.4,
+    0.4
+   ],
+   "holes_x": [
+    -16.0,
+    -5.33,
+    5.33,
+    16.0
+   ],
+   "pitch_mm": 10.67,
+   "hole_d_mm": 1.8,
+   "slot_mm": [
+    3.7,
+    0.5
+   ],
+   "guide_mm": [
+    0.8,
+    0.45
+   ],
+   "step_leg_gap_mm": 0.15,
+   "ys": [
+    -19.0,
+    1.5,
+    16.3
+   ],
+   "stations": [
+    {
+     "station": 1,
+     "y": -19.0,
+     "kind": "inside thin-part floor on zs = 4.20 mm (potted in epoxy)",
+     "plate_z": [
+      4.2,
+      4.6
+     ],
+     "slot_z": [
+      4.2,
+      4.7
+     ],
+     "above_skull_or_step_mm": 1.0,
+     "inner_holes_xy": [
+      [
+       -5.33,
+       -19.0
+      ],
+      [
+       5.33,
+       -19.0
+      ]
+     ],
+     "skull_holes_xy": [
+      [
+       -16.0,
+       -19.0
+      ],
+      [
+       16.0,
+       -19.0
+      ]
+     ]
+    },
+    {
+     "station": 2,
+     "y": 1.5,
+     "kind": "inside thin-part floor on zs = 4.20 mm (potted in epoxy)",
+     "plate_z": [
+      4.2,
+      4.6
+     ],
+     "slot_z": [
+      4.2,
+      4.7
+     ],
+     "above_skull_or_step_mm": 1.0,
+     "inner_holes_xy": [
+      [
+       -5.33,
+       1.5
+      ],
+      [
+       5.33,
+       1.5
+      ]
+     ],
+     "skull_holes_xy": [
+      [
+       -16.0,
+       1.5
+      ],
+      [
+       16.0,
+       1.5
+      ]
+     ]
+    },
+    {
+     "station": 3,
+     "y": 16.3,
+     "kind": "inside thick floor on zh = 0.50 mm + 2.70 mm step visual to skull",
+     "plate_z": [
+      0.5,
+      3.6
+     ],
+     "slot_z": [
+      0.5,
+      1.0
+     ],
+     "above_skull_or_step_mm": 2.7,
+     "inner_holes_xy": [
+      [
+       -5.33,
+       16.3
+      ],
+      [
+       5.33,
+       16.3
+      ]
+     ],
+     "skull_holes_xy": [
+      [
+       -16.0,
+       16.3
+      ],
+      [
+       16.0,
+       16.3
+      ]
+     ]
+    }
+   ],
+   "inner_holes_xy": [
+    [
+     -5.33,
+     -19.0
+    ],
+    [
+     5.33,
+     -19.0
+    ],
+    [
+     -5.33,
+     1.5
+    ],
+    [
+     5.33,
+     1.5
+    ],
+    [
+     -5.33,
+     16.3
+    ],
+    [
+     5.33,
+     16.3
+    ]
+   ],
+   "skull_holes_xy": [
+    [
+     -16.0,
+     -19.0
+    ],
+    [
+     16.0,
+     -19.0
+    ],
+    [
+     -16.0,
+     1.5
+    ],
+    [
+     16.0,
+     1.5
+    ],
+    [
+     -16.0,
+     16.3
+    ],
+    [
+     16.0,
+     16.3
+    ]
+   ],
+   "width_over_strips_mm": 35.4
+  },
+  "holders": {
+   "gap_mm": 0.15,
+   "rear_pad_y": [
+    -20.8,
+    -18.8
+   ],
+   "pad_top_z": 5.985,
+   "thick_pad_top_z": 0.985,
+   "rib_top_z": 12.82,
+   "lid_post_bottom_z": [
+    7.795,
+    12.795
+   ],
+   "pad_trimmed_for_parts": []
+  },
+  "free_past_boards_mm": {
+   "probe_end": 2.5,
+   "cable_end": 0.25
+  }
+ }
+}
