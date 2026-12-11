@@ -26,6 +26,8 @@ function travel(){
 function setVersion(v){
  variant=v;const step=v==='step',n=step?14:12;
  all('[data-v]').forEach(b=>press(b,b.dataset.v===v));model?.setVariant(v);
+ $('directStep').href='v19/downloads/V19_'+v+'_bench.step';
+ $('directStep').textContent=step?'Stepped STEP':'Flat STEP';
  $('hgt').textContent=step?'15.62':'15.87';
  $('dimnote').textContent=step?'Housing in mm. The step extends 3.70 mm below the seating plane.':'Housing in mm. The mounting strips span 35.40 mm overall.';
  $('feature').textContent=step?'Strip C to ASIC 2':'Strip A to HDMI';

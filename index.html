@@ -6,7 +6,7 @@
 <title>Backend Box · V19</title>
 <meta name="description" content="Inspect the 4K enclosure, compare both mounting orientations and download the V19 drawings, STEP models and print plates.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23007067' d='M1 9 16 1 31 9 16 17zM1 12l15 8 15-8v10l-15 9-15-9z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23126a71'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='22' font-family='Arial'%3E4K%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="v19/style.css">
 <script defer src="v19/sheets.js"></script>
 <script defer src="v19/model.js"></script>
@@ -15,9 +15,6 @@
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></symbol>
-<symbol id="i-draw" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18m-7 0v5M7 8h5v4H7zm9 0h1m-1 3h1"/></symbol>
-<symbol id="i-strip" viewBox="0 0 24 24"><g transform="rotate(-36 12 12)"><rect x="1" y="8" width="22" height="8" rx="4"/><path stroke-width="2.3" d="M5 12h.1M9.65 12h.1M14.3 12h.1M19 12h.1"/></g></symbol>
-<symbol id="i-file" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v1M3 7v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9H3"/></symbol>
 <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5.5 12 5c6 0 10 7 10 7l-3 4M5 8l-3 4s4 7 10 7l4-.6M10 10a3 3 0 0 0 4 4"/></symbol>
@@ -30,19 +27,22 @@
 <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4v.5"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H5a2 2 0 0 0-2 2v10h2"/></symbol>
 </svg>
-<header>
-<a class="brand" href="?" data-go="model"><svg width="34" height="34" viewBox="0 0 35 35" fill="none" aria-hidden="true"><path fill="#00796d" d="M1 10 17.5 1 34 10 17.5 19z"/><path fill="#164156" d="M1 14 16 22v12L1 26z"/><path fill="#139685" d="M19 22 34 14v12l-15 8z"/><path fill="#fff" d="m9 10 8.5-4.5L26 10l-8.5 4.5z" opacity=".34"/></svg>Backend Box <small>V19</small></a>
-<nav aria-label="Project views">
-<a href="?" data-go="model" aria-current="page"><i data-i="box"></i>3D model</a>
-<a href="?view=drawings" data-go="drawings"><i data-i="draw"></i>Drawings</a>
-<a href="?view=dogbone" data-go="dogbone"><i data-i="strip"></i>Dogbone</a>
-<a href="?view=downloads" data-go="downloads"><i data-i="file"></i>Downloads</a>
-</nav>
-<a class="primary main-dl" href="?view=downloads#kit" data-bundle="kit"><i data-i="get"></i>Download kit</a>
+<header class="bar">
+<a class="brand" href="https://hw116-byte.github.io/4K-System/">4K neural recording · Backend Box</a>
+<div class="bar-links"><a href="https://hw116-byte.github.io/4K-System/"><b>System overview</b></a><a class="datasheet" href="https://hw116-byte.github.io/4K-System/datasheet/">Datasheet</a><a href="v17.html">V17 archive</a><a class="repo" href="https://github.com/hw116-byte/backend-box">GitHub files</a></div>
 </header>
 <main>
+<div class="heading-row">
+<div class="title-link"><h1>Backend Box V19</h1>
+<a class="primary main-dl" href="?view=downloads#kit" data-bundle="kit">Download kit</a></div>
+<nav aria-label="Project views" class="approach-switch">
+<a href="?" data-go="model" aria-current="page">3D model</a>
+<a href="?view=drawings" data-go="drawings">Section drawings</a>
+<a href="?view=dogbone" data-go="dogbone">Dogbone</a>
+<a href="?view=downloads" data-go="downloads">Downloads</a>
+</nav>
+</div>
 <div id="model" class="workspace">
 <section id="stage" aria-label="3D enclosure viewer">
 <div class="toolbar">
@@ -57,7 +57,7 @@
 </section>
 <aside id="inspector">
 <section>
-<h1>Enclosure</h1>
+<h2>Enclosure</h2>
 <div class="variants"><button data-v="flat" aria-pressed="true">Flat side down</button><button data-v="step" aria-pressed="false">Step side down</button></div>
 <div class="stats"><div><span>Length</span><b>51.80</b></div><div><span>Width</span><b>25.14</b></div><div><span>Height</span><b id="hgt">15.87</b></div></div>
 <p id="dimnote">Maximum dimensions in mm, excluding the strips and cable.</p>
@@ -71,11 +71,11 @@
 <div class="row"><label for="travel">Relative motion</label><output for="travel" id="motion"></output></div>
 <input id="travel" type="range" min="0" max="150" value="0" aria-label="Relative motion toward contact in micrometres"><p id="motionNote"></p></details>
 </section>
-<div class="foot"><span>Bench prototype</span><a href="v17.html">V17 archive</a></div>
+<section class="bench"><h2>Bench files</h2><p>Test the connected dummy first. The plates are unsliced.</p><div class="bench-links"><a href="v19/downloads/Backend_Box_V19_Drawings.pdf" download>Drawing PDF</a><a href="v19/downloads/Backend_Box_V19_Both.3mf" download>Both sets · 3MF</a><a id="directStep" href="v19/downloads/V19_flat_bench.step" download>Flat STEP</a></div></section>
 </aside>
 </div>
 <div id="drawings" class="workspace" hidden>
-<aside class="sheetnav"><div class="row"><h1>Drawings</h1><a href="v19/downloads/Backend_Box_V19_Drawings.pdf" class="under" download><i data-i="get"></i>PDF</a></div>
+<aside class="sheetnav"><div class="row"><h2>Drawings</h2><a href="v19/downloads/Backend_Box_V19_Drawings.pdf" class="under" download><i data-i="get"></i>PDF</a></div>
 <div id="sheets"></div><select id="sheetSelect" aria-label="Choose drawing"></select></aside>
 <section class="reader" aria-label="Drawing viewer">
 <div class="toolbar">
@@ -84,7 +84,7 @@
 <div id="paperArea" tabindex="0" aria-label="Drawing. Use Page Up or Page Down to change sheets."><div id="paper"><img id="diagram" alt=""><div id="targets"></div></div></div>
 </section></div>
 <article id="dogbone" hidden>
-<div class="pagehead"><div><h1>Four-hole dogbone</h1><p>One straight titanium strip fits all three mounting stations in the CAD model.</p></div><a class="primary" href="v19/downloads/V19_Dogbone.zip" download><i data-i="get"></i>Quote package</a></div>
+<div class="pagehead"><div><h2 class="title">Four-hole dogbone</h2><p>One straight titanium strip fits all three mounting stations in the CAD model.</p></div><a class="primary" href="v19/downloads/V19_Dogbone.zip" download><i data-i="get"></i>Quote package</a></div>
 <div class="blueprint">
 <svg viewBox="0 0 780 220" role="img" aria-label="Rounded 35.40 by 3.40 millimeter strip, 32.00 millimeters across the outer hole centers, 4 through holes diameter 1.80">
 <defs><linearGradient id="gold" x2="0" y2="100%"><stop stop-color="#ffd786"/><stop offset="1" stop-color="#f1ac3a"/></linearGradient></defs>
@@ -104,10 +104,10 @@
 <div class="caution"><i data-i="info"></i><p><b>For bench testing only.</b> Confirm grade, finished thickness, flatness and hole positions before ordering. The stepped model has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm above strip C</a>. Implant suitability has not been evaluated.</p></div>
 </article>
 <article id="downloads" hidden>
-<div class="pagehead"><div><h1>Downloads</h1><p>V19 files for mechanical review and bench testing.</p></div></div>
+<div class="pagehead"><div><h2 class="title">Downloads</h2><p>V19 files for mechanical review and bench testing.</p></div></div>
 <div id="files"></div>
 <div class="caution"><i data-i="info"></i><p>All print plates are unsliced. Select a printer, material and supports before printing. The CAD model omits the unused bottom DF40 connector.</p></div>
-<div class="archive"><a href="v17.html">V17 archive</a><a href="https://hw116-byte.github.io/4K-System/">4K System</a></div>
+
 </article>
 </main>
 <div id="transfer" hidden role="status"><span id="transferText"></span><button id="dismiss" aria-label="Dismiss">×</button></div>
