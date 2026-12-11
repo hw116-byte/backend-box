@@ -38,10 +38,21 @@ document.getElementById('v-iso').onclick = () => view(55, 26); document.getEleme
 document.getElementById('v-end').onclick = () => view(180, 4); document.getElementById('v-top').onclick = () => view(0.01, 89.9);
 document.getElementById('v-bot').onclick = () => { state.skull = false; apply(); view(180.01, -89.9); };
 const NAMES = { pocket: 'thick part in a skull pocket, lid under the skin · resin, 1.0 mm walls', flipped: 'flipped: lid and plug side on the skull, no pocket · resin, 1.0 mm walls' }, cache = {}, loading = document.getElementById('loading');
+let cur = 'pocket', mode = '3d'; const frame = document.getElementById('draw');
+function url() { const q = [cur === 'flipped' ? 'v=flipped' : '', mode === 'drawings' ? 'view=drawings' : ''].filter(Boolean).join('&'); history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); }
+function setMode(m) {
+  mode = m; const d = m === 'drawings';
+  stage.style.display = d ? 'none' : ''; frame.style.display = d ? '' : 'none'; document.getElementById('cap').style.display = d ? 'none' : '';
+  for (const e of document.querySelectorAll('.only3d')) e.style.display = d ? 'none' : 'contents';
+  for (const bt of document.querySelectorAll('[data-mode]')) bt.setAttribute('aria-pressed', bt.dataset.mode === m);
+  if (d) { const u = `v15/${cur}/details/index.html?v=20261210-v15b`; if (frame.dataset.src !== u) { frame.dataset.src = u; frame.src = u; } } else size();
+  url();
+}
+for (const bt of document.querySelectorAll('[data-mode]')) bt.onclick = e => { e.preventDefault(); setMode(bt.dataset.mode); };
 async function show(k) {
   loading.style.display = '';
   if (!cache[k]) {
-    const [g, i, t] = await Promise.all([load(`v15/${k}/backend-box-v15.glb?v=20261210-v15a`), fetch(`v15/${k}/box.json?v=20261210-v15a`).then(r => r.json()), fetch(`v15/${k}/box-ti.json?v=20261210-v15a`).then(r => r.json())]);
+    const [g, i, t] = await Promise.all([load(`v15/${k}/backend-box-v15.glb?v=20261210-v15b`), fetch(`v15/${k}/box.json?v=20261210-v15b`).then(r => r.json()), fetch(`v15/${k}/box-ti.json?v=20261210-v15b`).then(r => r.json())]);
     const n = { g, screws: [], dogs: [], fixs: [] };
     g.traverse(o => { if (!o.isMesh) return; const nm = o.name || o.parent.name, key = nm.startsWith('screw') ? 'screw' : nm.startsWith('dog') ? 'dog' : nm.startsWith('fix') ? 'fix' : nm;
       o.material = mat(COL[key] ?? 0x999999, key === 'tub' || key === 'lid' ? { side: THREE.DoubleSide } : key === 'bone' ? { transparent: true, opacity: 0.55, roughness: 0.9, metalness: 0, depthWrite: false } : {});
@@ -53,10 +64,10 @@ async function show(k) {
   for (const el of document.querySelectorAll('[data-ver]')) el.hidden = el.dataset.ver !== k;
   for (const bt of document.querySelectorAll('[data-opt]')) bt.setAttribute('aria-pressed', bt.dataset.opt === k);
   document.getElementById('b-open').textContent = I.flipped ? 'On the bench' : 'Lid off'; document.getElementById('which').textContent = NAMES[k];
-  history.replaceState(null, '', k === 'flipped' ? '?v=flipped' : location.pathname);
-  apply(); loading.style.display = 'none';
+  cur = k; apply(); loading.style.display = 'none'; setMode(mode);
 }
 for (const bt of document.querySelectorAll('[data-opt]')) bt.onclick = () => show(bt.dataset.opt);
-await show(new URLSearchParams(location.search).get('v') === 'flipped' ? 'flipped' : 'pocket');
+const QS = new URLSearchParams(location.search); mode = QS.get('view') === 'drawings' ? 'drawings' : '3d';
+await show(QS.get('v') === 'flipped' ? 'flipped' : 'pocket');
 try { stack = await load('stack-a-v7-asic1p0.glb?v=20261210-e1'); stack.traverse(o => { if (o.isMesh) o.material = mat(0x2f6b46, { metalness: 0.05, roughness: 0.8 }); }); turn.add(stack); apply(); } catch (e) { console.warn('boards not loaded', e); }
 window.__v15 = { state, apply, view, show };

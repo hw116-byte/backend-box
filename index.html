@@ -25,7 +25,7 @@ button{font:13px Arial,Helvetica,sans-serif;cursor:pointer;background:#fff;color
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 @media(max-width:820px){.layout{grid-template-columns:1fr;height:auto}.view{height:70vh;order:-1}aside{border-right:0}}
 </style>
-<script type="module" src="viewer.js?v=20261210-v15a"></script></head><body>
+<script type="module" src="viewer.js?v=20261210-v15b"></script></head><body>
 <div class="layout">
 <aside>
 <div class="top-links">
@@ -37,8 +37,7 @@ button{font:13px Arial,Helvetica,sans-serif;cursor:pointer;background:#fff;color
 <p class="sub">The 4K enclosure around one head stack. The plug is held in a sleeve and sealed against epoxy, six ears outside the walls hold the dog bones, and the probes leave through two holes in the middle. Shown in two ways of placing it on the skull.</p>
 <h3 style="margin-top:0">Shown: <span id="which"></span></h3>
 <table id="size"></table>
-<div data-ver="pocket"><p style="margin:10px 0 0"><a href="v15/pocket/details/"><b>Every corner, to scale: 23 section drawings</b></a></p></div>
-<div data-ver="flipped" hidden><p style="margin:10px 0 0"><a href="v15/flipped/details/"><b>Every corner, to scale: 23 section drawings</b></a></p></div>
+<p style="margin:10px 0 0"><a href="?view=drawings" data-mode="drawings"><b>Section drawings: every corner, to scale (23)</b></a><span data-ver="pocket"> · <a href="v15/pocket/details/">as a full page</a></span><span data-ver="flipped" hidden> · <a href="v15/flipped/details/">as a full page</a></span></p>
 
 <h2>Two placements</h2>
 <table><tr><td></td><td style="text-align:left;white-space:normal">Pocket</td><td style="white-space:normal">Flipped</td></tr>
@@ -83,8 +82,9 @@ button{font:13px Arial,Helvetica,sans-serif;cursor:pointer;background:#fff;color
 <p style="margin:10px 0 0;color:var(--mute);font-size:12px">All files are in the board-stack frame with the lid at +z, for both placements.</p>
 </aside>
 <section class="view">
-<div class="bar"><span>Version</span><button data-opt="pocket">Thick part in a skull pocket</button><button data-opt="flipped">Flipped: lid side on the skull</button><span>Show</span>
-<button id="b-glass" aria-pressed="true">See-through</button><button id="b-open" aria-pressed="false">Lid off</button><button id="b-stack" aria-pressed="true">Boards</button><button id="b-dogs" aria-pressed="true">Dog bones</button><button id="b-skull" aria-pressed="true">Skull</button><span>View</span><button id="v-iso">3D</button><button id="v-side">Side</button><button id="v-end">End</button><button id="v-top">Top</button><button id="v-bot">Bottom</button></div>
+<div class="bar"><span>Look at</span><button data-mode="3d" aria-pressed="true">3D model</button><button data-mode="drawings" aria-pressed="false">Section drawings</button><span>Version</span><button data-opt="pocket">Thick part in a skull pocket</button><button data-opt="flipped">Flipped: lid side on the skull</button><div class="only3d" style="display:contents"><span>Show</span>
+<button id="b-glass" aria-pressed="true">See-through</button><button id="b-open" aria-pressed="false">Lid off</button><button id="b-stack" aria-pressed="true">Boards</button><button id="b-dogs" aria-pressed="true">Dog bones</button><button id="b-skull" aria-pressed="true">Skull</button><span>View</span><button id="v-iso">3D</button><button id="v-side">Side</button><button id="v-end">End</button><button id="v-top">Top</button><button id="v-bot">Bottom</button></div></div>
 <div id="stage"><canvas id="c"></canvas><div id="loading">Loading…</div></div>
-<div class="cap">Drag to rotate · scroll to zoom<span class="key" style="background:#b9c3cc"></span>box<span class="key" style="background:#7fa7c9"></span>lid<span class="key" style="background:#8e8f96"></span>dog bones<span class="key" style="background:#c0392b"></span>box screws<span class="key" style="background:#e3d8bd"></span>skull bone, 10 mm<span class="key" style="background:#222"></span>plug and cable<span class="key" style="background:#2f6b46"></span>boards</div>
+<iframe id="draw" title="Section drawings" style="display:none;flex:1;min-height:0;width:100%;border:0;background:#fff"></iframe>
+<div class="cap" id="cap">Drag to rotate · scroll to zoom<span class="key" style="background:#b9c3cc"></span>box<span class="key" style="background:#7fa7c9"></span>lid<span class="key" style="background:#8e8f96"></span>dog bones<span class="key" style="background:#c0392b"></span>box screws<span class="key" style="background:#e3d8bd"></span>skull bone, 10 mm<span class="key" style="background:#222"></span>plug and cable<span class="key" style="background:#2f6b46"></span>boards</div>
 </section></div></body></html>
