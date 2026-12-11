@@ -28,9 +28,12 @@ function apply() {
   b.bone.visible = state.skull && !bench; for (const s of b.screws) s.visible = state.dogs && state.skull && !bench; for (const d of b.dogs) d.visible = state.dogs; for (const d of b.fixs) d.visible = state.dogs;
   if (stack) stack.visible = state.stack;
   for (const [id, k] of [['b-glass', 'glass'], ['b-open', 'open'], ['b-stack', 'stack'], ['b-skull', 'skull'], ['b-dogs', 'dogs']]) document.getElementById(id).setAttribute('aria-pressed', state[k]);
-  const x = I.box, t = T.box, f = v => v.toFixed(1), rows = [...(I.flipped ? [['Above the skull, large boards', f(x.thin_part_above_skull_mm) + ' mm'], ['Above the skull, chip boards', f(x.height_above_skull_mm) + ' mm']] : [['Height above the skull', f(x.height_above_skull_mm) + ' mm']]), ['Whole height, thick part', f(x.height_mm) + ' mm'], ['Pocket in the skull', x.pocket_mm ? `${f(x.pocket_mm.depth)} deep, ${f(x.pocket_mm.length)} × ${f(x.pocket_mm.width)} mm` : 'none'], ['Width', f(x.width_mm) + ' mm'], ['Width over the ears', f(x.dog_bones.width_over_ears_mm) + ' mm'], ['Width over the dog bones', f(x.dog_bones.width_over_dog_bones_mm) + ' mm'], ['Length', f(x.length_mm) + ' mm'], ['Length with the plug sleeve', f(x.length_with_sleeve_mm) + ' mm'], ['Plug moulding held', f(x.plug.sleeve.moulding_held_mm) + ' mm of ' + f(I.params.cable.L) + ' mm'], ['Plug above the skull', f(x.plug.moulding_to_skull_mm) + ' mm'],
-    ['Walls and floor (resin test print)', f(x.wall_mm) + ' mm'], ['Weight in resin', f(x.resin_g) + ' g'],
-    ['Titanium, above the skull', `${f(I.flipped ? t.thin_part_above_skull_mm : t.height_above_skull_mm)}${I.flipped ? ' / ' + f(t.height_above_skull_mm) : ''} mm`], ['Titanium, weight', f(t.titanium_g) + ' g']];
+  const x = I.box, t = T.box, f = v => v.toFixed(1), rows = [
+    ['Above the skull', I.flipped ? `${f(x.thin_part_above_skull_mm)} mm, ${f(x.height_above_skull_mm)} mm over the chip boards` : f(x.height_above_skull_mm) + ' mm'],
+    ['Pocket in the skull', x.pocket_mm ? f(x.pocket_mm.depth) + ' mm deep' : 'none'],
+    ['Box, width × length × height', `${f(x.width_mm)} × ${f(x.length_mm)} × ${f(x.height_mm)} mm`],
+    ['Width over the dog bones', f(x.dog_bones.width_over_dog_bones_mm) + ' mm'],
+    ['Weight, resin / titanium', `${f(x.resin_g)} g / ${f(t.titanium_g)} g`]];
   document.getElementById('size').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 }
 for (const [id, k] of [['b-glass', 'glass'], ['b-open', 'open'], ['b-stack', 'stack'], ['b-skull', 'skull'], ['b-dogs', 'dogs']]) document.getElementById(id).onclick = () => { state[k] = !state[k]; apply(); };
@@ -45,14 +48,14 @@ function setMode(m) {
   stage.style.display = d ? 'none' : ''; frame.style.display = d ? '' : 'none'; document.getElementById('cap').style.display = d ? 'none' : '';
   for (const e of document.querySelectorAll('.only3d')) e.style.display = d ? 'none' : 'contents';
   for (const bt of document.querySelectorAll('[data-mode]')) bt.setAttribute('aria-pressed', bt.dataset.mode === m);
-  if (d) { const u = `v15/${cur}/details/index.html?v=20261210-v15b`; if (frame.dataset.src !== u) { frame.dataset.src = u; frame.src = u; } } else size();
+  if (d) { const u = `v15/${cur}/details/index.html?v=20261210-v15c`; if (frame.dataset.src !== u) { frame.dataset.src = u; frame.src = u; } } else size();
   url();
 }
 for (const bt of document.querySelectorAll('[data-mode]')) bt.onclick = e => { e.preventDefault(); setMode(bt.dataset.mode); };
 async function show(k) {
   loading.style.display = '';
   if (!cache[k]) {
-    const [g, i, t] = await Promise.all([load(`v15/${k}/backend-box-v15.glb?v=20261210-v15b`), fetch(`v15/${k}/box.json?v=20261210-v15b`).then(r => r.json()), fetch(`v15/${k}/box-ti.json?v=20261210-v15b`).then(r => r.json())]);
+    const [g, i, t] = await Promise.all([load(`v15/${k}/backend-box-v15.glb?v=20261210-v15c`), fetch(`v15/${k}/box.json?v=20261210-v15c`).then(r => r.json()), fetch(`v15/${k}/box-ti.json?v=20261210-v15c`).then(r => r.json())]);
     const n = { g, screws: [], dogs: [], fixs: [] };
     g.traverse(o => { if (!o.isMesh) return; const nm = o.name || o.parent.name, key = nm.startsWith('screw') ? 'screw' : nm.startsWith('dog') ? 'dog' : nm.startsWith('fix') ? 'fix' : nm;
       o.material = mat(COL[key] ?? 0x999999, key === 'tub' || key === 'lid' ? { side: THREE.DoubleSide } : key === 'bone' ? { transparent: true, opacity: 0.55, roughness: 0.9, metalness: 0, depthWrite: false } : {});
