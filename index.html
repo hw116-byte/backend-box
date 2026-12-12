@@ -7,10 +7,10 @@
 <meta name="description" content="Inspect the 4K enclosure, compare both mounting orientations and download the V19 drawings, STEP models and print plates.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23126a71'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='22' font-family='Arial'%3E4K%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="v19/style.css?shape=1">
+<link rel="stylesheet" href="v19/style.css?shape=base2">
 <script defer src="v19/sheets.js?wing=10"></script>
 <script defer src="v19/model.js?wing=10"></script>
-<script defer src="v19/site.js?shape=1"></script>
+<script defer src="v19/site.js?shape=base2"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -93,7 +93,7 @@
 <button data-sk="iso">Interface</button>
 <button data-sk="side">Side</button>
 <button data-sk="top">Top</button>
-<button data-sk="end">Probe end</button>
+<button data-sk="end">Probe end</button><button data-sk="under">Underside</button>
 </div>
 <div class="cluster tools"><button id="sk-reset" title="Reset skull view" aria-label="Reset skull view"><i data-i="reset"></i></button><button id="sk-max" title="Expand skull view" aria-label="Expand skull view"><i data-i="expand"></i></button></div>
 </div>
@@ -103,7 +103,7 @@
 <button data-surface="pocket" aria-pressed="false">Pocket concept</button>
 <button data-surface="empty" aria-pressed="false">Pocket only</button>
 </div>
-<label class="cap-option" title="Show a removable curved shell over the original housing"><input type="checkbox" id="sk-cap"> Rounded cover</label>
+<label class="curve-option" title="Compare the original enclosure with a curved insert on the skull-facing side"><input type="checkbox" id="sk-curve"> Curved base</label>
 </div>
 <div id="sk-field">
 
@@ -140,14 +140,14 @@
 </aside>
 
 </div>
-<p class="sk-credit"><strong>Concept view only.</strong> The teal recess is a visual aid. The rounded cover sits over the original enclosure. Neither changes the V19 print files. The reference is an adult sheep micro-CT scan, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. The illustration cannot establish available bone thickness, fit or fixation.</p>
+<p class="sk-credit"><strong>Concept view only.</strong> The teal recess is a visual aid. The blue insert curves beneath the enclosure, leaving the lid and upper face unchanged. Neither changes the V19 print files. The reference is an adult sheep micro-CT scan, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. The illustration cannot establish available bone thickness, fit or fixation.</p>
 <section id="sk-compare">
 <div class="row"><h2>Both orientations on the uncut scan</h2><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" download class="under">Download uncut comparison</a></div>
 <div class="sk-pair">
 <figure><img src="v19/skull/flat.jpg?wing=10" alt="Flat lid down with exposed gold strips and two purple probes at the low edge" width="960" height="513" loading="lazy">
-<figcaption><h3>Flat side down</h3><p>The lid faces the skull. The undersides of A, B and C sit 1.05 mm above the lid face. Both probe openings are centered 1.50 mm above it.</p><button class="sk-preview" data-sk-demo="flat">Preview flat side with pocket and cover ↑</button></figcaption></figure>
+<figcaption><h3>Flat side down</h3><p>The lid faces the skull. The undersides of A, B and C sit 1.05 mm above the lid face. Both probe openings are centered 1.50 mm above it.</p><button class="sk-preview" data-sk-demo="flat">Preview flat side with pocket and curved base ↑</button></figcaption></figure>
 <figure><img src="v19/skull/step.jpg?wing=10" alt="Stepped housing down, lid facing out and two purple probes leaving the upper edge" width="960" height="513" loading="lazy">
-<figcaption><h3>Step side down</h3><p>The step projects 3.70 mm below the shoulder. A and B sit 1.00 mm above the shoulder, while C is flush with it. The probe centers sit 10.42 mm above the shoulder.</p><button class="sk-preview" data-sk-demo="step">Preview step side with pocket and cover ↑</button></figcaption></figure>
+<figcaption><h3>Step side down</h3><p>The step projects 3.70 mm below the shoulder. A and B sit 1.00 mm above the shoulder, while C is flush with it. The probe centers sit 10.42 mm above the shoulder.</p><button class="sk-preview" data-sk-demo="step">Preview step side with pocket and curved base ↑</button></figcaption></figure>
 </div>
 <p class="sk-note">Each housing is lifted 5 mm here. The wider strip spans 45.14 mm. Its outer holes remain 3.43 mm beyond the housing walls. Both designs use two 1 × 1 mm exits spaced 3 mm apart. The stepped version has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm between C and ASIC board 2</a> inside the box.</p>
 </section>
