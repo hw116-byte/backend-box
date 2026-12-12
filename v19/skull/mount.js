@@ -852,11 +852,11 @@ for(const [name,[pos,idx]] of Object.entries(meshes)){
 /* V19: 10.00 mm from each wall to the strip tip. Outer holes remain at X = ±16 mm.
    The fallback dome is used only in the absence of the M3#1808 reference mesh.
    Probe ribbons and axis projections are illustrative, never drill paths. */
-const names=['tub','lid','strip_A','strip_B','strip_C','dummy','surface','probes','guides','crown','inset'];
-const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165','5fbbb5','468bae'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
+const names=['tub','lid','strip_A','strip_B','strip_C','dummy','surface','probes','guides','shoe','inset'];
+const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165','5fbbb5','548cdf'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const angles={iso:[-.69,.46],reveal:[-.56,.65],inset:[-.67,1.04],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
-const fresh=()=>({variant:'flat',view:'iso',az:angles.iso[0],el:angles.iso[1],zoom:1,dx:0,dy:0,split:0,whole:false,pocket:false,empty:false,cap:false,show:names.map(()=>true)});
+const angles={iso:[-.69,.46],reveal:[-.56,.65],inset:[-.67,1.04],under:[-1.035,-.40],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
+const fresh=()=>({variant:'flat',view:'iso',az:angles.iso[0],el:angles.iso[1],zoom:1,dx:0,dy:0,split:0,whole:false,pocket:false,empty:false,curve:false,show:names.map(()=>true)});
 const dome=(x,y)=>-x*x/165-(y-12)*(y-12)/338;
 function build(key,generate){
  const v=[],t=[];
@@ -961,71 +961,76 @@ function guides(step,lift){
   }
  })
 }
-// Removable cover study, in the same world frame as the skull viewer at zero lift.
-// Both V19 assemblies stay intact. The underside clears the existing upper face.
-// The model shows a closed outer envelope only. Retention and wall stock are open.
-function buildCrown(step){
- const a=13.52,b=26.85,mid=1.125,cols=40,rows=72;
+// Separate underside concept, below retained V19 parts in world space.
+// The center of the lower surface arches up across the width. The edge
+// returns upward on a radius to soften the perimeter. Display geometry only.
+const smooth=u=>{const f=Math.max(0,Math.min(1,u));return f*f*(3-2*f)};
+function underArch(step,x,y){
+ const shoulder=step?3.7*(1-smooth((y+10)/14.8)):0;
+ return shoulder-1.14-2.50*(x/12.45)**2-2.70*((y-8)/32.9)**2;
+}
+function underFace(step,x,y){
+ const r=Math.hypot(Math.max(0,Math.abs(x)-10.90),Math.max(0,Math.abs(y-1.125)-24.23));
+ const turn=Math.min(1,r/1.55);
+ return underArch(step,x,y)+1.12*(1-Math.sqrt(Math.max(0,1-turn*turn)));
+}
+function buildBottom(step){
+ const a=12.45,b=25.78,mid=1.125,cols=56,rows=96;
  const xyz=[],norm=[],tri=[],top=[],base=[];
- const point=(x,y,z,dx,dy,dz)=>{
-  const inv=1/Math.hypot(dx,dy,dz);
-  norm.push(dx*inv,dy*inv,dz*inv);
+ const point=(x,y,z,nx,ny,nz)=>{
+  const inv=1/Math.hypot(nx,ny,nz);
+  norm.push(nx*inv,ny*inv,nz*inv);
   return xyz.push(x,y,z)/3-1;
  };
  const quad=(a,b,c,d)=>tri.push(a,b,c,a,c,d);
- const clamp=x=>Math.min(1,Math.max(0,x));
- const ease=u=>u*u*(3-2*u);
  const stations=Array.from({length:rows+1},(_,j)=>Math.sin(Math.PI*(j/rows-.5)));
- // Resolve the underside transition ahead of the step at y=5.24.
- if(!step){
-  for(let k=0;k<=4;k++)stations.push((4.88+.05*k-mid)/b);
-  for(let k=0;k<=10;k++)stations.push((6.12-Math.cos(k*Math.PI/20)-mid)/b);
- }
+ if(step)for(let k=0;k<=16;k++)stations.push((3.8+.075*k-mid)/b);
  stations.sort((u,v)=>u-v);
  for(const v of stations){
   const upper=[],lower=[];
   top.push(upper);base.push(lower);
   for(let i=0;i<=cols;i++){
-   // Map the square to a smooth, rounded rectangular plan. Sine spacing
-   // concentrates triangles on the rolled edges of the crown.
-   const u=Math.sin(Math.PI*(i/cols-.5)),k=(1+(u*v)**16)**(-1/16);
-   const X=u*k,Y=v*k,x=a*X,y=mid+b*Y;
-   const s=clamp((y+12)/17),d=clamp((y-4.88)/.24);
-   const r=clamp(6.12-y),arc=Math.sqrt(1-r*r);
-   const rim=step?15.62:12.17+2.70*ease(d)+arc;
-   const slope=step?0:2.7*6*d*(1-d)/.24+(arc?r/arc:0);
-   const rise=step?15.62:12.17+3.70*ease(s);
-   const dy=step?0:3.7*6*s*(1-s)/17;
-   const h=Math.sqrt((1-u**16)*(1-v**16))*k**8;
-   const z=rise+.38+1.15*(1-X*X)+.60*(1-Y*Y)+2.00*h;
-   // Analytic normal of the top graph, multiplied by h to remain
-   // well-defined at the vertical perimeter tangent.
-   upper.push(point(x,y,z,(2.3*X*h+16*X**15)/a,(1.2*Y*h+16*Y**15)/b-dy*h,h));
-   lower.push(point(x,y,rim+.14,0,slope,-1));
+   const u=Math.sin(Math.PI*(i/cols-.5)),k=(1+(u*v)**18)**(-1/18);
+   const x=a*u*k,y=mid+b*v*k;
+   const rim=step?3.70*(1-smooth((y-3.8)/1.20)):0;
+   const t=Math.max(0,Math.min(1,(y-3.8)/1.2));
+   const z=underFace(step,x,y),e=.004;
+   const dx=underFace(step,x+e,y)-underFace(step,x-e,y),dy=underFace(step,x,y+e)-underFace(step,x,y-e);
+   upper.push(point(x,y,rim-.04,0,step?3.7*6*t*(1-t)/1.2:0,1));
+   lower.push(point(x,y,z,dx,dy,-2*e));
   }
  }
+ // Independent side normals preserve the seam against the unchanged lid.
+ const wall=(i,j)=>{
+  let p=top[i[0]][i[1]],q=top[j[0]][j[1]],r=base[i[0]][i[1]],s=base[j[0]][j[1]];
+  const dx=xyz[3*q]-xyz[3*p],dy=xyz[3*q+1]-xyz[3*p+1];
+  const edge=id=>point(xyz[id*3],xyz[id*3+1],xyz[id*3+2],dy,-dx,0);
+  quad(edge(r),edge(s),edge(q),edge(p))
+ };
  for(let j=1;j<top.length;j++)for(let i=1;i<=cols;i++){
   const p=top[j-1],q=top[j],r=base[j-1],s=base[j];
   quad(p[i-1],p[i],q[i],q[i-1]);
   quad(r[i-1],s[i-1],s[i],r[i]);
-  if(j===1)quad(r[i-1],r[i],p[i],p[i-1]);
-  if(j===top.length-1)quad(s[i],s[i-1],q[i-1],q[i]);
-  if(i===1)quad(s[0],r[0],p[0],q[0]);
-  if(i===cols)quad(r[i],s[i],q[i],p[i]);
+  if(j===1)wall([0,i-1],[0,i]);
+  if(j===top.length-1)wall([j,i],[j,i-1]);
+  if(i===1)wall([j,0],[j-1,0]);
+  if(i===cols)wall([j-1,i],[j,i]);
  }
  const v=new Float32Array(xyz),t=new Uint16Array(tri);
  return {v,t,normals:new Float32Array(norm),light:new Float32Array(v.length/3),screen:new Float32Array(v.length)};
 }
 
 /* Viewer-only surface substitution. Zero is the highest point of the
-   displayed scan. C is the lowest strip. The teal plane conveys the
+   displayed scan. C is the lowest strip. The teal surface conveys the
    enclosure shape, not the depth or thickness of actual tissue. */
 const level=step=>step?3.70:1.05;
-function previewSurface(step){
- const key=step?'step_':'flat_';
+const baseLift=()=>2.77532;
+function previewSurface(step,curve){
+ const key=(step?'step_':'flat_')+(curve?'arch_':'');
  if(meshes[key+'scan'])return;
  const {v,t,normals,z}=meshes.surface;
- const floor=-level(step),start=step?4.45:-25.405;
+ const floor=curve?-12:-level(step),start=step&&!curve?4.45:-25.405;
+ const height=a=>curve?underArch(step,a[0],a[1])-level(step)-.055:floor;
  // Clip in the model frame so the inset has real parallax at all angles.
  const bounds=[[0,1,-13.2],[0,-1,13.2],[1,1,start],[1,-1,27.655],[2,1,floor]];
  const verts=Array.from(v),ns=Array.from(normals),idx=[],base=[],faces=[];
@@ -1040,12 +1045,13 @@ function previewSurface(step){
  }
  function split(p,axis,dir,edge){
   const inside=[],outside=[];
-  let prev=p[p.length-1],u=dir*(prev[axis]-edge);
+  const dist=a=>axis===2?a[2]-height(a):dir*(a[axis]-edge);
+  let prev=p[p.length-1],u=dist(prev);
   for(const next of p){
-   const w=dir*(next[axis]-edge);
+   const w=dist(next);
    if((w>=0)!==(u>=0)){
     const r=u/(u-w),x=prev.slice(0,6).map((a,i)=>a+r*(next[i]-a));
-    x[axis]=edge;inside.push(x);outside.push(x);
+    if(axis!==2)x[axis]=edge;inside.push(x);outside.push(x);
    }
    (w>=0?inside:outside).push(next);
    prev=next;u=w
@@ -1081,24 +1087,43 @@ function previewSurface(step){
   }
   let p=[vertex(a),vertex(b),vertex(c)];
 
-  for(const bound of bounds){p=split(p,...bound);if(p.length<3)break}
+  for(const bound of bounds.slice(0,4)){p=split(p,...bound);if(p.length<3)break}
   if(p.length<3)continue;
   const A=vertex(a),B=vertex(b),C=vertex(c);
   const ux=B[0]-A[0],uy=B[1]-A[1],vx=C[0]-A[0],vy=C[1]-A[1];
   const area=ux*vy-vx*uy;
-  if(area<=0||obscured([0,1,2].map(k=>p.reduce((v,a)=>v+a[k],0)/p.length)))continue;
-  const below=p.map(a=>[a[0],a[1],floor]);
+  const front=area>0&&!obscured([0,1,2].map(k=>p.reduce((v,a)=>v+a[k],0)/p.length));
+  if(!curve||!front){
+   p=split(p,2,1,floor);if(p.length<3||!front)continue;
+   cap(p)
+  }else{
+   for(let i=2;i<p.length;i++)refine(p[0],p[i-1],p[i],0)
+  }
+ }
+ // Refine just the visible surface, not the underlying full scan.
+ function refine(a,b,c,n){
+  const len=(x,y)=>Math.hypot(x[0]-y[0],x[1]-y[1]);
+  const mid=(x,y)=>x.slice(0,6).map((k,i)=>(k+y[i])*.5);
+  if(n<5&&Math.max(len(a,b),len(b,c),len(c,a))>1.25){
+   const d=mid(a,b),e=mid(b,c),f=mid(c,a);
+   refine(a,d,f,n+1);refine(d,b,e,n+1);refine(f,e,c,n+1);refine(d,e,f,n+1);return
+  }
+  const cut=split([a,b,c],2,1,floor);
+  if(cut.length>=3)cap(cut)
+ }
+ function cap(p){
+  const below=p.map(a=>[a[0],a[1],height(a)]);
   for(let i=2;i<p.length;i++)facet(below[0],below[i-1],below[i]);
   for(let i=0;i<p.length;i++){
    const k=(i+1)%p.length,P=p[i],Q=p[k];
-   if(P[2]<=floor&&Q[2]<=floor)continue;
+   if(P[2]<=height(P)&&Q[2]<=height(Q))continue;
    if(!bounds.slice(0,4).some(([axis,dir,e])=>P[axis]===e&&Q[axis]===e))continue;
    // A folded inner layer cannot create a second lip.
    if(obscured([0,1,2].map(k=>(P[k]+Q[k])*.5)))continue;
    facet(P,Q,below[k]);facet(P,below[k],below[i])
   }
  }
- const mesh=(v,t)=>({v:new Float32Array(v),t:new Uint16Array(t),screen:new Float32Array(v.length)});
+ const mesh=(v,t)=>({v:new Float32Array(v),t:new Uint32Array(t),screen:new Float32Array(v.length)});
  meshes[key+'scan']={...mesh(verts,idx),normals:new Float32Array(ns),light:new Float32Array(verts.length/3),z};
  meshes[key+'inset']=mesh(base,faces);
 }
@@ -1107,17 +1132,18 @@ function project(s,w,h){
  const se=Math.sin(s.el),ce=Math.cos(s.el),sa=Math.sin(s.az),ca=Math.cos(s.az);
  // Keep the cable at negative Y. Turn the flat version lid-down, and
  // raise the stepped shoulder by 3.70 so the low face shares the tangent.
- const flat=s.variant==='flat',sign=flat?-1:1,lift=18*s.split-(s.pocket?level(!flat):0);
- if(s.pocket)previewSurface(!flat);
- if(s.cap&&!meshes[s.variant+'_crown'])meshes[s.variant+'_crown']=buildCrown(!flat);
+ const flat=s.variant==='flat',sign=flat?-1:1,lift=18*s.split-(s.pocket?level(!flat):s.curve?-baseLift(!flat):0);
+ if(s.pocket)previewSurface(!flat,s.curve);
+ const shapeKey=s.variant+(s.curve?'_arch_':'_');
+ if(s.curve&&!meshes[s.variant+'_shoe'])meshes[s.variant+'_shoe']=buildBottom(!flat);
  let x0=1e3,x1=-1e3,y0=1e3,y1=-1e3;
  const active=[];
  guides(!flat,lift);
  for(let i=0;i<names.length;i++){
   const only=s.empty&&s.pocket;
-  if((i===9&&(!s.cap||!s.show[0]))||(i===10&&!s.pocket))continue;
+  if((i===9&&(!s.curve||!s.show[0]))||(i===10&&!s.pocket))continue;
   if(only&&i!==6&&i!==10)continue;
-  const part=names[i],key=(i===6&&s.pocket)?s.variant+'_scan':i<5||i===7||i>=9?s.variant+'_'+part:part;
+  const part=names[i],key=(i===6&&s.pocket)?shapeKey+'scan':i===10?shapeKey+'inset':i<5||i===7||i===9?s.variant+'_'+part:part;
   const {v,t,screen:p,normals,light}=meshes[key];
   const inCAD=i<6;
   for(let j=0;j<v.length;j+=3){
@@ -1129,10 +1155,10 @@ function project(s,w,h){
     const nx=normals[j],ny=normals[j+1],nz=normals[j+2];
     const nr=nx*ca-ny*sa,ns=nx*sa+ny*ca,nt=nr*se-nz*ce,nw=nr*ce+nz*se;
     light[j/3]=i===9
-     ?.61+.49*Math.max(0,-.52*ns-.72*nt+.50*nw)+.27*Math.pow(Math.max(0,-.30*ns-.41*nt+.85*nw),19)+.10*Math.pow(1-Math.abs(nw),3)
+     ?.70+.52*Math.max(0,-.52*ns-.72*nt+.50*nw)+.27*Math.pow(Math.max(0,-.30*ns-.41*nt+.85*nw),19)+.10*Math.pow(1-Math.abs(nw),3)
      :.57+.47*Math.max(0,-.45*ns-.69*nt+.56*nw)+.08*ns+.04*nw;
    }
-   if((i!==6&&!only)||s.whole){
+   if(((i!==6&&i!==8&&i!==10)&&!only)||s.whole){
     x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,b);y1=Math.max(y1,b);
    }
   }
@@ -1143,7 +1169,7 @@ function project(s,w,h){
    const a=x*ca-y*sa,u=x*sa+y*ca,b=a*se-z*ce;
    x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,b);y1=Math.max(y1,b)
   }
- }else if(meshes.surface.z&&!s.whole){
+ }else if(meshes.surface.z&&!s.whole&&s.el>=-.25){
   // Include room below the two strip ends while zoomed in.
   for(const x of [-24,24])for(const y of [-22,20]){
    const z=-16,a=x*ca-y*sa,u=x*sa+y*ca,b=a*se-z*ce;
@@ -1198,7 +1224,7 @@ function shade(s,w,h,out,quick){
       out[o+2]=fill[2]*gloss+Math.max(0,gloss-.96)*38;out[o+3]=255;continue;
      }
      if(i===10){
-      const side=Math.abs(coords[a+2]-coords[b+2])+Math.abs(coords[a+2]-coords[d+2])>.0001;
+      const side=Math.abs((coords[a]-coords[b])*(coords[a+1]-coords[d+1])-(coords[a]-coords[d])*(coords[a+1]-coords[b+1]))<1e-7;
       shade=(side?.72:1.07)*(s.empty||!s.show[0]?1:.72+.28*s.split);
      }
      if(i===6){
@@ -1368,8 +1394,8 @@ window.mountSkull=function(canvas,onChange=()=>{}){
  window.addEventListener('resize',resize);
  draw();
  return {
-  concept(mode,cap){
-   s.pocket=mode==='pocket'||mode==='empty';s.empty=mode==='empty';s.cap=!!cap;draw()
+  concept(mode,curve){
+   s.pocket=mode==='pocket'||mode==='empty';s.empty=mode==='empty';s.curve=!!curve;draw()
   },
   setVariant(v){if(s.variant===v)return;s.variant=v==='step'?'step':'flat';fit()},
   whole(on){s.whole=!!on;fit()},
