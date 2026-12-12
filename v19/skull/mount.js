@@ -961,7 +961,7 @@ function guides(step,lift){
   }
  })
 }
-// Separate underside concept, below retained V19 parts in world space.
+// Step side down only. Separate underside concept below retained V19 parts.
 // The center of the lower surface arches up across the width. The edge
 // returns upward on a radius to soften the perimeter. Display geometry only.
 const smooth=u=>{const f=Math.max(0,Math.min(1,u));return f*f*(3-2*f)};
@@ -974,7 +974,8 @@ function underFace(step,x,y){
  const turn=Math.min(1,r/1.55);
  return underArch(step,x,y)+1.12*(1-Math.sqrt(Math.max(0,1-turn*turn)));
 }
-function buildBottom(step){
+function buildStepBase(){
+ const step=true;
  const a=12.45,b=25.78,mid=1.125,cols=56,rows=96;
  const xyz=[],norm=[],tri=[],top=[],base=[];
  const point=(x,y,z,nx,ny,nz)=>{
@@ -1135,7 +1136,7 @@ function project(s,w,h){
  const flat=s.variant==='flat',sign=flat?-1:1,lift=18*s.split-(s.pocket?level(!flat):s.curve?-baseLift(!flat):0);
  if(s.pocket)previewSurface(!flat,s.curve);
  const shapeKey=s.variant+(s.curve?'_arch_':'_');
- if(s.curve&&!meshes[s.variant+'_shoe'])meshes[s.variant+'_shoe']=buildBottom(!flat);
+ if(!flat&&s.curve&&!meshes.step_shoe)meshes.step_shoe=buildStepBase();
  let x0=1e3,x1=-1e3,y0=1e3,y1=-1e3;
  const active=[];
  guides(!flat,lift);
@@ -1395,9 +1396,9 @@ window.mountSkull=function(canvas,onChange=()=>{}){
  draw();
  return {
   concept(mode,curve){
-   s.pocket=mode==='pocket'||mode==='empty';s.empty=mode==='empty';s.curve=!!curve;draw()
+   s.pocket=mode==='pocket'||mode==='empty';s.empty=mode==='empty';s.curve=s.variant==='step'&&!!curve;draw()
   },
-  setVariant(v){if(s.variant===v)return;s.variant=v==='step'?'step':'flat';fit()},
+  setVariant(v){if(s.variant===v)return;s.variant=v==='step'?'step':'flat';if(s.variant==='flat')s.curve=false;fit()},
   whole(on){s.whole=!!on;fit()},
   preset,fit,zoom:factor=>zoom(factor),explode(percent){s.split=clamp(percent*.01,0,1);draw(true)},
   show(layer,visible){
