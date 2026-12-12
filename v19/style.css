@@ -336,3 +336,34 @@ main,main:has(.workspace:not([hidden])){padding:16px 11px;gap:12px}#inspector{di
  content:'';position:absolute;bottom:0;left:50%;width:1px;height:4px;background:currentColor
 }
 @media(max-height:500px){.presenting #review-scale{bottom:1px;left:4px;font-size:11px;padding:4px}}
+
+/* Show the single screw control only in the focused presentation. */
+.presenting #screw-controls{
+ display:flex;align-items:center;justify-content:center;gap:18px;
+ padding:10px 16px 4px;color:var(--muted);font-size:14px
+}
+#screw-action{width:108px;flex:none;height:38px;border-radius:5px}
+#screw-depth{width:min(32vw,240px);height:36px;touch-action:none}
+#screw-status{min-width:77px;text-align:left}
+@media(min-width:761px) and (max-width:980px){
+ .review-bottom .review-choice button{padding-inline:10px;font-size:14px}
+}
+@media(max-width:760px){
+ .review-bottom .review-choice button{padding-inline:5px}
+}
+@media(max-width:420px){
+ .review-bottom .review-choice button{font-size:13px;padding-inline:3px}
+ .presenting #screw-controls{gap:12px;font-size:13px;padding:6px 12px 0}
+ #screw-action{width:96px}
+ #screw-status{min-width:67px}
+}
+@media(max-height:500px){
+ .presenting #screw-controls{padding:2px 8px;gap:12px;font-size:12px}
+ #screw-action,#screw-depth{height:32px}
+}
+@media(max-width:355px){
+ .review-bottom .review-choice button{font-size:12px;padding-inline:2px}
+}
+.presenting .review-rotate{background:rgba(245,248,248,.92);border-radius:6px;padding-left:10px;color:#36545e}
+.review-key #review-silver::before{background:#9bacbe;box-shadow:inset 0 0 0 1px #718698}
+@media(max-height:500px){.presenting .review-rotate{padding-left:0}}

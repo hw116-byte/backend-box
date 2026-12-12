@@ -849,14 +849,14 @@ for(const [name,[pos,idx]] of Object.entries(meshes)){
  const v=Float32Array.from(unpack(pos,Int32Array),x=>x*.0001);
  meshes[name]={v,t:unpack(idx,Uint16Array),screen:new Float32Array(v.length)};
 }
-/* V19: 10.00 mm from each wall to the strip tip. Outer holes remain at X = ±16 mm.
+/* V19: 10.00 mm from each wall to the strip tip. The skull preview moves the outer holes outboard.
    The fallback dome is used only in the absence of the M3#1808 reference mesh.
    Probe ribbons and axis projections are illustrative, never drill paths. */
-const names=['tub','lid','strip_A','strip_B','strip_C','dummy','surface','probes','guides','shoe','inset'];
-const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165','5fbbb5','397aa6'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
+const names=['tub','lid','strip_A','strip_B','strip_C','dummy','surface','probes','guides','shoe','inset','screw','axis'];
+const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165','5fbbb5','397aa6','b7c6d4','24787c'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const angles={iso:[-.69,.46],reveal:[-.56,.65],inset:[-.67,1.04],under:[-1.035,-.40],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
-const fresh=()=>({variant:'flat',view:'iso',az:angles.iso[0],el:angles.iso[1],zoom:1,dx:0,dy:0,split:0,whole:false,pocket:false,empty:false,curve:false,show:names.map(()=>true)});
+const angles={screw:[-1.05,.535],iso:[-.69,.46],reveal:[-.56,.65],inset:[-.67,1.04],under:[-1.035,-.40],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
+const fresh=()=>({variant:'flat',view:'iso',az:angles.iso[0],el:angles.iso[1],zoom:1,dx:0,dy:0,split:0,hardware:false,focus:false,seat:1,whole:false,pocket:false,empty:false,curve:false,show:names.map(()=>true)});
 const dome=(x,y)=>-x*x/165-(y-12)*(y-12)/338;
 function build(key,generate){
  const v=[],t=[];
@@ -865,6 +865,61 @@ function build(key,generate){
  generate(pt,quad,t);
  meshes[key]={v:new Float32Array(v),t:new Uint16Array(t),screen:new Float32Array(v.length)};
 }
+// This overlay is local to the skull viewer. Reposition only the cylindrical
+// outer loops. Do not stretch the wing tips, inner holes or original CAD.
+const outer=18,nearY=16.3,travel=4.25,shaft=2.10;
+for(const side of ['step','flat'])for(const id of ['A','B','C']){
+ const key=side+'_strip_'+id,original=meshes[key],v=original.v.slice();
+ const cy={A:-19,B:1.5,C:nearY}[id];
+ for(let j=0;j<v.length;j+=3){
+  const x=v[j];
+  if(Math.abs(Math.hypot(Math.abs(x)-16,v[j+1]-cy)-.90)<.001)v[j]+=Math.sign(x)*(outer-16)
+ }
+ meshes[key]={...original,v}
+}
+
+// Illustrative hardware centered on the near wing of C. Z=0 is the flat
+// bearing face of the head. Only show seating on the plate, no bone engagement.
+build('screw',(pt,quad)=>{
+ const N=96,tau=2*Math.PI;
+ let prev;
+ function ring(fn){
+  const row=[];
+  for(let i=0;i<N;i++){
+   const a=tau*i/N,[r,z]=fn(a);
+   row.push(pt(r*Math.cos(a),r*Math.sin(a),z))
+  }
+  if(prev)for(let i=0;i<N;i++){
+   const j=(i+1)%N;quad(prev[i],prev[j],row[j],row[i])
+  }
+  prev=row
+ }
+ const circle=(r,z)=>ring(()=>[r,z]);
+ circle(0,-shaft);circle(.40,-shaft);
+ // A continuous helical ridge, fading at the chamfer and the neck.
+ for(let k=0;k<=180;k++){
+  const t=k/180,z=-shaft+.12+t*(shaft-.31);
+  ring(a=>{
+   const phase=(z+shaft)/.40-a/tau;
+   const tooth=clamp(1.12-2.75*Math.abs(phase-Math.round(phase)),0,1);
+   return [.525+.19*tooth*clamp(Math.min(t*12,(1-t)*12),0,1),z]
+  })
+ }
+ for(const p of [[.525,-.12],[.57,-.035],[.65,0],[1.33,0],[1.43,.075],[1.46,.15],
+  [1.46,.37],[1.44,.46],[1.40,.54],[1.32,.61],[1.21,.68],[1.08,.74],[.92,.78],[.76,.80]])circle(...p);
+ // Recessed hexagonal socket, including its inner wall and floor.
+ for(const [radius,z] of [[.585,.8],[.535,.75],[.535,.39],[.49,.35],[0,.35]])
+  ring(a=>[radius/Math.cos((a%(tau/6))-tau/12),z])
+});
+// Aligned dots span only the free space above the bore.
+build('axis',(pt,quad,t)=>{
+ for(let j=0;j<5;j++){
+  const z=(j+.5)/5,a=pt(0,0,z-.034),b=pt(0,0,z+.034);
+  const row=Array.from({length:12},(_,k)=>pt(.043*Math.cos(k*Math.PI/6),.043*Math.sin(k*Math.PI/6),z));
+  row.forEach((p,k)=>t.push(p,a,row[(k+1)%12],p,row[(k+1)%12],b))
+ }
+});
+
 build('surface',(pt,quad,t)=>{
  const cap=(z,dir)=>{
   const n=144,steps=38,center=pt(0,1,dome(0,1)+z);
@@ -913,12 +968,22 @@ for(const variant of ['flat','step']){
 function installSurface(){
  const mesh=window.ovineMesh;
  if(!mesh||!mesh.v||!mesh.t||mesh.z?.length!==6)return;
- const {v,t,z}=mesh,normals=new Float32Array(v.length),light=new Float32Array(v.length/3);
+ // Upper intersections at the six concept holes, ordered A, B, C
+ // from negative to positive X. Recompute them from the displayed scan.
+ const z=Array(6).fill(-Infinity);
+ const {v,t}=mesh,normals=new Float32Array(v.length),light=new Float32Array(v.length/3);
  for(let k=0;k<t.length;k+=3){
   const a=3*t[k],b=3*t[k+1],c=3*t[k+2];
   const u=v[b]-v[a],r=v[b+1]-v[a+1],w=v[b+2]-v[a+2];
   const d=v[c]-v[a],e=v[c+1]-v[a+1],f=v[c+2]-v[a+2];
   const x=r*f-w*e,y=w*d-u*f,h=u*e-r*d;
+  if(h>1e-7&&Math.max(v[a+2],v[b+2],v[c+2])> -22){
+   for(let i=0;i<6;i++){
+    const dx=(i%2?outer:-outer)-v[a],dy=(i<2?-19:i<4?1.5:nearY)-v[a+1];
+    const p=(dx*e-dy*d)/h,q=(dy*u-dx*r)/h;
+    if(p>=0&&q>=0&&p+q<=1)z[i]=Math.max(z[i],v[a+2]+p*w+q*f)
+   }
+  }
   const scale=1/Math.sqrt(Math.hypot(x,y,h)+1e-7);
   for(const j of [a,b,c]){normals[j]+=x*scale;normals[j+1]+=y*scale;normals[j+2]+=h*scale}
  }
@@ -930,7 +995,7 @@ function installSurface(){
 }
 function guides(step,lift){
  build('guides',(pt,quad)=>{
-  for(const x of [-16,16])for(const y of [-19,1.5,16.3]){
+  for(const x of [-outer,outer])for(const y of [-19,1.5,nearY]){
    const high=(step?(y===16.3?3.7:4.7):1.05)+lift,base=meshes.surface.z?.[(y<0?0:y<10?2:4)+(x>0?1:0)]??dome(x,y);
    const count=Math.max(2,Math.round((high-base)/1.62));
    const h=(high-base)/count;
@@ -1191,17 +1256,21 @@ function project(s,w,h){
  if(!flat&&s.curve&&!meshes.step_shoe)meshes.step_shoe=buildStepBase();
  let x0=1e3,x1=-1e3,y0=1e3,y1=-1e3;
  const active=[];
- guides(!flat,lift);
+ const plateTop=level(!flat)+.40+lift,offset=(1-s.seat)*travel,free=offset-shaft;
+ if(s.show[8])guides(!flat,lift);
  for(let i=0;i<names.length;i++){
   const only=s.empty&&s.pocket;
+  if(i===8&&!s.show[8])continue;
+  if(i>=11&&(!s.hardware||!s.show[4]||only||(i===12&&(!s.focus||free<=.30))))continue;
   if((i===9&&(!s.curve||!s.show[0]))||(i===10&&!s.pocket))continue;
   if(only&&i!==6&&i!==10)continue;
   const part=names[i],key=(i===6&&s.pocket)?shapeKey+'scan':i===10?shapeKey+'inset':i<5||i===7||i===9?s.variant+'_'+part:part;
   const {v,t,screen:p,normals,light}=meshes[key];
   const inCAD=i<6;
   for(let j=0;j<v.length;j+=3){
-   const x=inCAD?v[j]*sign:v[j],y=v[j+1];
-   const z=inCAD?(flat?15.37-v[j+2]:v[j+2]+.50)+lift:(i===7||i===9)?v[j+2]+lift:v[j+2];
+   const x=inCAD?v[j]*sign:i>=11?outer+v[j]:v[j],y=v[j+1]+(i>=11?nearY:0);
+   const z=inCAD?(flat?15.37-v[j+2]:v[j+2]+.50)+lift:
+    i===11?plateTop+offset+v[j+2]:i===12?plateTop+free*v[j+2]:(i===7||i===9)?v[j+2]+lift:v[j+2];
    const a=x*ca-y*sa,u=x*sa+y*ca,b=a*se-z*ce;
    p[j]=u;p[j+1]=b;p[j+2]=a*ce+z*se;
    if(normals){
@@ -1211,7 +1280,7 @@ function project(s,w,h){
      ?.70+.52*Math.max(0,-.52*ns-.72*nt+.50*nw)+.27*Math.pow(Math.max(0,-.30*ns-.41*nt+.85*nw),19)+.10*Math.pow(1-Math.abs(nw),3)
      :.57+.47*Math.max(0,-.45*ns-.69*nt+.56*nw)+.08*ns+.04*nw;
    }
-   if(((i!==6&&i!==8&&i!==10)&&!only)||s.whole){
+   if(i<11&&(((i!==6&&i!==8&&i!==10)&&!only)||s.whole)){
     x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,b);y1=Math.max(y1,b);
    }
   }
@@ -1228,6 +1297,11 @@ function project(s,w,h){
    const z=-16,a=x*ca-y*sa,u=x*sa+y*ca,b=a*se-z*ce;
    x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,b);y1=Math.max(y1,b);
   }
+ }
+ // Keep the orbit pivot on the selected hole even while the screw moves.
+ if(s.focus){
+  const u=outer*sa+nearY*ca,b=(outer*ca-nearY*sa)*se-(plateTop+1.32)*ce;
+  x0=u-6.75;x1=u+6.75;y0=b-4.88;y1=b+4.88
  }
  const scale=Math.min(w*.91/(x1-x0),h*.84/(y1-y0))*s.zoom;
  const cx=w*(.5+s.dx)-(x0+x1)*.5*scale,cy=h*(.489+s.dy)-(y0+y1)*.5*scale;
@@ -1256,8 +1330,16 @@ function shade(s,w,h,out,quick){
    const gloss=Math.pow(Math.max(0,-nx*.304-ny*.46+nz*.834),24)*(gold?78:i===6?3:i===8?0:30);
    const shine=gloss+Math.pow(1-nz,4)*19+Math.max(0,nx*.65-ny*.45-nz*.3)*18;
    const gain=(i===6?.724+sun*.275:i===8?.99:i===7?.84+sun*.47:.595+sun*.558)+Math.max(0,nx)*.105+Math.max(0,-ny)*.05;
-   const fill=(i===5&&Math.max(coords[a+1],coords[b+1],coords[d+1])<=-20.1199)?colors[9]:colors[i===9?11:i];
-   const r=fill[0]*gain+shine,g=fill[1]*gain+shine,bl=fill[2]*gain+shine;
+   const fill=(i===5&&Math.max(coords[a+1],coords[b+1],coords[d+1])<=-20.1199)?colors[9]:colors[i===9?11:i>=11?i+1:i];
+   let r=fill[0]*gain+shine,g=fill[1]*gain+shine,bl=fill[2]*gain+shine;
+   if(i===11){
+    const inside=Math.max(coords[a+2],coords[b+2],coords[d+2])<=.751&&Math.min(coords[a+2],coords[b+2],coords[d+2])>.32&&
+     Math.hypot(coords[a],coords[a+1])<.7;
+    const spec=100*Math.pow(Math.max(0,-nx*.34-ny*.42+nz*.84),11)+70*Math.pow(Math.max(0,nx*.80-ny*.15+nz*.57),16);
+    const light=inside?.17+.19*sun:.46+.55*sun+.12*nx+.10*(1-nz);
+    const glint=inside?0:spec+8;
+    r=fill[0]*light+glint;g=fill[1]*light+glint;bl=fill[2]*light+glint
+   }
    const aa=n/det,ab=-m/det,ba=-v/det,bb=u/det;
    const ix=nx*126,iy=ny*126;
    for(let y=top;y<=bottom;y++){
@@ -1271,6 +1353,14 @@ function shade(s,w,h,out,quick){
      if(!quick){nxbuf[id]=ix;nybuf[id]=iy}
      const o=id*4;
      let shade=1;
+     if(i===4&&s.hardware){
+      const dx=Math.abs(coords[a]+f*(coords[b]-coords[a])+q*(coords[d]-coords[a]))-outer;
+      const dy=coords[a+1]+f*(coords[b+1]-coords[a+1])+q*(coords[d+1]-coords[a+1])-nearY;
+      const dist=Math.max(0,Math.hypot(dx,dy)-1.36);
+      // Only the positive-X wing carries the example screw.
+      const side=coords[a]+f*(coords[b]-coords[a])+q*(coords[d]-coords[a]);
+      if((s.variant==='step'?side:-side)>0)shade-=.33*s.seat**3*Math.exp(-dist*dist/.105)
+     }
      if(i===9&&light){
       const gloss=light[a/3]*(1-f-q)+light[b/3]*f+light[d/3]*q;
       out[o]=fill[0]*gloss+Math.max(0,gloss-.96)*72;out[o+1]=fill[1]*gloss+Math.max(0,gloss-.96)*57;
@@ -1285,10 +1375,10 @@ function shade(s,w,h,out,quick){
       const px=coords[a]+f*(coords[b]-coords[a])+q*(coords[d]-coords[a]);
       const py=coords[a+1]+f*(coords[b+1]-coords[a+1])+q*(coords[d+1]-coords[a+1]);
       if(light){
-       if(!s.empty&&s.show[8]&&Math.abs(Math.abs(px)-16)<.98){
+       if(!s.empty&&s.show[8]&&Math.abs(Math.abs(px)-outer)<.98){
         const hole=py< -9?0:py<9?1:2;
         const target=meshes.surface.z[2*hole+(px>0?1:0)];
-        const dist=(Math.abs(px)-16)**2+(py-(hole===0?-19:hole===1?1.5:16.3))**2;
+        const dist=(Math.abs(px)-outer)**2+(py-(hole===0?-19:hole===1?1.5:16.3))**2;
         const pz=coords[a+2]+f*(coords[b+2]-coords[a+2])+q*(coords[d+2]-coords[a+2]);
         if(dist<.94&&dist>.31&&Math.abs(pz-target)<2.5){
          ids[id]=9;out[o]=17;out[o+1]=106;out[o+2]=112;out[o+3]=255;continue;
@@ -1417,7 +1507,7 @@ window.mountSkull=function(canvas,onChange=()=>{}){
    else spin(a[0]*.115,a[1]*.115)
   }else if(e.key==='+'||e.key==='=')zoom(1.2);
   else if(e.key==='-')zoom(1/1.2);
-  else if(e.key==='Home')preset('iso');
+  else if(e.key==='Home')preset(s.focus?'screw':'iso');
   else if(e.key==='0')fit();
   else return;
   e.preventDefault()
@@ -1449,6 +1539,9 @@ window.mountSkull=function(canvas,onChange=()=>{}){
  draw();
  return {
   baseProfile:{topFace,underFace,pocketFace,lift:baseLift()},
+  hardware(on,focus,fraction,fast=false){
+   s.hardware=!!on;s.focus=!!on&&focus;s.seat=clamp(fraction,0,1);draw(fast)
+  },
   concept(mode,curve){
    s.pocket=mode==='pocket'||mode==='empty';s.empty=mode==='empty';s.curve=s.variant==='step'&&!!crown&&!!curve;draw()
   },

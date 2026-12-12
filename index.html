@@ -7,10 +7,10 @@
 <meta name="description" content="Inspect the 4K enclosure, compare both mounting orientations and download the V19 drawings, STEP models and print plates.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23126a71'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='22' font-family='Arial'%3E4K%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="v19/style.css?crown=1">
+<link rel="stylesheet" href="v19/style.css?outer=1">
 <script defer src="v19/sheets.js?wing=10"></script>
 <script defer src="v19/model.js?wing=10"></script>
-<script defer src="v19/site.js?crown=1"></script>
+<script defer src="v19/site.js?outer=1"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -127,17 +127,23 @@
 <span id="sk-scale"><span>10 mm</span></span><span class="hint">Drag to rotate <span>·</span> Scroll to zoom</span>
 <div class="cluster tools"><button id="sk-minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button id="sk-fit" title="Fit view" aria-label="Fit view"><i data-i="fit"></i></button><button id="sk-plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button></div></div>
 <div class="explode"><div id="sk-only-note"><span>Teal shows the concept surface.</span><button id="sk-return">Lower box into view</button></div><button id="sk-rest">First contact</button><input type="range" aria-label="Lift enclosure for inspection" min="0" max="100" id="sk-lift" value="0"><button id="sk-up">Lift box</button><output for="sk-lift" id="sk-height">0 mm</output></div>
+<div class="present-only" id="screw-controls" role="group" aria-label="Screw seating on the dogbone" hidden>
+<button id="screw-action" class="primary">Seat screw</button>
+<input type="range" min="0" max="100" value="0" id="screw-depth" aria-label="Move screw from raised to seated">
+<output id="screw-status" for="screw-depth" aria-live="off">Above hole</output>
+</div>
 <div class="present-only review-bottom">
-<div class="review-key"><span>Plates</span><span>Probes</span><span id="review-pocket" hidden>Pocket</span></div>
+<div class="review-key"><span>Plates</span><span id="review-probes">Probes</span><span id="review-pocket" hidden>Pocket</span><span id="review-silver" hidden>Screw</span></div>
 <div class="review-choice" role="group" aria-label="Presentation views">
 <button data-review="whole" aria-pressed="true">Whole skull</button>
 <button data-review="iso" aria-pressed="false">Close-up</button>
-<button data-review="reveal" aria-pressed="false">Show pocket</button>
+<button data-review="reveal" aria-pressed="false">Pocket</button>
+<button data-review="screw" aria-pressed="false" title="See a screw seat in the outer hole">Screw</button>
 </div>
 <button class="review-info" popovertarget="review-about" aria-label="Concept only. About this view and scan credit">Concept only <i data-i="info"></i></button>
 <div id="review-about" popover>
 <h2>About this view</h2>
-<p>The gold plates and purple probes show how the enclosure sits on the skull. The step-side-down base follows this reference scan. The scale shows distances in the viewing plane. The pocket and probe paths are illustrative. Fit and fixation are unverified.</p>
+<p>The gold dogbones are the mounting plates. The purple lines show the probes. Each outer hole is 2 mm farther out than in the V19 drawings. The silver screw illustrates how the head seats on the plate. It does not show bone fixation. The step-side-down base follows this reference scan. The scale shows distances in the viewing plane. The pocket and probe paths are illustrative. Fit and fixation are unverified.</p>
 <p><a href="https://doi.org/10.18563/journal.m3.280" target="_blank" rel="noopener">Hemelsdaël et al. (2025), MorphoMuseuM e280</a> · Ovis aries UM_RR_2331, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. With thanks to ISEM, Université de Montpellier. Skull reoriented, simplified and colored, with an optional simulated recess, for noncommercial review under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</p>
 <button popovertarget="review-about" popovertargetaction="hide" class="primary">Close</button>
 </div>
@@ -153,8 +159,8 @@
 <p id="sk-section-text"></p>
 </section>
 <section class="sk-details">
-<div class="row"><h2>Mounting strips</h2><a href="?view=dogbone" data-go="dogbone" class="under">Plate drawing</a></div>
-<p>The gold strips extend <b>10 mm</b> per side. Dashed lines show the gaps under the outer holes.</p>
+<div class="row"><h2>Mounting strips</h2><a href="?view=dogbone" data-go="dogbone" class="under">V19 drawing</a></div>
+<p>The <b>10 mm</b> wings show a proposed hole pattern. Each outer hole moved 2 mm toward the tip, giving 36 mm between centers. V19 files retain 32 mm. <a id="screw-demo" href="?view=skull&amp;angle=screw">See screw seating →</a></p>
 <div class="sk-flags"><label><input id="sk-lines" type="checkbox" checked> Show projections</label><label><input id="sk-bare" type="checkbox"> Isolate strips</label></div>
 <div class="row sk-probe-row"><h2>Probe tails</h2><a href="?view=drawings&amp;sheet=22" data-go="drawings" data-sheet="22" class="under">Drawing 22</a></div>
 <p id="sk-exits"></p>
@@ -175,7 +181,7 @@
 <figure><img src="v19/skull/flat.jpg?wing=10" alt="Flat lid down with exposed gold strips and two purple probes at the low edge" width="960" height="513" loading="lazy">
 <figcaption><h3>Flat side down</h3><p>The lid faces the skull. The undersides of A, B and C sit 1.05 mm above the lid face. Both probe openings are centered 1.50 mm above it.</p><button class="sk-preview" data-sk-demo="flat">Preview flat side with pocket ↑</button></figcaption></figure>
 </div>
-<p class="sk-note">Each housing is lifted 5 mm here, with the curved base removed. The wider strip spans 45.14 mm. Its outer holes remain 3.43 mm beyond the housing walls. Both designs use two 1 × 1 mm exits spaced 3 mm apart. The stepped version has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm between C and ASIC board 2</a> inside the box.</p>
+<p class="sk-note">These original V19 views retain the 32 mm spacing. Each housing is lifted 5 mm, with the curved base removed. The wider strip spans 45.14 mm. Its outer holes remain 3.43 mm beyond the housing walls. Both designs use two 1 × 1 mm exits spaced 3 mm apart. The stepped version has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm between C and ASIC board 2</a> inside the box.</p>
 </section>
 <section id="sk-risd">
 <div class="sk-reference">
@@ -189,7 +195,7 @@
 </section>
 </div>
 <article id="dogbone" hidden>
-<div class="pagehead"><div><h2 class="title">Four-hole dogbone</h2><p>Each wing extends 10 mm beyond the housing. All three strips share the same four-hole pattern.</p></div><a class="primary" href="v19/downloads/V19_Dogbone.zip?wing=10" download><i data-i="get"></i>Quote package</a></div>
+<div class="pagehead"><div><h2 class="title">Four-hole dogbone</h2><p>V19 files use 32 mm between the outer holes. The <a href="?view=skull&amp;angle=screw">screw preview</a> shows the proposed 36 mm spacing.</p></div><a class="primary" href="v19/downloads/V19_Dogbone.zip?wing=10" download><i data-i="get"></i>Quote package</a></div>
 <div class="blueprint">
 <svg viewBox="0 0 810 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="45.14 mm strip across a 25.14 mm housing. Both wings extend 10 mm beyond the walls. Hole centers remain 32 mm apart.">
 <defs><linearGradient id="gold" x2="0" y2="100%"><stop stop-color="#ffda89"/><stop offset="1" stop-color="#ecab39"/></linearGradient></defs>

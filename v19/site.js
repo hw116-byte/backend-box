@@ -217,7 +217,7 @@ function stripSection(step,pocket,curve){
  <rect x="-11.57" y="${step?1:1.5}" width="23.14" height="${step?13.62:13.37}" fill="#eaf3f8"/>
  <path d="${tub}" fill="#215b80"/>
  <path d="${lid}" fill="#afd1e6" stroke="#306486" stroke-width=".12"/>
- <path transform="translate(0 ${station})" fill="#ffbe43" stroke="#a0680c" stroke-width=".11" d="M-22.57 0H-16.9V.4H-22.57Z M-15.1 0H-6.23V.4H-15.1Z M-4.43 0H4.43V.4H-4.43Z M6.23 0H15.1V.4H6.23Z M16.9 0H22.57V.4H16.9Z"/>
+ <path transform="translate(0 ${station})" fill="#ffbe43" stroke="#a0680c" stroke-width=".11" d="M-22.57 0H-18.9V.4H-22.57Z M-17.1 0H-6.23V.4H-17.1Z M-4.43 0H4.43V.4H-4.43Z M6.23 0H17.1V.4H6.23Z M18.9 0H22.57V.4H18.9Z"/>
  </g>
  ${pocket?`<path d="M-13.2 -1.3346${mid}" stroke="#875c32" stroke-width=".2" stroke-dasharray=".72 .46" fill="none"/><path d="${rim}" fill="none" stroke="#00847b" stroke-width=".34"/>`:''}
  </g></svg>`;
@@ -232,6 +232,7 @@ function skullNotes(){
  const face=curve?'The blue base follows the reference scan beneath the step. The lid stays flat.':step?'The lid faces out.':'The original flat lid faces the skull.';
  const note=curve?(pocket?'Teal shows the matching pocket.':'The wings remain straight.') :pocket?(step?'The projecting step fits inside the illustrated recess. A and B sit 1 mm above C.':'Only part of the scan reaches the flat lid, so the pocket follows an irregular outline.'):(step?'The projecting step holds the shoulder above the scan.':'The skull curves away from the strip ends.');
  $('sk-face').textContent=face+' '+note;
+ $('screw-demo').href='?view=skull&angle=screw&v='+variant;
  $('sk-exits').textContent=step?'Exit centers sit 10.42 mm above the shoulder.':'Exit centers sit 1.50 mm above the lid.';
  $('sk-section-plot').innerHTML=stripSection(step,pocket,curve);
  $('sk-section-text').innerHTML=pocket?'<b>Teal marks the pocket.</b> Dashes trace the uncut surface. Strip C aligns with the top of the scan. Gaps remain at the holes.':'Both outer holes sit above the uncut surface. Choose <b>Pocket concept</b> to compare the lowered position.';
@@ -240,7 +241,7 @@ function skullNotes(){
  if(skull){skull.setVariant(variant);skull.concept(surface,curve)}
 }
 function skFile(src){return new Promise((resolve,reject)=>{
- const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?crown=1';document.head.appendChild(s)
+ const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?outer=1';document.head.appendChild(s)
 })}
 function skSync(){
  const empty=surface==='empty',bare=$('sk-bare').checked&&!empty;
@@ -255,8 +256,54 @@ function skSync(){
  for(const b of all('[data-sk]'))b.disabled=empty&&['side','end','under'].includes(b.dataset.sk);
  skullNotes()
 }
-function skView(name){
+// One illustrative screw, shown on the near wing of C. The slider controls
+// translation only. Its end point is head contact with the top of the plate.
+const seatRange=$('screw-depth'),seatAction=$('screw-action');
+let motion=0,seatTarget=100;
+function stopMotion(){
+ if(motion)cancelAnimationFrame(motion);
+ motion=0
+}
+function showSeat(value,fast=false){
+ seatRange.value=value;progress(seatRange);
+ const n=+seatRange.value;
+ const label=n===100?'Seated':n<51?'Above hole':'In hole';
+ $('screw-status').textContent=label;
+ seatRange.setAttribute('aria-valuetext',label+', '+n+'%');
+ seatAction.textContent=motion?'Pause':seatTarget?'Seat screw':'Lift screw';
+ skull?.hardware(!detailed,startView==='screw',startView==='screw'?n/100:1,fast)
+}
+function setSeat(n){
+ stopMotion();
+ seatTarget=n>=100?0:100;
+ showSeat(n)
+}
+seatRange.oninput=()=>{stopMotion();seatTarget=+seatRange.value===100?0:100;showSeat(seatRange.value,true)};
+seatRange.onchange=()=>save(false);
+seatAction.onclick=()=>{
+ const orig=+seatRange.value;
+ if(motion){stopMotion();showSeat(orig);save(false);return}
+ const distance=seatTarget-orig;
+ const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.max(250,Math.abs(distance)*17);
+ const start=performance.now();
+ function tick(now){
+  const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1;
+  if(t===1){setSeat(seatTarget);save(false);return}
+  showSeat(orig+distance*t*t*(3-2*t),true);
+  motion=requestAnimationFrame(tick)
+ }
+ motion=requestAnimationFrame(tick)
+};
+
+function skView(name,initialSeat){
+ const wasScrew=startView==='screw';
+ stopMotion();
  startView=name;
+ $('screw-controls').hidden=name!=='screw'||detailed;
+ $('review-probes').hidden=name==='screw';
+ $('review-silver').hidden=name!=='screw';
+ if(name==='screw')setSeat(initialSeat??(wasScrew?+seatRange.value:0));
+ else skull?.hardware(!detailed,false,1);
  all('[data-review]').forEach(b=>press(b,b.dataset.review===name));
  if(name==='under'&&$('sk-bare').checked){$('sk-bare').checked=false;skSync()}
  if(name==='end'){$('sk-bare').checked=false;$('sk-probes').checked=true;skSync()}
@@ -279,12 +326,15 @@ function skChoose(mode,lift){
 function present(view){
  surface=view==='reveal'?'pocket':'scan';
  $('sk-bare').checked=false;$('sk-probes').checked=true;$('sk-curve').checked=true;
- skSync();skLift(surface==='pocket'?70:0);skView(view)
+ skSync();skLift(surface==='pocket'?70:0);skView(view,0)
 }
 all('[data-review]').forEach(b=>b.onclick=()=>{present(b.dataset.review);save(false)});
 $('review-reset').onclick=()=>{skView(startView);save(false)};
 $('show-details').onclick=()=>{
- detailed=true;skSync();route('skull');save(true);$('show-presentation').focus({preventScroll:true})
+ detailed=true;
+ if(startView==='screw')skView('iso');
+ else skull?.hardware(false,false,1);
+ skSync();route('skull');save(true);$('show-presentation').focus({preventScroll:true})
 };
 $('show-presentation').onclick=()=>{
  detailed=false;
@@ -368,6 +418,10 @@ function urlFor(tab){
   if(surface!=='scan')u.searchParams.set('surface',surface);
   if(detailed)u.searchParams.set('details','1');
   if(variant==='step'&&!$('sk-curve').checked)u.searchParams.set('curve','0');
+  if(startView==='screw'&&!detailed){
+   u.searchParams.set('angle','screw');
+   if(+seatRange.value)u.searchParams.set('seat',seatRange.value)
+  }
   if(startView==='iso'&&surface==='scan')u.searchParams.set('angle','iso');
   if(startView==='under'&&surface!=='empty')u.searchParams.set('angle','under');
   if(surface!=='empty'&&+$('sk-lift').value!==(surface==='pocket'?70:0))u.searchParams.set('lift',$('sk-lift').value)
@@ -380,6 +434,7 @@ function save(push){
 }
 function route(tab,n){
  screen=screens.includes(tab)?tab:'model';
+ if(screen!=='skull')stopMotion();
  document.body.classList.toggle('presenting',screen==='skull'&&!detailed);
  document.body.classList.toggle('engineering',screen==='skull'&&detailed);
  for(const id of screens)$(id).hidden=id!==screen;
@@ -407,7 +462,9 @@ function load(){
   if(!detailed)$('sk-probes').checked=true;
   const n=q.has('lift')?+q.get('lift'):NaN;
   skSync();skLift(Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):surface==='pocket'?70:0);
-  skView(surface==='empty'?'inset':q.get('angle')==='under'?'under':surface==='pocket'?'reveal':(q.get('angle')==='iso'||v==='step'&&q.get('curve')==='1')?'iso':'whole');
+  if(!detailed&&q.get('angle')==='screw'&&surface==='scan'){
+   skView('screw',Math.min(100,Math.max(0,Math.round(+q.get('seat')||0))))
+  }else skView(surface==='empty'?'inset':q.get('angle')==='under'?'under':surface==='pocket'?'reveal':(q.get('angle')==='iso'||v==='step'&&q.get('curve')==='1')?'iso':'whole');
  }
  if(v==='flat'&&q.has('curve')&&location.protocol!=='file:'){
    const clean=new URL(location.href);clean.searchParams.delete('curve');history.replaceState({},'',clean)
