@@ -1,32 +1,48 @@
 # Backend Box V19
 
-[3D model](https://hw116-byte.github.io/backend-box/?view=model) · [Skull interface](https://hw116-byte.github.io/backend-box/?view=skull) · [Drawings](https://hw116-byte.github.io/backend-box/?view=drawings) · [Four-hole mounting strip](https://hw116-byte.github.io/backend-box/?view=dogbone) · [Downloads](https://hw116-byte.github.io/backend-box/?view=downloads)
-
-This mechanical bench revision removes the projecting cable nose. The housing measures 25.14 × 51.80 mm. Both variants keep the outer lid planar and retain the V7 board stack and the original hole centers. The print plates are unsliced.
-
-The three [four-hole strips](v19/downloads/V19_Dogbone.pdf) are 45.14 × 3.40 × 0.40 mm. Each flat wing extends 10.00 mm beyond the 25.14 mm housing. The outer holes remain 32.00 mm apart, with their centers 3.43 mm outside the side walls. The added length lies beyond those holes. The model shows undeformed strips and does not establish fit to the skull.
-
-Check the [flat version](https://hw116-byte.github.io/backend-box/?v=flat) with the dummy first. The [stepped version](https://hw116-byte.github.io/backend-box/?v=pocket) has only 0.035 mm of clearance above strip C. See [drawing 14](https://hw116-byte.github.io/backend-box/?view=drawings&sheet=14). The lowest unused DF40 is omitted. No physical fit has been verified.
-
-The website is static. Serve the project root with an HTTP server to preview changes. The archive preserves [V17](https://hw116-byte.github.io/backend-box/v17.html), [V15](https://hw116-byte.github.io/backend-box/v15/), [V11](https://hw116-byte.github.io/backend-box/v11/) and [V10](https://hw116-byte.github.io/backend-box/v10/).
+[3D model](https://hw116-byte.github.io/backend-box/?view=model) · [Skull interface](https://hw116-byte.github.io/backend-box/?view=skull) · [Drawings](https://hw116-byte.github.io/backend-box/?view=drawings) · [Dogbone](https://hw116-byte.github.io/backend-box/?view=dogbone) · [Downloads](https://hw116-byte.github.io/backend-box/?view=downloads)
 
 ## Sheep skull comparison
 
-The site opens on the [step-side-down close-up](https://hw116-byte.github.io/backend-box/?view=skull). Lift or seat all six example screws, compare the flat orientation, or choose [Screw](https://hw116-byte.github.io/backend-box/?view=skull&angle=screw) to inspect one full screw on a bench. In the skull view each shank ends at the underside of its pad. The display does not model engagement in bone. The scale bar shows millimeters in the viewing plane.
+The [viewer](https://hw116-byte.github.io/backend-box/?view=skull) opens on a close-up of the stepped enclosure in a simulated pocket on the registered M3#1808 sheep skull. Switch to **Flat side down** to compare the same three plate locations with the flat lid facing the skull. Only the stepped enclosure has a curved underside. Both lids stay planar and the board stack stays in place.
 
-### Recessed seats for bench review
+- **Section** shows how the housing and wings sit against the reference surface.
+- **Pocket** lets you lift the box to see the recess.
+- **Whole skull** puts the assembly in context. The two-box comparison shows both enclosures at the same scale.
+- **[Screw](https://hw116-byte.github.io/backend-box/?view=skull&angle=screw)** shows a full example screw and the flat pad away from the skull.
 
-[Review drawing](v19/downloads/V19_Dogbone_Review.pdf) · [Review dogbone STEP](v19/downloads/V19_Dogbone_Review_only.step) · [Two bench assemblies](v19/downloads/V19_Bench_Review.zip)
+The viewer bends each wing independently toward the local contour. It illustrates the shape of six wings on one specimen. The scale bar measures distances in the viewing plane. No hardware has been selected. These models are for bench review only. Do not use them in animals.
 
-This separate concept uses a 7 × 1.39 mm pad at each end, with the hole center 5.43 mm beyond the housing. The distance between centers is 36 mm. Inside the enclosure the web is still 3.40 × 0.40 mm with holes at ±5.33 mm. The original kit, standalone 3D model, 32 mm drawings and comparison PDF retain the earlier straight strips.
+## Thin dogbone wings
 
-The [GMR titanium screw](https://www.graymatter-research.com/bonescrews) mates with GMR headposts. Its [reference drawing](https://files.product.brck.co.jp/5017/0830/0963/TiBoneScrew.pdf) shows a 2.70 mm thread and a 4 mm head with an 82° cone. [Overton et al., Fig. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5814707/) describe a nonhuman primate headpost with a 3 mm bore, 5 mm mouth and 1.39 mm foot. An 82° mating seat in the custom dogbone is an assumption. The socket depth, rim, thread profile, tip and displayed length are illustrative. [GMR](https://www.graymatter-research.com/services) would need to verify the interface and tolerances. No screw length, implant, sheep-specific fit or load capacity has been established. Veterinary and protocol review are required before animal use.
+[Review drawing](v19/downloads/V19_Dogbone_Review.pdf?fit=10) · [Dogbone STEP](v19/downloads/V19_Dogbone_Review_only.step?fit=10) · [Both bench assemblies](v19/downloads/V19_Bench_Review.zip?fit=10)
 
-The enlarged ends cannot pass through the original closed slots. The stepped review assembly uses top-loading slots and six loose wall pieces. Retention is unresolved. The flat version loads through the rim with the lid removed. These models are for discussion only. The dummy loading path collides with the V7 components in CAD. The alternative CAD approach leaves just 0.035 mm above C and assumes the lowest ASIC DF40 is absent. Neither assembly has been physically tested.
+Each **10.00 mm wing includes its round pad**. The strip is 0.40 mm thick throughout. The drawing and STEP files show the unbent strip. The overall length is 45.14 mm across a 25.14 mm housing. Bending changes the projected span. The curved underside and simulated pocket appear only in the viewer.
 
-The viewer also offers [flat-side](https://hw116-byte.github.io/backend-box/?view=skull&v=flat&surface=pocket) and [step-side](https://hw116-byte.github.io/backend-box/?view=skull&v=step&surface=pocket&curve=1) concept views. Only **Step side down** has the curved base option. Select [Underside](https://hw116-byte.github.io/backend-box/?view=skull&v=step&curve=1&angle=under) to compare it with the original stepped profile. The flat-side-down enclosure keeps its planar lid against the skull. Choose **Pocket only** to inspect the shaded recess, then **Lower box into view**. The model places the underside of strip C at the highest point of the displayed scan. All three strips share this level on the flat enclosure. On the stepped enclosure, A and B remain 1 mm higher than C. The inner hole positions and wall crossings are unchanged. The blue underside is a separate display surface. It follows a smoothed height map of the reference skull, with a small rendering gap and rounded edges. The plate positions and uncut scan are unchanged. The pocket and section at C use the same contour. The original flat lid and the top of each enclosure are unchanged.
+| Unbent strip | Dimension |
+|---|---|
+| Width through the housing | 3.40 mm |
+| Width at the narrow section | 2.40 mm |
+| Wall to start of flare | 5.00 mm |
+| Wall to outer hole center | 7.80 mm |
+| Outer hole centers | ±20.37 mm from center, 40.74 mm apart |
+| Pad diameter | 4.40 mm |
+| Inner hole centers | ±5.33 mm |
+| Four plain through holes | Ø1.80 mm |
 
-The teal floor is a schematic surface. It shows where the lowered housing meets the outer scan and does not represent measured underlying bone. The cutaway through C always shows the lowered box, with electronics omitted. The curved base is a visual concept. Its attachment and fit have not been tested. The curved surface is absent from the bench STEP models and print plates.
+The generic pan head sits on top of the flat strip. The illustration uses a 3.00 mm head diameter, 0.70 mm head height and a 1.50 mm maximum shank diameter to show nominal clearance. A 2.00 mm shank cannot pass through a 1.80 mm hole. No bone engagement is modeled.
+
+The round ends cannot slide through the original closed slots. The stepped fixture opens from above and has six loose wall pieces. Their retention remains unresolved. The flat housing opens at the lid. The dummy loading path collides with V7 components in CAD. The alternate approach in the review ZIP leaves only 0.035 mm above strip C and assumes the lowest ASIC DF40 is absent. Physical assembly, achievable bends and load capacity remain unverified.
+
+## Original V19 bench kit
+
+The [original strips](v19/downloads/V19_Dogbone.pdf) measure 45.14 × 3.40 × 0.40 mm. Their outer holes are 32.00 mm apart, 3.43 mm beyond each housing wall. The original kit, standalone 3D model, section drawings, comparison PDF and unsliced print plates retain this layout. The housing measures 25.14 × 51.80 mm and keeps the V7 board positions.
+
+Compare the [flat](https://hw116-byte.github.io/backend-box/?v=flat) and [stepped](https://hw116-byte.github.io/backend-box/?v=pocket) models with the dummy. [Drawing 14](https://hw116-byte.github.io/backend-box/?view=drawings&sheet=14) shows the clearance above strip C.
+
+The website is static. Serve the project root with an HTTP server to preview changes. The archive preserves [V17](https://hw116-byte.github.io/backend-box/v17.html), [V15](https://hw116-byte.github.io/backend-box/v15/), [V11](https://hw116-byte.github.io/backend-box/v11/) and [V10](https://hw116-byte.github.io/backend-box/v10/).
+
+## Skull references and credits
 
 Skull of an adult female Ovis aries, specimen UM_RR_2331, M3#1808
 https://morphomuseum.com/specimenfiles/view/1808
@@ -45,3 +61,8 @@ The original micro-CT surface was reoriented using its paired landmarks. A simpl
 Sheep Cranium, 36.99, RISD Nature Lab (2021), Sketchfab. Original unmodified preview and embedded viewer, CC BY 4.0.
 https://sketchfab.com/3d-models/sheep-cranium-9c5119ed83414d5db68462b5e5344dd9
 https://creativecommons.org/licenses/by/4.0/
+
+
+## Two-box footprint comparison
+
+The [staggered layout](https://hw116-byte.github.io/backend-box/?view=skull&angle=pair) measures 81.64 × 59.20 mm. The [aligned layout](https://hw116-byte.github.io/backend-box/?view=skull&angle=pair&layout=aligned) measures 91.64 × 51.80 mm. These are unbent plan envelopes excluding cable and leads, with 1.36 mm nominal clearance between the nearest outlines in each example. The top view uses a common scale for the scan and both assemblies. It does not model contact or anatomical feasibility for two boxes.
