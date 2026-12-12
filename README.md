@@ -4,20 +4,25 @@
 
 ## Sheep skull comparison
 
-The [viewer](https://hw116-byte.github.io/backend-box/?view=skull) opens on a close-up of the stepped enclosure in a simulated pocket on the registered M3#1808 sheep skull. Switch to **Flat side down** to compare the same three plate locations with the flat lid facing the skull. Only the stepped enclosure has a curved underside. Both lids stay planar and the board stack stays in place.
+The [viewer](https://hw116-byte.github.io/backend-box/?view=skull) opens on one enclosure, step side down. The names describe the face toward the skull. The three plates, planar lid and board stack keep their original positions in the enclosure.
 
-- **Section** shows how the housing and wings sit against the reference surface.
-- **Pocket** lets you lift the box to see the recess.
+- [**Step side down**](https://hw116-byte.github.io/backend-box/?view=skull&angle=section) shows a simulated pocket only beneath the short projection. The rest of the reference surface is unchanged. Select **Pocket** to lift the enclosure.
+- [**Flat side down**](https://hw116-byte.github.io/backend-box/?view=skull&v=flat&angle=section) puts the flat lid against the uncut reference surface. The step faces out. Select **Lift** to see the surface beneath.
+- **Section** compares the original edges and rounded edges lengthwise or across plate C. The red line traces an ideal taut sheet in the section plane. The tan fill indicates the exterior surface only. The dashed line shows the original profile where the pocket is drawn.
 - **Whole skull** puts the assembly in context.
-- **[Screw](https://hw116-byte.github.io/backend-box/?view=skull&angle=screw)** shows a full example screw and the flat pad away from the skull.
+- [**Screw**](https://hw116-byte.github.io/backend-box/?view=skull&angle=screw) shows an example screw and pad on the bench.
 
-The viewer bends each wing independently toward the local contour. It illustrates the shape of six wings on one specimen. The scale bar measures distances in the viewing plane. No hardware has been selected. These models are for bench review only. Do not use them in animals.
+[Compare both profiles on one sheet](v19/downloads/V19_Outer_Profile_Review.pdf) · [Bench models and notes](v19/downloads/V19_Bench_Review.zip?shape=roll5)
+
+The proposed skin-facing contour rounds the upper edges to a 5 mm radius. It adds 2.10 mm above the housing and on each side. With the flat lid down, two tangent arcs smooth the outward step. The bench ZIP includes each contour as a separate STEP solid in the matching assembly coordinates. Attachment, material and physical fit remain unresolved.
+
+The viewer uses a simplified scan of one specimen. A rigid plane leaves local gaps on the curved surface. The simulated bends are illustrative, with up to 0.93 mm of modeled clearance under the end pads. The scale bar measures distances in the viewing plane. This study does not establish tissue response, pressure, bone thickness or fixation. No hardware has been selected. For bench review only. Do not use these models in animals.
 
 ## Thin dogbone wings
 
-[Review drawing](v19/downloads/V19_Dogbone_Review.pdf?fit=10) · [Dogbone STEP](v19/downloads/V19_Dogbone_Review_only.step?fit=10) · [Bench models](v19/downloads/V19_Bench_Review.zip?fit=single)
+[Review drawing](v19/downloads/V19_Dogbone_Review.pdf?fit=10) · [Dogbone STEP](v19/downloads/V19_Dogbone_Review_only.step?fit=10) · [Bench models](v19/downloads/V19_Bench_Review.zip?shape=roll5)
 
-Each **10.00 mm wing includes its round pad**. The strip is 0.40 mm thick throughout. The drawing and STEP files show the unbent strip. The overall length is 45.14 mm across a 25.14 mm housing. Bending changes the projected span. The curved underside and simulated pocket appear only in the viewer.
+Each **10.00 mm wing includes its round pad**. The strip is 0.40 mm thick throughout. The drawing and STEP files show the unbent strip. The overall length is 45.14 mm across a 25.14 mm housing. Bending changes the projected span. The simulated skull surface and bent plates appear only in the viewer and profile drawing.
 
 | Unbent strip | Dimension |
 |---|---|
