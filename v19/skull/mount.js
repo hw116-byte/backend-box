@@ -853,7 +853,7 @@ for(const [name,[pos,idx]] of Object.entries(meshes)){
    The fallback dome is used only in the absence of the M3#1808 reference mesh.
    Probe ribbons and axis projections are illustrative, never drill paths. */
 const names=['tub','lid','strip_A','strip_B','strip_C','dummy','surface','probes','guides','shoe','inset'];
-const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165','5fbbb5','548cdf'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
+const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165','5fbbb5','397aa6'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const angles={iso:[-.69,.46],reveal:[-.56,.65],inset:[-.67,1.04],under:[-1.035,-.40],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
 const fresh=()=>({variant:'flat',view:'iso',az:angles.iso[0],el:angles.iso[1],zoom:1,dx:0,dy:0,split:0,whole:false,pocket:false,empty:false,curve:false,show:names.map(()=>true)});
@@ -961,22 +961,70 @@ function guides(step,lift){
   }
  })
 }
-// Step side down only. Separate underside concept below retained V19 parts.
-// The center of the lower surface arches up across the width. The edge
-// returns upward on a radius to soften the perimeter. Display geometry only.
-const smooth=u=>{const f=Math.max(0,Math.min(1,u));return f*f*(3-2*f)};
-function underArch(step,x,y){
- const shoulder=step?3.7*(1-smooth((y+10)/14.8)):0;
- return shoulder-1.14-2.50*(x/12.45)**2-2.70*((y-8)/32.9)**2;
+// Step side down only. Build the display contour from the top intersections
+// of the unmodified M3#1808 triangles. Never deform the reference mesh.
+// This samples one simplified scan, not an anatomical or machining tolerance.
+const baseLift=()=>.68;
+const edge=12.45,halfLength=25.78,midY=1.125;
+function sampleCrown({v,t}){
+ const stride=65,rows=121;
+ const grid=new Float32Array(stride*rows).fill(-Infinity);
+ // Half-millimetre grid with a margin for the rounded edge and section.
+ for(let k=0;k<t.length;k+=3){
+  const a=3*t[k],b=3*t[k+1],c=3*t[k+2];
+  if(Math.max(v[a+2],v[b+2],v[c+2])< -25)continue;
+  const ax=v[a],ay=v[a+1],ux=v[b]-ax,uy=v[b+1]-ay,vx=v[c]-ax,vy=v[c+1]-ay;
+  const det=ux*vy-uy*vx;
+  if(det<=1e-8)continue;
+  const x0=Math.max(-32,Math.ceil(2*Math.min(ax,v[b],v[c]))),x1=Math.min(32,Math.floor(2*Math.max(ax,v[b],v[c])));
+  const y0=Math.max(-58,Math.ceil(2*Math.min(ay,v[b+1],v[c+1]))),y1=Math.min(62,Math.floor(2*Math.max(ay,v[b+1],v[c+1])));
+  for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
+   const x=i*.5-ax,y=j*.5-ay,p=(x*vy-y*vx)/det,q=(y*ux-x*uy)/det;
+   if(p< -1e-7||q< -1e-7||p+q>1.0000001)continue;
+   const n=(j+58)*stride+i+32;
+   grid[n]=Math.max(grid[n],v[a+2]+p*(v[b+2]-v[a+2])+q*(v[c+2]-v[a+2]))
+  }
+ }
+ if(!grid.every(Number.isFinite))throw Error('Missing crown surface');
+ // Smooth the scan facets. Keep a narrow rendering gap so the two
+ // surfaces remain distinct, including along changes in triangle slope.
+ const work=grid.slice();
+ for(let pass=0;pass<3;pass++)for(const offset of [1,stride]){
+  const src=work.slice();
+  for(let i=offset;i<work.length-offset;i++)work[i]=(src[i-offset]+2*src[i]+src[i+offset])*.25
+ }
+ const height=(x,y)=>{
+  const u=2*x+32,w=2*y+58,i=Math.floor(u),j=Math.floor(w),a=u-i,b=w-j,n=j*stride+i;
+  const row=k=>work[k]*(1-a)+work[k+1]*a;
+  return row(n)*(1-b)+row(n+stride)*b
+ };
+ // A high point can lie between samples. Check the actual scan vertices too.
+ let bias=0;
+ for(let n=0;n<v.length;n+=3){
+  const x=v[n],y=v[n+1];
+  if(Math.abs(x)<13.5&&Math.abs(y-midY)<27)bias=Math.max(bias,v[n+2]-height(x,y));
+ }
+ return (x,y)=>height(x,y)+bias+.035-baseLift()
 }
-function underFace(step,x,y){
- const r=Math.hypot(Math.max(0,Math.abs(x)-10.90),Math.max(0,Math.abs(y-1.125)-24.23));
- const turn=Math.min(1,r/1.55);
- return underArch(step,x,y)+1.12*(1-Math.sqrt(Math.max(0,1-turn*turn)));
+let crown;
+const underArch=(x,y)=>crown(x,y);
+function underFace(x,y){
+ const r=Math.hypot(Math.max(0,Math.abs(x)-edge+1.25),Math.max(0,Math.abs(y-midY)-halfLength+1.25));
+ const turn=Math.min(1,r/1.25);
+ return underArch(x,y)+.48*(1-Math.sqrt(Math.max(0,1-turn*turn)));
 }
+const pocketFace=(x,y)=>underArch(x,y)-3.70-.075;
+const topFace=(x,y)=>{
+  const dx=Math.max(0,Math.abs(x)-11.92);
+  const rise=.65-Math.sqrt(Math.max(0,.65**2-dx**2));
+  if(y<=5.02)return 3.675;
+  if(y<=5.218)return 3.475+Math.sqrt(Math.max(0,.2**2-(y-5.02)**2));
+  if(y<5.22)return 3.503-1314*(y-5.218);
+  const k=Math.min(1,(y-5.22)/.922);
+  return .875-(.9-rise)*Math.sqrt(k*(2-k))
+ };
 function buildStepBase(){
- const step=true;
- const a=12.45,b=25.78,mid=1.125,cols=56,rows=96;
+ const a=edge,b=halfLength,mid=midY,cols=84,rows=156;
  const xyz=[],norm=[],tri=[],top=[],base=[];
  const point=(x,y,z,nx,ny,nz)=>{
   const inv=1/Math.hypot(nx,ny,nz);
@@ -984,20 +1032,23 @@ function buildStepBase(){
   return xyz.push(x,y,z)/3-1;
  };
  const quad=(a,b,c,d)=>tri.push(a,b,c,a,c,d);
+ // Trace the return on the unchanged V19 step. The rounded shoulder
+ // meets a near-vertical wall, then a larger radius at the low face.
  const stations=Array.from({length:rows+1},(_,j)=>Math.sin(Math.PI*(j/rows-.5)));
- if(step)for(let k=0;k<=16;k++)stations.push((3.8+.075*k-mid)/b);
+ for(const y of [5.042,5.12,5.16,5.19,5.205,5.218,5.22,5.223,5.232,5.25,5.29,5.34,5.4,5.5,5.6,5.72,5.84,5.96,6.142]){
+  stations.push((y-mid)/b)
+ }
  stations.sort((u,v)=>u-v);
  for(const v of stations){
   const upper=[],lower=[];
   top.push(upper);base.push(lower);
   for(let i=0;i<=cols;i++){
-   const u=Math.sin(Math.PI*(i/cols-.5)),k=(1+(u*v)**18)**(-1/18);
+   const u=Math.sin(Math.PI*(i/cols-.5)),k=(1+(u*v)**14)**(-1/14);
    const x=a*u*k,y=mid+b*v*k;
-   const rim=step?3.70*(1-smooth((y-3.8)/1.20)):0;
-   const t=Math.max(0,Math.min(1,(y-3.8)/1.2));
-   const z=underFace(step,x,y),e=.004;
-   const dx=underFace(step,x+e,y)-underFace(step,x-e,y),dy=underFace(step,x,y+e)-underFace(step,x,y-e);
-   upper.push(point(x,y,rim-.04,0,step?3.7*6*t*(1-t)/1.2:0,1));
+   const rim=topFace(x,y);
+   const z=underFace(x,y),e=.004;
+   const dx=underFace(x+e,y)-underFace(x-e,y),dy=underFace(x,y+e)-underFace(x,y-e);
+   upper.push(point(x,y,rim,topFace(x-e,y)-topFace(x+e,y),topFace(x,y-e)-topFace(x,y+e),2*e));
    lower.push(point(x,y,z,dx,dy,-2*e));
   }
  }
@@ -1025,13 +1076,13 @@ function buildStepBase(){
    displayed scan. C is the lowest strip. The teal surface conveys the
    enclosure shape, not the depth or thickness of actual tissue. */
 const level=step=>step?3.70:1.05;
-const baseLift=()=>2.77532;
+
 function previewSurface(step,curve){
  const key=(step?'step_':'flat_')+(curve?'arch_':'');
  if(meshes[key+'scan'])return;
  const {v,t,normals,z}=meshes.surface;
- const floor=curve?-12:-level(step),start=step&&!curve?4.45:-25.405;
- const height=a=>curve?underArch(step,a[0],a[1])-level(step)-.055:floor;
+ const floor=curve?-24:-level(step),start=step&&!curve?4.45:-25.405;
+ const height=a=>curve?pocketFace(a[0],a[1]):floor;
  // Clip in the model frame so the inset has real parallax at all angles.
  const bounds=[[0,1,-13.2],[0,-1,13.2],[1,1,start],[1,-1,27.655],[2,1,floor]];
  const verts=Array.from(v),ns=Array.from(normals),idx=[],base=[],faces=[];
@@ -1072,7 +1123,8 @@ function previewSurface(step,curve){
   if(Math.max(v[3*t[j]+2],v[3*t[j+1]+2],v[3*t[j+2]+2])<=floor)continue;
   const a=vertex(t[j]),b=vertex(t[j+1]),c=vertex(t[j+2]);
   const u=b.slice(0,3).map((x,i)=>x-a[i]),w=c.slice(0,3).map((x,i)=>x-a[i]),det=u[0]*w[1]-u[1]*w[0];
-  if(det>1e-8)candidates.push({a,u,w,det})
+  if(det>1e-8&&Math.min(a[0],b[0],c[0])<=13.2&&Math.max(a[0],b[0],c[0])>=-13.2&&
+     Math.min(a[1],b[1],c[1])<=27.655&&Math.max(a[1],b[1],c[1])>=start)candidates.push({a,u,w,det})
  }
  function obscured(P){
   return candidates.some(({a,u,w,det})=>{
@@ -1133,7 +1185,7 @@ function project(s,w,h){
  const se=Math.sin(s.el),ce=Math.cos(s.el),sa=Math.sin(s.az),ca=Math.cos(s.az);
  // Keep the cable at negative Y. Turn the flat version lid-down, and
  // raise the stepped shoulder by 3.70 so the low face shares the tangent.
- const flat=s.variant==='flat',sign=flat?-1:1,lift=18*s.split-(s.pocket?level(!flat):s.curve?-baseLift(!flat):0);
+ const flat=s.variant==='flat',sign=flat?-1:1,lift=18*s.split-(s.pocket?level(!flat):s.curve?-baseLift():0);
  if(s.pocket)previewSurface(!flat,s.curve);
  const shapeKey=s.variant+(s.curve?'_arch_':'_');
  if(!flat&&s.curve&&!meshes.step_shoe)meshes.step_shoe=buildStepBase();
@@ -1323,6 +1375,7 @@ function shade(s,w,h,out,quick){
 }
 window.mountSkull=function(canvas,onChange=()=>{}){
  installSurface();
+ if(!crown&&meshes.surface.z)crown=sampleCrown(meshes.surface);
  const context=canvas.getContext('2d'),s=fresh(),points=new Map();
  let raf=0,timer=0;
  function paint(fast){
@@ -1395,8 +1448,9 @@ window.mountSkull=function(canvas,onChange=()=>{}){
  window.addEventListener('resize',resize);
  draw();
  return {
+  baseProfile:{topFace,underFace,pocketFace,lift:baseLift()},
   concept(mode,curve){
-   s.pocket=mode==='pocket'||mode==='empty';s.empty=mode==='empty';s.curve=s.variant==='step'&&!!curve;draw()
+   s.pocket=mode==='pocket'||mode==='empty';s.empty=mode==='empty';s.curve=s.variant==='step'&&!!crown&&!!curve;draw()
   },
   setVariant(v){if(s.variant===v)return;s.variant=v==='step'?'step':'flat';if(s.variant==='flat')s.curve=false;fit()},
   whole(on){s.whole=!!on;fit()},

@@ -320,3 +320,19 @@ main,main:has(.workspace:not([hidden])){padding:16px 11px;gap:12px}#inspector{di
  .review-info{font-size:0;gap:0;min-width:30px;justify-content:center}
  .review-choice button{padding-inline:4px;font-size:12px}
 }
+
+/* Camera scale, independent of the render buffer's pixel density. */
+.presenting #review-scale{
+ position:absolute;left:clamp(9px,2.6vw,48px);bottom:8px;display:grid;
+ justify-items:center;gap:4px;pointer-events:none;user-select:none;
+ font-size:13px;font-weight:600;line-height:1.2;color:#2b4651;
+ background:rgba(245,248,248,.9);border-radius:4px;padding:6px 8px
+}
+#review-scale b{
+ position:relative;width:var(--span);height:8px;
+ border:solid currentColor;border-width:0 2px 2px
+}
+#review-scale b::after{
+ content:'';position:absolute;bottom:0;left:50%;width:1px;height:4px;background:currentColor
+}
+@media(max-height:500px){.presenting #review-scale{bottom:1px;left:4px;font-size:11px;padding:4px}}
