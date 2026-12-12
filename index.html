@@ -7,10 +7,10 @@
 <meta name="description" content="Inspect the 4K enclosure, compare both mounting orientations and download the V19 drawings, STEP models and print plates.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23126a71'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='22' font-family='Arial'%3E4K%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="v19/style.css?crown=1">
+<link rel="stylesheet" href="v19/style.css?pad=1">
 <script defer src="v19/sheets.js?wing=10"></script>
 <script defer src="v19/model.js?wing=10"></script>
-<script defer src="v19/site.js?crown=1"></script>
+<script defer src="v19/site.js?pad=1"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,10 +35,10 @@
 <main>
 <div class="heading-row">
 <div class="title-link"><h1>Backend Box V19</h1>
-<a class="primary main-dl" href="?view=downloads#kit" data-bundle="kit">Download kit</a>
+<a class="primary main-dl" href="?view=downloads#kit" data-bundle="kit">Original kit</a>
 <button id="show-presentation" class="primary">Presentation view</button></div>
 <nav aria-label="Project views" class="approach-switch">
-<a href="?" data-go="model" aria-current="page">3D model</a>
+<a href="?view=model" data-go="model" aria-current="page">3D model</a>
 <a href="?view=skull" data-go="skull"><span class="long-tab">Skull interface</span><span class="short-tab">Skull</span></a>
 <a href="?view=drawings" data-go="drawings"><span class="long-tab">Section drawings</span><span class="short-tab">Drawings</span></a>
 <a href="?view=dogbone" data-go="dogbone">Dogbone</a>
@@ -89,7 +89,7 @@
 <div class="sk-layout">
 <section id="sk-stage" aria-label="Enclosure and sheep skull comparison">
 <div class="present-only review-top">
-<h1>Sheep skull mount</h1>
+<h1 id="review-title">Sheep skull mount</h1>
 <div class="review-choice" role="group" aria-label="Enclosure orientation">
 <button data-v="step" aria-pressed="true">Step side down</button>
 <button data-v="flat" aria-pressed="false">Flat side down</button>
@@ -121,23 +121,33 @@
 <div id="sk-loading" role="status">Loading the sheep skull…</div>
 <div id="sk-hidden" hidden>Skull hidden for underside view</div>
 <div id="review-scale" class="present-only" hidden><span></span><b aria-hidden="true"></b></div>
+<button class="present-only" id="move-six" hidden>Lift screws</button>
+<a class="present-only" id="pad-link" href="?view=dogbone" data-go="dogbone" hidden>Dogbone drawing <i data-i="more"></i></a>
 <div class="present-only review-rotate"><span>Drag to rotate</span><button id="review-reset" title="Reset camera" aria-label="Reset camera"><i data-i="reset"></i></button></div>
 </div>
 <div class="stage-bottom">
 <span id="sk-scale"><span>10 mm</span></span><span class="hint">Drag to rotate <span>·</span> Scroll to zoom</span>
 <div class="cluster tools"><button id="sk-minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button id="sk-fit" title="Fit view" aria-label="Fit view"><i data-i="fit"></i></button><button id="sk-plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button></div></div>
 <div class="explode"><div id="sk-only-note"><span>Teal shows the concept surface.</span><button id="sk-return">Lower box into view</button></div><button id="sk-rest">First contact</button><input type="range" aria-label="Lift enclosure for inspection" min="0" max="100" id="sk-lift" value="0"><button id="sk-up">Lift box</button><output for="sk-lift" id="sk-height">0 mm</output></div>
-<div class="present-only review-bottom">
-<div class="review-key"><span>Plates</span><span>Probes</span><span id="review-pocket" hidden>Pocket</span></div>
-<div class="review-choice" role="group" aria-label="Presentation views">
-<button data-review="whole" aria-pressed="true">Whole skull</button>
-<button data-review="iso" aria-pressed="false">Close-up</button>
-<button data-review="reveal" aria-pressed="false">Show pocket</button>
+<div class="present-only" id="screw-controls" role="group" aria-label="Screw seating on the dogbone" hidden>
+<button id="screw-action" class="primary">Seat screw</button>
+<input type="range" min="0" max="100" value="100" id="screw-depth" aria-label="Move screw from raised to seated">
+<output id="screw-status" for="screw-depth" aria-live="off">Above hole</output>
 </div>
-<button class="review-info" popovertarget="review-about" aria-label="Concept only. About this view and scan credit">Concept only <i data-i="info"></i></button>
+<div class="present-only review-bottom">
+<div class="review-key"><span>Plates</span><span id="review-probes">Probes</span><span id="review-pocket" hidden>Pocket</span><span id="review-silver">Screws</span></div>
+<div class="review-choice" role="group" aria-label="Presentation views">
+<button data-review="iso" aria-pressed="true">Close-up</button>
+<button data-review="whole" aria-pressed="false">Whole skull</button>
+<button data-review="reveal" aria-pressed="false">Pocket</button>
+<button data-review="screw" aria-pressed="false" title="See a screw seat in the outer hole">Screw</button>
+</div>
+<button class="review-info" popovertarget="review-about" aria-label="Concept only. Screws unverified for animal use. About this view and scan credit">Concept only <i data-i="info"></i></button>
 <div id="review-about" popover>
-<h2>About this view</h2>
-<p>The gold plates and purple probes show how the enclosure sits on the skull. The step-side-down base follows this reference scan. The scale shows distances in the viewing plane. The pocket and probe paths are illustrative. Fit and fixation are unverified.</p>
+<h2>For veterinary review</h2>
+<p><b>No screw has been selected for this sheep study.</b> The model shows how a reference screw could sit in a custom plate. Only the bench view shows the full example screw. Its length is illustrative.</p>
+<p>The gold plates have wider ends and recessed seats. The stepped housing uses removable wall pieces. The blue underside follows the reference skull. The pocket and purple probe paths are illustrative. The scale applies in the viewing plane.</p>
+<p><a href="?view=dogbone">Dogbone drawing and hardware references →</a></p>
 <p><a href="https://doi.org/10.18563/journal.m3.280" target="_blank" rel="noopener">Hemelsdaël et al. (2025), MorphoMuseuM e280</a> · Ovis aries UM_RR_2331, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. With thanks to ISEM, Université de Montpellier. Skull reoriented, simplified and colored, with an optional simulated recess, for noncommercial review under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</p>
 <button popovertarget="review-about" popovertargetaction="hide" class="primary">Close</button>
 </div>
@@ -153,8 +163,8 @@
 <p id="sk-section-text"></p>
 </section>
 <section class="sk-details">
-<div class="row"><h2>Mounting strips</h2><a href="?view=dogbone" data-go="dogbone" class="under">Plate drawing</a></div>
-<p>The gold strips extend <b>10 mm</b> per side. Dashed lines show the gaps under the outer holes.</p>
+<div class="row"><h2>Mounting strips</h2><a href="?view=dogbone" data-go="dogbone" class="under">Dogbone</a></div>
+<p>The 10 mm wings have wider ends with recessed seats 36 mm apart. The stepped mock-up has removable wall pieces. The original kit uses 32 mm spacing. <a id="screw-demo" href="?view=skull&amp;angle=screw">See screw seating →</a></p>
 <div class="sk-flags"><label><input id="sk-lines" type="checkbox" checked> Show projections</label><label><input id="sk-bare" type="checkbox"> Isolate strips</label></div>
 <div class="row sk-probe-row"><h2>Probe tails</h2><a href="?view=drawings&amp;sheet=22" data-go="drawings" data-sheet="22" class="under">Drawing 22</a></div>
 <p id="sk-exits"></p>
@@ -175,7 +185,7 @@
 <figure><img src="v19/skull/flat.jpg?wing=10" alt="Flat lid down with exposed gold strips and two purple probes at the low edge" width="960" height="513" loading="lazy">
 <figcaption><h3>Flat side down</h3><p>The lid faces the skull. The undersides of A, B and C sit 1.05 mm above the lid face. Both probe openings are centered 1.50 mm above it.</p><button class="sk-preview" data-sk-demo="flat">Preview flat side with pocket ↑</button></figcaption></figure>
 </div>
-<p class="sk-note">Each housing is lifted 5 mm here, with the curved base removed. The wider strip spans 45.14 mm. Its outer holes remain 3.43 mm beyond the housing walls. Both designs use two 1 × 1 mm exits spaced 3 mm apart. The stepped version has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm between C and ASIC board 2</a> inside the box.</p>
+<p class="sk-note">These original V19 views retain the 32 mm spacing. Each housing is lifted 5 mm, with the curved base removed. The wider strip spans 45.14 mm. Its outer holes remain 3.43 mm beyond the housing walls. Both designs use two 1 × 1 mm exits spaced 3 mm apart. The stepped version has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm between C and ASIC board 2</a> inside the box.</p>
 </section>
 <section id="sk-risd">
 <div class="sk-reference">
@@ -189,7 +199,67 @@
 </section>
 </div>
 <article id="dogbone" hidden>
-<div class="pagehead"><div><h2 class="title">Four-hole dogbone</h2><p>Each wing extends 10 mm beyond the housing. All three strips share the same four-hole pattern.</p></div><a class="primary" href="v19/downloads/V19_Dogbone.zip?wing=10" download><i data-i="get"></i>Quote package</a></div>
+<div class="pagehead">
+ <div><h2 class="title">Dogbone and screw seat</h2>
+ <p>Bench concept for veterinary review. No hardware has been selected for animal use.</p></div>
+ <a class="primary" href="?view=skull&amp;angle=screw">View screw in 3D <i data-i="more"></i></a>
+</div>
+<div class="blueprint pad-plan">
+<svg viewBox="0 0 810 269" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proposed dogbone. 45.14 mm overall with two 10 mm wings, two unchanged inner holes and two recessed screw seats 36 mm apart.">
+<defs>
+ <linearGradient id="pad-gold" x2="0" y2="100%"><stop stop-color="#ffda89"/><stop offset="1" stop-color="#ecab39"/></linearGradient>
+ <linearGradient id="bevel" x2="0.4" y2="1"><stop stop-color="#a76c1c"/><stop offset=".65" stop-color="#e7a444"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient>
+ <g id="pad-end"><circle cx="0" r="2.5" fill="url(#bevel)" stroke="#99601a"/><circle cx="0" r="1.5" fill="white" stroke="#a16e22"/></g>
+</defs>
+<rect x="203.88" y="52" width="402.24" height="147" fill="#dfebf0"/>
+<path d="M203.88 50V201M606.12 50V201" stroke="#126a71" stroke-width="1.6" stroke-dasharray="5 4"/>
+<g stroke="#465f6b" stroke-width="1.25" fill="none">
+<path d="M43.88 129V15M766.12 129V15M43.88 25H325M485 25H766.12M38.88 30l10-10M761.12 30l10-10"/>
+<path d="M43.88 65H65M182 65H203.88M606.12 65H628M745 65H766.12M38.88 70l10-10M198.88 70l10-10M601.12 70l10-10M761.12 70l10-10" stroke="#126a71" stroke-width="1.8"/>
+</g>
+<g font-size="20" font-weight="600" text-anchor="middle" fill="#126a71">
+<text x="405" y="32" fill="#172a32">45.14 mm</text>
+<text x="123.88" y="72">10.00 mm</text><text x="686.12" y="72">10.00 mm</text>
+<text x="405" y="79" fill="#2f5467">Housing · 25.14 mm</text></g>
+<g transform="translate(405 143) scale(16)" stroke-width=".074" stroke="#9d691c">
+ <path fill="url(#pad-gold)" d="M-19.07 -3.5H-15.4C-14.6 -3.5 -13.8 -1.7 -13 -1.7H13C13.8 -1.7 14.6 -3.5 15.4 -3.5H19.07A3.5 3.5 0 0 1 19.07 3.5H15.4C14.6 3.5 13.8 1.7 13 1.7H-13C-13.8 1.7 -14.6 3.5 -15.4 3.5H-19.07A3.5 3.5 0 0 1 -19.07 -3.5Z"/>
+ <use href="#pad-end" x="-18"/><use href="#pad-end" x="18"/>
+ <circle cx="-5.33" r=".9" fill="white"/><circle cx="5.33" r=".9" fill="white"/>
+</g>
+<g stroke="#425967" stroke-width="1.15" fill="none">
+<path d="M29 143H781M117 78V207M693 78V207M319.72 108V177M490.28 108V177" stroke-dasharray="9 4 2 4"/>
+<path d="M117 207V249M693 207V249M117 238H260M550 238H693M112 243l10-10M688 243l10-10"/></g>
+<text x="405" y="245" font-size="20" font-weight="600" text-anchor="middle" fill="#172a32">36.00 mm between seats</text>
+</svg>
+<div class="striplinks">
+<a href="v19/downloads/V19_Dogbone_Review.pdf" target="_blank" rel="noopener">Review drawing · PDF</a>
+<a href="v19/downloads/V19_Dogbone_Review_only.step" download>Dogbone · STEP</a>
+<a href="v19/downloads/V19_Bench_Review.zip" download>Both assemblies · ZIP</a>
+</div></div>
+<div class="cols pad-spec">
+<section>
+<h2>How the screw sits</h2>
+<svg viewBox="0 0 360 136" role="img" aria-label="Section through the proposed pad and simplified screw head. Teal marks the intended angled contact.">
+<g transform="translate(180 42) scale(34)" stroke-width=".033">
+ <path fill="#fbc16b" stroke="#a66a1b" d="M-3.5 0H-2.5L-1.5 1.15037V1.39H-3.5ZM3.5 0H2.5L1.5 1.15037V1.39H3.5Z"/>
+ <path fill="#c6d6e4" stroke="#325265" d="M-2 .3931H2V.57518L.95 1.783V2.11H.27L.06 2.01L-.14 2.20L-.31 2.11H-.95V1.783L-2 .57518Z"/>
+ <path stroke="#006c61" stroke-width=".084" d="M-2 .57518L-1.5 1.15037M2 .57518L1.5 1.15037"/>
+</g>
+<path d="M95 38V14M265 38V14M95 19H128M232 19H265M91 23l8-8M261 23l8-8M300 42H320M300 89.26H320M314 42V89.26M310 46l8-8M310 93l8-8M36 71H103L120.5 71" stroke="#426274" stroke-width="1" fill="none"/>
+<g fill="#203f4b" font-size="14" font-weight="600"><text x="180" y="24" text-anchor="middle">Ø5.00 mm</text><text x="322" y="71">1.39</text><text x="5" y="76">82°</text></g></svg>
+<p>The Ø2.70 mm reference screw cannot pass through the original Ø1.80 mm hole. The proposed end has a Ø3.00 mm bore and an angled seat for the Ø4.00 mm head. Teal marks the assumed contact surface.</p>
+<dl><dt>End width × thickness</dt><dd>7.00 × 1.39 mm</dd><dt>Center width × thickness</dt><dd>3.40 × 0.40 mm</dd><dt>Two inner holes</dt><dd>Ø1.80 at ±5.33 mm</dd></dl>
+</section>
+<section>
+<h2>What still needs checking</h2>
+<p><b>Supplier fit.</b> Gray Matter Research pairs its titanium screws with its own headposts. This custom dogbone borrows the opening sizes from a primate study. The 82° seat is a design assumption. GMR would need to confirm the mating profile, tolerances and material.</p>
+<p><b>Sheep study.</b> A veterinarian needs to assess the animal’s anatomy, fixation loads and hardware for the study. The model shows no bone engagement. Screw length remains open.</p>
+<a class="supplier" href="https://www.graymatter-research.com/bonescrews" target="_blank" rel="noopener">Gray Matter Research <span>Screws</span><i data-i="more"></i></a>
+<a class="supplier" href="https://www.graymatter-research.com/services" target="_blank" rel="noopener">Custom design inquiry <span>GMR</span><i data-i="more"></i></a>
+<div class="pad-ref"><a href="https://files.product.brck.co.jp/5017/0830/0963/TiBoneScrew.pdf" target="_blank" rel="noopener">Reference screw drawing</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5814707/" target="_blank" rel="noopener">Overton et al., Fig. 4</a></div>
+</section></div>
+<div class="caution"><i data-i="info"></i><p><b>Bench models only. Do not fabricate for animal use.</b> The wider pads cannot slide through the original stepped housing. The review STEP uses a top-loading fixture with six loose wall pieces. Their retention is unresolved. The dummy loading path collides with components on the V7 boards. An alternate path in the ZIP leaves only 0.035 mm of nominal clearance above strip C. The flat housing opens at the lid. Neither assembly has been physically tested.</p></div>
+<details class="old-strip"><summary>Original V19 straight strip and supplier files · 32 mm spacing</summary>
 <div class="blueprint">
 <svg viewBox="0 0 810 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="45.14 mm strip across a 25.14 mm housing. Both wings extend 10 mm beyond the walls. Hole centers remain 32 mm apart.">
 <defs><linearGradient id="gold" x2="0" y2="100%"><stop stop-color="#ffda89"/><stop offset="1" stop-color="#ecab39"/></linearGradient></defs>
@@ -219,15 +289,20 @@
 </div>
 <div class="cols"><section><h2>Nominal dimensions</h2>
 <dl><dt>Length × width × thickness</dt><dd>45.14 × 3.40 × 0.40 mm</dd><dt>Wall to wing tip</dt><dd>10.00 mm</dd><dt>Wall to outer hole center</dt><dd>3.43 mm</dd><dt>Outer hole center to tip</dt><dd>6.57 mm</dd><dt>End radii</dt><dd>2 × R1.70 mm</dd><dt>Hole centers from midpoint</dt><dd>±5.33 and ±16.00 mm</dd><dt>Four through holes</dt><dd>Ø1.80 mm</dd><dt>Outer hole spacing</dt><dd>32.00 mm</dd><dt>Successive spacings</dt><dd>10.67 / 10.66 / 10.67 mm</dd><dt>Sheet material</dt><dd>Titanium, grade TBD</dd><dt>Quantity</dt><dd>3 per enclosure</dd></dl>
-</section><section><h2>Where to order</h2><p>No stock match has been verified. Use the dimensioned PDF to compare veterinary plates. For a custom bench sample, send the full-size DXF and PDF to a shop and ask whether it can cut the 0.40 mm sheet and four holes to the quoted tolerances.</p>
+</section><section><h2>Where to order</h2><p>No stock match has been verified. For a custom bench sample, send the full-size DXF and PDF to a shop and ask whether it can cut the 0.40 mm sheet and four holes to the quoted tolerances.</p>
 <div class="bench-links sk-quote"><a href="v19/downloads/V19_Dogbone.pdf?wing=10" target="_blank" rel="noopener">Supplier drawing</a><a href="v19/downloads/V19_Dogbone.zip?wing=10" download>Six-piece quote package</a></div>
 <a class="supplier" href="https://patriotbolt.com/contact/" target="_blank" rel="noopener">Patriot Bolt <span>Humble, TX</span><i data-i="more"></i></a>
 <a class="supplier" href="https://www.gatewaylaser.com/laser-cutting.html" target="_blank" rel="noopener">Gateway Laser <span>Maryland Heights, MO</span><i data-i="more"></i></a>
 </section></div>
 <div class="caution"><i data-i="info"></i><p><b>For bench testing only.</b> Confirm grade, finished thickness, flatness and hole positions before ordering. The stepped model has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm above strip C</a>. Implant suitability has not been evaluated.</p></div>
+</details>
 </article>
 <article id="downloads" hidden>
-<div class="pagehead"><div><h2 class="title">Downloads</h2><p>V19 with 10 mm wings on both sides. Straight strips measure 45.14 mm overall.</p></div></div>
+<div class="pagehead"><div><h2 class="title">Downloads</h2><p>The 36 mm review concept and the original 32 mm kit use different dogbones. All files are for bench evaluation only.</p></div></div>
+<h2>Recessed seats · 36 mm spacing</h2>
+<div class="pad-links"><a href="v19/downloads/V19_Dogbone_Review.pdf" target="_blank" rel="noopener">Review drawing · PDF</a>
+<a href="v19/downloads/V19_Dogbone_Review_only.step" download>Dogbone · STEP</a>
+<a href="v19/downloads/V19_Bench_Review.zip" download>Both bench assemblies · ZIP</a></div>
 <div id="files"></div>
 <div class="caution"><i data-i="info"></i><p>All print plates are unsliced. Select a printer, material and supports before printing. The CAD model omits the unused bottom DF40 connector.</p></div>
 
