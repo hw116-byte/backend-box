@@ -240,15 +240,8 @@ function stripSection(step,pocket,curve){
  </g></svg>`;
 }
 
-let skull,skloading,surface='pocket',startView='iso',detailed=false,layout='staggered';
+let skull,skloading,surface='pocket',startView='iso',detailed=false;
 const bent=$('sk-lines'),liftButton=$('lower-box'),bendButton=$('bend-six');
-function updatePlan(){
- const aligned=layout==='aligned';
- $('pair-size').textContent=(aligned?'91.64 × 51.80':'81.64 × 59.20')+' mm';
- all('[data-plan]').forEach(b=>press(b,b.dataset.plan===layout));
- skull?.plan(startView==='pair'?layout:false)
-}
-all('[data-plan]').forEach(b=>b.onclick=()=>{layout=b.dataset.plan;updatePlan();save(false)});
 function skullNotes(){
  const step=variant==='step',pocket=surface!=='scan',empty=surface==='empty';
  $('step-base-option').hidden=!step;
@@ -271,7 +264,7 @@ function skullNotes(){
  if(skull){skull.setVariant(variant);skull.concept(surface,curve)}
 }
 function skFile(src){return new Promise((resolve,reject)=>{
- const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?wings=slim2';document.head.appendChild(s)
+ const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?wings=single';document.head.appendChild(s)
 })}
 function skSync(){
  const empty=surface==='empty',bare=$('sk-bare').checked&&!empty;
@@ -354,7 +347,7 @@ bendButton.onclick=()=>{
  })
 };
 function skView(name,initialSeat){
- const same=startView===name,section=name==='section',pair=name==='pair';
+ const same=startView===name,section=name==='section';
  stopMotion();stopFit();
  startView=name;
  flex=Number(bent.checked);skull?.curvature(flex);
@@ -363,25 +356,21 @@ function skView(name,initialSeat){
  $('pad-link').hidden=name!=='screw'||detailed;
  $('sk-stage').classList.toggle('bench-focus',name==='screw'&&!detailed);
  $('sk-stage').classList.toggle('slice',section);
- $('sk-stage').classList.toggle('plan',pair);
- $('review-title').textContent=name==='screw'?'Screw · Bench view':section?'Section at strip C':pair?'Two boxes':'Sheep skull mount';
+ $('review-title').textContent=name==='screw'?'Screw · Bench view':section?'Section at strip C':'Sheep skull mount';
  $('review-silver').textContent=name==='screw'?'Screw':'Screws';
  $('review-silver').hidden=section;
  $('review-pocket').hidden=!section&&name!=='reveal';
  $('review-section').hidden=!section;
  $('sk-cad').inert=section;
- $('gesture').textContent=pair?'Drag to pan':'Drag to rotate';
- $('plan-label').hidden=$('layout-choice').hidden=!pair;
  liftButton.hidden=name!=='reveal'||detailed;
  bendButton.hidden=moveAll.hidden=name!=='iso'||detailed;
- updatePlan();
  if(!detailed&&(name==='screw'||name==='iso'))setSeat(initialSeat??(same?+seatRange.value:name==='iso'?100:0));
  else skull?.hardware(!detailed&&!section,false,1);
  all('[data-review]').forEach(b=>press(b,b.dataset.review===name));
  if(name==='under'&&$('sk-bare').checked){$('sk-bare').checked=false;skSync()}
  if(name==='end'){$('sk-bare').checked=false;$('sk-probes').checked=true;skSync()}
  skull?.whole(name==='whole');
- skull?.preset(pair?'plan':name==='whole'||section?'iso':name==='iso'&&!detailed?'assembly':name)
+ skull?.preset(name==='whole'||section?'iso':name==='iso'&&!detailed?'assembly':name)
 }
 function skLift(n){
  $('sk-lift').value=n;progress($('sk-lift'));skull?.explode(n);
@@ -394,7 +383,7 @@ function skChoose(mode,lift){
  skSync();skLift(lift??0);skView(mode==='empty'?'inset':'iso');save(false)
 }
 function present(view){
- surface=view==='screw'||view==='pair'?'scan':'pocket';
+ surface=view==='screw'?'scan':'pocket';
  $('sk-bare').checked=false;$('sk-probes').checked=bent.checked=$('sk-curve').checked=true;
  skSync();skLift(view==='reveal'?80:0);skView(view,view==='iso'?100:0)
 }
@@ -402,7 +391,7 @@ all('[data-review]').forEach(b=>b.onclick=()=>{present(b.dataset.review);save(fa
 $('review-reset').onclick=()=>{skView(startView);save(false)};
 $('show-details').onclick=()=>{
  detailed=true;
- if(['pair','screw'].includes(startView))surface='pocket';
+ if(startView==='screw')surface='pocket';
  skView(startView==='whole'?'whole':'iso');
  skSync();route('skull');save(true);$('show-presentation').focus({preventScroll:true})
 };
@@ -492,7 +481,6 @@ function urlFor(tab){
   }
   if(!bent.checked)u.searchParams.set('bend','0');
   if(!['iso','inset','free'].includes(startView))u.searchParams.set('angle',startView);
-  if(startView==='pair'&&layout==='aligned')u.searchParams.set('layout',layout);
   if(!detailed&&(startView==='screw'||startView==='iso')&&+seatRange.value!==(startView==='screw'?0:100))u.searchParams.set('seat',seatRange.value);
   if(surface!=='empty'&&+$('sk-lift').value!==(startView==='reveal'?80:0))u.searchParams.set('lift',$('sk-lift').value)
  }
@@ -523,6 +511,11 @@ all('[data-go]').forEach(a=>a.addEventListener('click',e=>{
 }));
 function load(){
  const q=new URLSearchParams(location.search),v=q.get('v')==='flat'?'flat':'step';
+ // Redirect saved comparison links to the single enclosure in the same orientation.
+ if(q.get('view')==='skull'&&q.get('angle')==='pair'){
+  q.delete('angle');q.delete('layout');
+  if(location.protocol!=='file:')history.replaceState({},'',location.pathname+'?'+q+location.hash)
+ }
  if(!screen||variant!==v)setVersion(v);
  // Bare site links open the presentation. Preserve existing bench model links.
  const target=q.get('view')||(q.has('v')?'model':'skull');
@@ -530,10 +523,9 @@ function load(){
   const angle=q.get('angle')||(q.get('surface')==='pocket'&&!q.has('details')?'reveal':'iso');
   detailed=q.get('details')==='1'||['#sk-compare','#sk-risd'].includes(location.hash)||
     ['empty','scan'].includes(q.get('surface'))||angle==='under'||(q.has('lift')&&angle!=='reveal')||(v==='step'&&q.get('curve')==='0');
-  layout=q.get('layout')==='aligned'?'aligned':'staggered';
   const focus=detailed?['side','top','under','end','whole'].includes(angle)?angle:'iso':
-   ['whole','section','pair','screw','reveal'].includes(angle)?angle:'iso';
-  surface=detailed&&['scan','empty'].includes(q.get('surface'))?q.get('surface'):['screw','pair'].includes(focus)?'scan':'pocket';
+   ['whole','section','screw','reveal'].includes(angle)?angle:'iso';
+  surface=detailed&&['scan','empty'].includes(q.get('surface'))?q.get('surface'):focus==='screw'?'scan':'pocket';
   $('sk-curve').checked=v!=='step'||q.get('curve')!=='0';$('sk-bare').checked=false;
   bent.checked=(!detailed&&focus!=='iso')||q.get('bend')!=='0';
   $('sk-probes').checked=true;

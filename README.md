@@ -8,14 +8,14 @@ The [viewer](https://hw116-byte.github.io/backend-box/?view=skull) opens on a cl
 
 - **Section** shows how the housing and wings sit against the reference surface.
 - **Pocket** lets you lift the box to see the recess.
-- **Whole skull** puts the assembly in context. The two-box comparison shows both enclosures at the same scale.
+- **Whole skull** puts the assembly in context.
 - **[Screw](https://hw116-byte.github.io/backend-box/?view=skull&angle=screw)** shows a full example screw and the flat pad away from the skull.
 
 The viewer bends each wing independently toward the local contour. It illustrates the shape of six wings on one specimen. The scale bar measures distances in the viewing plane. No hardware has been selected. These models are for bench review only. Do not use them in animals.
 
 ## Thin dogbone wings
 
-[Review drawing](v19/downloads/V19_Dogbone_Review.pdf?fit=10) · [Dogbone STEP](v19/downloads/V19_Dogbone_Review_only.step?fit=10) · [Both bench assemblies](v19/downloads/V19_Bench_Review.zip?fit=10)
+[Review drawing](v19/downloads/V19_Dogbone_Review.pdf?fit=10) · [Dogbone STEP](v19/downloads/V19_Dogbone_Review_only.step?fit=10) · [Bench models](v19/downloads/V19_Bench_Review.zip?fit=single)
 
 Each **10.00 mm wing includes its round pad**. The strip is 0.40 mm thick throughout. The drawing and STEP files show the unbent strip. The overall length is 45.14 mm across a 25.14 mm housing. Bending changes the projected span. The curved underside and simulated pocket appear only in the viewer.
 
@@ -61,8 +61,3 @@ The original micro-CT surface was reoriented using its paired landmarks. A simpl
 Sheep Cranium, 36.99, RISD Nature Lab (2021), Sketchfab. Original unmodified preview and embedded viewer, CC BY 4.0.
 https://sketchfab.com/3d-models/sheep-cranium-9c5119ed83414d5db68462b5e5344dd9
 https://creativecommons.org/licenses/by/4.0/
-
-
-## Two-box footprint comparison
-
-The [staggered layout](https://hw116-byte.github.io/backend-box/?view=skull&angle=pair) measures 81.64 × 59.20 mm. The [aligned layout](https://hw116-byte.github.io/backend-box/?view=skull&angle=pair&layout=aligned) measures 91.64 × 51.80 mm. These are unbent plan envelopes excluding cable and leads, with 1.36 mm nominal clearance between the nearest outlines in each example. The top view uses a common scale for the scan and both assemblies. It does not model contact or anatomical feasibility for two boxes.
