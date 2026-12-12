@@ -179,6 +179,7 @@ for(const a of all('[data-bundle]')){
    traced. The fill below it is schematic and conveys no bone thickness.
    The strip and housing are always shown with zero viewer lift. */
 function stripSection(step,pocket,curve){
+ curve=step&&curve;
  const station=step?3.7:1.05;
  // Top intersections with the rendered triangle mesh, left to right.
  const left='M-23.5 -2.778 -21.4308 -2.393 -19.272 -2.1103 -15.8872 -1.6434 -14.3499 -1.4958 -13.2 -1.3346';
@@ -224,8 +225,10 @@ function stripSection(step,pocket,curve){
 let skull,skloading,surface='scan',startView='whole';
 function skullNotes(){
  const step=variant==='step',pocket=surface!=='scan',empty=surface==='empty';
- const curve=$('sk-curve').checked;
- const face=curve?(step?'The curved base follows the underside of the step. The flat lid stays on top.':'The curved base sits beneath the original flat lid. The top stays stepped.'):step?'The lid faces out.':'The lid faces the skull.';
+ $('step-base-option').hidden=!step;
+ $('sk-curve').disabled=!step;
+ const curve=step&&$('sk-curve').checked;
+ const face=curve?'The blue base curves under the step. The flat lid stays on top.':step?'The lid faces out.':'The original flat lid faces the skull.';
  const note=curve?(pocket?'Teal shows the matching pocket.':'The wings remain straight.') :pocket?(step?'The projecting step fits inside the illustrated recess. A and B sit 1 mm above C.':'Only part of the scan reaches the flat lid, so the pocket follows an irregular outline.'):(step?'The projecting step holds the shoulder above the scan.':'The skull curves away from the strip ends.');
  $('sk-face').textContent=face+' '+note;
  $('sk-exits').textContent=step?'Exit centers sit 10.42 mm above the shoulder.':'Exit centers sit 1.50 mm above the lid.';
@@ -233,10 +236,10 @@ function skullNotes(){
  $('sk-section-text').innerHTML=pocket?'<b>Teal marks the pocket.</b> Dashes trace the uncut surface. Strip C aligns with the top of the scan. Gaps remain at the holes.':'Both outer holes sit above the uncut surface. Choose <b>Pocket concept</b> to compare the lowered position.';
  $('sk-tag').hidden=!pocket&&!curve;
  $('sk-tag').textContent=empty?'Illustrative pocket':pocket?(curve?'Pocket + curved base':'Pocket concept'):'Curved base concept';
- if(skull)skull.setVariant(variant);
+ if(skull){skull.setVariant(variant);skull.concept(surface,curve)}
 }
 function skFile(src){return new Promise((resolve,reject)=>{
- const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?shape=base2';document.head.appendChild(s)
+ const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?shape=step3';document.head.appendChild(s)
 })}
 function skSync(){
  const empty=surface==='empty',bare=$('sk-bare').checked&&!empty;
@@ -248,7 +251,6 @@ function skSync(){
  $('sk-probes').disabled=bare||empty;
  $('sk-lines').disabled=$('sk-bare').disabled=empty;
  for(const b of all('[data-sk]'))b.disabled=empty&&['side','end','under'].includes(b.dataset.sk);
- skull?.concept(surface,$('sk-curve').checked);
  skullNotes()
 }
 function skView(name){
@@ -296,7 +298,8 @@ all('[data-sk]').forEach(b=>b.onclick=()=>{
 });
 all('[data-surface]').forEach(b=>b.onclick=()=>{if(surface!==b.dataset.surface)skChoose(b.dataset.surface)});
 all('[data-sk-demo]').forEach(b=>b.onclick=()=>{
- setVersion(b.dataset.skDemo);$('sk-curve').checked=$('sk-probes').checked=true;skChoose('pocket',70);
+ if(b.dataset.skDemo==='step')$('sk-curve').checked=true;
+ setVersion(b.dataset.skDemo);$('sk-probes').checked=true;skChoose('pocket',70);
  $('skull').scrollIntoView({block:'start'})
 });
 $('sk-return').onclick=()=>skChoose('pocket',0);
@@ -309,7 +312,7 @@ $('sk-lift').onchange=()=>save(false);
 $('sk-minus').onclick=()=>skull?.zoom(.8);$('sk-plus').onclick=()=>skull?.zoom(1.25);
 $('sk-fit').onclick=()=>skull?.fit();
 $('sk-reset').onclick=()=>{
- surface='scan';$('sk-lines').checked=$('sk-probes').checked=true;$('sk-bare').checked=$('sk-curve').checked=false;skull?.reset();skSync();skLift(0);skView('whole');save(false)
+ surface='scan';$('sk-lines').checked=$('sk-probes').checked=true;$('sk-bare').checked=false;$('sk-curve').checked=variant!=='step';skull?.reset();skSync();skLift(0);skView('whole');save(false)
 };
 $('sk-max').onclick=()=>{
  const on=$('sk-stage').classList.toggle('full'),b=$('sk-max');b.innerHTML=icon(on?'collapse':'expand');b.title=on?'Exit expanded view':'Expand skull view';b.setAttribute('aria-label',b.title);skull?.redraw()
@@ -335,7 +338,7 @@ function urlFor(tab){
  if(variant==='step')u.searchParams.set('v',tab==='skull'?'step':'pocket');
  if(tab==='skull'){
   if(surface!=='scan')u.searchParams.set('surface',surface);
-  if($('sk-curve').checked)u.searchParams.set('curve','1');
+  if(variant==='step')u.searchParams.set('curve',$('sk-curve').checked?'1':'0');
   if(startView==='under'&&surface!=='empty')u.searchParams.set('angle','under');
   if(surface!=='empty'&&(surface==='pocket'||+$('sk-lift').value))u.searchParams.set('lift',$('sk-lift').value)
  }
@@ -366,11 +369,14 @@ function load(){
  if(variant!==v)setVersion(v);
  if(q.get('view')==='skull'){
   surface=['pocket','empty'].includes(q.get('surface'))?q.get('surface'):'scan';
-  $('sk-curve').checked=q.get('curve')==='1';$('sk-bare').checked=false;
+  $('sk-curve').checked=v!=='step'||q.get('curve')!=='0';$('sk-bare').checked=false;
   const n=q.has('lift')?+q.get('lift'):NaN;
   skSync();skLift(Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):surface==='pocket'?70:0);
-  skView(surface==='empty'?'inset':q.get('angle')==='under'?'under':surface==='pocket'?'reveal':$('sk-curve').checked?'iso':'whole');
+  skView(surface==='empty'?'inset':q.get('angle')==='under'?'under':surface==='pocket'?'reveal':v==='step'&&q.get('curve')==='1'?'iso':'whole');
  }
+ if(v==='flat'&&q.has('curve')&&location.protocol!=='file:'){
+   const clean=new URL(location.href);clean.searchParams.delete('curve');history.replaceState({},'',clean)
+  }
  route(q.get('view'),q.get('sheet')||0);
  all('nav a').forEach(a=>a.href=urlFor(a.dataset.go));
  if(screen==='downloads'&&['#kit','#viewer'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView({block:'center'})
