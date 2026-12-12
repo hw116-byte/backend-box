@@ -14,6 +14,10 @@ The website is static. Serve the project root with an HTTP server to preview cha
 
 The skull viewer and [two-page comparison](v19/downloads/V19_Skull_Interface.pdf) illustrate the two V19 enclosure orientations on one unmodified reference surface. The housing and strip meshes come from V19. The six dashed projections and purple probe tails are illustrative. No fixation hardware, clinical fit or probe path is specified.
 
+The viewer also offers [flat-side](https://hw116-byte.github.io/backend-box/?view=skull&surface=pocket&cover=1) and [step-side](https://hw116-byte.github.io/backend-box/?view=skull&v=step&surface=pocket&cover=1) concept views. Choose **Pocket only** to inspect the shaded recess, then **Lower box into view**. The model places the underside of strip C at the highest point of the displayed scan. All three strips share this level on the flat enclosure. On the stepped enclosure, A and B remain 1 mm higher than C. The original strip holes, straight wings and housing positions relative to each other are unchanged.
+
+The teal floor is a schematic surface. It shows where the lowered housing meets the outer scan and does not represent measured underlying bone. The cutaway through C always shows the lowered box, without the optional cover or electronics. The curved shell is a removable cover concept only. Its attachment and physical fit have not been tested. Neither concept changes the production of the existing bench samples, the STEP models or the print plates.
+
 Skull of an adult female Ovis aries, specimen UM_RR_2331, M3#1808
 https://morphomuseum.com/specimenfiles/view/1808
 https://doi.org/10.18563/m3.sf.1808

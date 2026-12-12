@@ -7,10 +7,10 @@
 <meta name="description" content="Inspect the 4K enclosure, compare both mounting orientations and download the V19 drawings, STEP models and print plates.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23126a71'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='22' font-family='Arial'%3E4K%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="v19/style.css?wing=10">
+<link rel="stylesheet" href="v19/style.css?shape=1">
 <script defer src="v19/sheets.js?wing=10"></script>
 <script defer src="v19/model.js?wing=10"></script>
-<script defer src="v19/site.js?wing=10"></script>
+<script defer src="v19/site.js?shape=1"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -97,45 +97,57 @@
 </div>
 <div class="cluster tools"><button id="sk-reset" title="Reset skull view" aria-label="Reset skull view"><i data-i="reset"></i></button><button id="sk-max" title="Expand skull view" aria-label="Expand skull view"><i data-i="expand"></i></button></div>
 </div>
+<div class="sk-options">
+<div class="variants" role="group" aria-label="Skull surface">
+<button data-surface="scan" aria-pressed="true">Uncut skull</button>
+<button data-surface="pocket" aria-pressed="false">Pocket concept</button>
+<button data-surface="empty" aria-pressed="false">Pocket only</button>
+</div>
+<label class="cap-option" title="Show a removable curved shell over the original housing"><input type="checkbox" id="sk-cap"> Rounded cover</label>
+</div>
 <div id="sk-field">
+
 <canvas id="sk-cad" tabindex="0" aria-label="Rotate the skull and enclosure by dragging or using arrow keys. Plus and minus zoom. Shift and arrows pan."></canvas>
+<div id="sk-tag" hidden></div>
 <div id="sk-loading" role="status">Loading the sheep skull…</div>
 <div id="sk-hidden" hidden>Skull hidden for underside view</div>
 </div>
 <div class="stage-bottom">
 <span id="sk-scale"><span>10 mm</span></span><span class="hint">Drag to rotate <span>·</span> Scroll to zoom</span>
 <div class="cluster tools"><button id="sk-minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button id="sk-fit" title="Fit view" aria-label="Fit view"><i data-i="fit"></i></button><button id="sk-plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button></div></div>
-<div class="explode"><button id="sk-rest">First contact</button><input type="range" aria-label="Lift enclosure for inspection" min="0" max="100" id="sk-lift" value="0"><button id="sk-up">Lift box</button><output for="sk-lift" id="sk-height">0 mm</output></div>
+<div class="explode"><div id="sk-only-note"><span>Teal shows the concept surface.</span><button id="sk-return">Lower box into view</button></div><button id="sk-rest">First contact</button><input type="range" aria-label="Lift enclosure for inspection" min="0" max="100" id="sk-lift" value="0"><button id="sk-up">Lift box</button><output for="sk-lift" id="sk-height">0 mm</output></div>
 </section>
 <aside class="sk-info">
 <section class="sk-version"><h2>Sheep skull interface</h2>
 <div class="variants"><button data-v="flat" aria-pressed="true">Flat side down</button><button data-v="step" aria-pressed="false">Step side down</button></div>
-<p id="sk-face"></p>
+<p id="sk-face" aria-live="polite"></p>
 </section>
-<section><div class="row"><h2>Mounting strips</h2><a class="under" href="?view=drawings&amp;sheet=11" data-go="drawings" data-sheet="11">Drawing 11</a></div>
-<p>Each gold strip has two <a class="wing-link" href="?view=dogbone" data-go="dogbone">10 mm wings</a>. The dashed lines project the six outer holes onto the skull.</p>
-<p><b>All six outer holes sit above the bone in this pose.</b> No fasteners or bone recess are modeled.</p>
+<section class="sk-section"><div class="row"><h2>Section at strip C</h2><span class="sk-small">Box lowered</span></div>
+<div id="sk-section-plot"></div>
+<p id="sk-section-text"></p>
+</section>
+<section class="sk-details">
+<div class="row"><h2>Mounting strips</h2><a href="?view=dogbone" data-go="dogbone" class="under">Plate drawing</a></div>
+<p>The gold strips extend <b>10 mm</b> per side. Dashed lines show the gaps under the outer holes.</p>
 <div class="sk-flags"><label><input id="sk-lines" type="checkbox" checked> Show projections</label><label><input id="sk-bare" type="checkbox"> Isolate strips</label></div>
-</section>
-<section><div class="row"><h2>Probe tails</h2><a href="?view=drawings&amp;sheet=22" data-go="drawings" data-sheet="22" class="under">Drawing 22</a></div>
+<div class="row sk-probe-row"><h2>Probe tails</h2><a href="?view=drawings&amp;sheet=22" data-go="drawings" data-sheet="22" class="under">Drawing 22</a></div>
 <p id="sk-exits"></p>
-<p>The two purple curves show example paths outside the housing.</p>
-<div class="sk-flags"><label><input id="sk-probes" type="checkbox" checked> Show probes</label></div>
+<div class="sk-flags"><label><input id="sk-probes" type="checkbox" checked> Show example paths</label></div>
 </section>
-<section><h2>Compare the designs</h2>
-<div class="bench-links"><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" target="_blank" rel="noopener">Open PDF</a><a href="#sk-compare">Side by side ↓</a></div>
-<a href="#sk-risd" class="under sk-risd-link">RISD Nature Lab scan ↓</a>
+<section class="sk-more">
+<div class="bench-links"><a href="#sk-compare">Compare both ↓</a><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" target="_blank" rel="noopener">Uncut skull PDF</a><a href="#sk-risd">RISD scan ↓</a></div>
 </section>
 </aside>
+
 </div>
-<p class="sk-credit"><strong>Illustrative alignment only.</strong> The overlay uses an adult sheep micro-CT scan, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. Fit, fixation and probe routing remain unverified.</p>
+<p class="sk-credit"><strong>Concept view only.</strong> The teal recess is a visual aid. The rounded cover sits over the original enclosure. Neither changes the V19 print files. The reference is an adult sheep micro-CT scan, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. The illustration cannot establish available bone thickness, fit or fixation.</p>
 <section id="sk-compare">
-<div class="row"><h2>Flat and stepped enclosures</h2><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" download class="under">Download comparison PDF</a></div>
+<div class="row"><h2>Both orientations on the uncut scan</h2><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" download class="under">Download uncut comparison</a></div>
 <div class="sk-pair">
 <figure><img src="v19/skull/flat.jpg?wing=10" alt="Flat lid down with exposed gold strips and two purple probes at the low edge" width="960" height="513" loading="lazy">
-<figcaption><h3>Flat side down</h3><p>The lid faces the skull. The undersides of A, B and C sit 1.05 mm above the lid face. Both probe openings are centered 1.50 mm above it.</p></figcaption></figure>
+<figcaption><h3>Flat side down</h3><p>The lid faces the skull. The undersides of A, B and C sit 1.05 mm above the lid face. Both probe openings are centered 1.50 mm above it.</p><button class="sk-preview" data-sk-demo="flat">Preview flat side with pocket and cover ↑</button></figcaption></figure>
 <figure><img src="v19/skull/step.jpg?wing=10" alt="Stepped housing down, lid facing out and two purple probes leaving the upper edge" width="960" height="513" loading="lazy">
-<figcaption><h3>Step side down</h3><p>The step projects 3.70 mm below the shoulder. A and B sit 1.00 mm above the shoulder, while C is flush with it. The probe centers sit 10.42 mm above the shoulder.</p></figcaption></figure>
+<figcaption><h3>Step side down</h3><p>The step projects 3.70 mm below the shoulder. A and B sit 1.00 mm above the shoulder, while C is flush with it. The probe centers sit 10.42 mm above the shoulder.</p><button class="sk-preview" data-sk-demo="step">Preview step side with pocket and cover ↑</button></figcaption></figure>
 </div>
 <p class="sk-note">Each housing is lifted 5 mm here. The wider strip spans 45.14 mm. Its outer holes remain 3.43 mm beyond the housing walls. Both designs use two 1 × 1 mm exits spaced 3 mm apart. The stepped version has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm between C and ASIC board 2</a> inside the box.</p>
 </section>
@@ -147,7 +159,7 @@
 <button class="primary" id="sk-risd-btn">Load RISD viewer</button></div>
 <div class="sk-frame" id="sk-reference"><img src="v19/skull/risd.jpg" alt="RISD Nature Lab, Sheep Cranium 36.99, original Sketchfab preview" width="720" height="405" loading="lazy"></div>
 </div>
-<p class="sk-credit"><strong>Enclosure overlay</strong> &nbsp; <a href="https://doi.org/10.18563/journal.m3.280" target="_blank" rel="noopener">Hemelsdaël et al. (2025), MorphoMuseuM e280</a> · Ovis aries UM_RR_2331, M3#1808. With thanks to ISEM, Université de Montpellier. Skull reoriented, simplified and colored for noncommercial review under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</p>
+<p class="sk-credit"><strong>Enclosure overlay</strong> &nbsp; <a href="https://doi.org/10.18563/journal.m3.280" target="_blank" rel="noopener">Hemelsdaël et al. (2025), MorphoMuseuM e280</a> · Ovis aries UM_RR_2331, M3#1808. With thanks to ISEM, Université de Montpellier. Skull reoriented, simplified and colored, with an optional simulated recess, for noncommercial review under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</p>
 </section>
 </div>
 <article id="dogbone" hidden>
@@ -180,8 +192,9 @@
 <div class="striplinks"><a href="v19/downloads/V19_Dogbone.pdf?wing=10" target="_blank" rel="noopener">Drawing PDF</a><a href="v19/downloads/V19_Dogbone.dxf?wing=10" download>Cut profile DXF</a><a href="v19/downloads/V19_Dogbone.step?wing=10" download>Solid STEP</a></div>
 </div>
 <div class="cols"><section><h2>Nominal dimensions</h2>
-<dl><dt>Length × width × thickness</dt><dd>45.14 × 3.40 × 0.40 mm</dd><dt>Wall to wing tip</dt><dd>10.00 mm</dd><dt>Wall to outer hole center</dt><dd>3.43 mm</dd><dt>Outer hole center to tip</dt><dd>6.57 mm</dd><dt>Four through holes</dt><dd>Ø1.80 mm</dd><dt>Outer hole spacing</dt><dd>32.00 mm</dd><dt>Successive spacings</dt><dd>10.67 / 10.66 / 10.67 mm</dd><dt>Quantity</dt><dd>3 per enclosure</dd></dl>
-</section><section><h2>Where to order</h2><p>No verified stock match. Request a quote for six flat, deburred strips to test both enclosures. Send the DXF and PDF to either shop.</p>
+<dl><dt>Length × width × thickness</dt><dd>45.14 × 3.40 × 0.40 mm</dd><dt>Wall to wing tip</dt><dd>10.00 mm</dd><dt>Wall to outer hole center</dt><dd>3.43 mm</dd><dt>Outer hole center to tip</dt><dd>6.57 mm</dd><dt>End radii</dt><dd>2 × R1.70 mm</dd><dt>Hole centers from midpoint</dt><dd>±5.33 and ±16.00 mm</dd><dt>Four through holes</dt><dd>Ø1.80 mm</dd><dt>Outer hole spacing</dt><dd>32.00 mm</dd><dt>Successive spacings</dt><dd>10.67 / 10.66 / 10.67 mm</dd><dt>Sheet material</dt><dd>Titanium, grade TBD</dd><dt>Quantity</dt><dd>3 per enclosure</dd></dl>
+</section><section><h2>Where to order</h2><p>No stock match has been verified. Use the dimensioned PDF to compare veterinary plates. For a custom bench sample, send the full-size DXF and PDF to a shop and ask whether it can cut the 0.40 mm sheet and four holes to the quoted tolerances.</p>
+<div class="bench-links sk-quote"><a href="v19/downloads/V19_Dogbone.pdf?wing=10" target="_blank" rel="noopener">Supplier drawing</a><a href="v19/downloads/V19_Dogbone.zip?wing=10" download>Six-piece quote package</a></div>
 <a class="supplier" href="https://patriotbolt.com/contact/" target="_blank" rel="noopener">Patriot Bolt <span>Humble, TX</span><i data-i="more"></i></a>
 <a class="supplier" href="https://www.gatewaylaser.com/laser-cutting.html" target="_blank" rel="noopener">Gateway Laser <span>Maryland Heights, MO</span><i data-i="more"></i></a>
 </section></div>
