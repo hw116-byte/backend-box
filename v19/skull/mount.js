@@ -852,11 +852,11 @@ for(const [name,[pos,idx]] of Object.entries(meshes)){
 /* V19: 10.00 mm from each wall to the strip tip. Outer holes remain at X = ±16 mm.
    The fallback dome is used only in the absence of the M3#1808 reference mesh.
    Probe ribbons and axis projections are illustrative, never drill paths. */
-const names=['tub','lid','strip_A','strip_B','strip_C','dummy','surface','probes','guides'];
-const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
+const names=['tub','lid','strip_A','strip_B','strip_C','dummy','surface','probes','guides','crown','inset'];
+const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165','5fbbb5','468bae'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const angles={iso:[-.69,.46],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
-const fresh=()=>({variant:'flat',view:'iso',az:angles.iso[0],el:angles.iso[1],zoom:1,dx:0,dy:0,split:0,whole:false,show:names.map(()=>true)});
+const angles={iso:[-.69,.46],reveal:[-.56,.65],inset:[-.67,1.04],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
+const fresh=()=>({variant:'flat',view:'iso',az:angles.iso[0],el:angles.iso[1],zoom:1,dx:0,dy:0,split:0,whole:false,pocket:false,empty:false,cap:false,show:names.map(()=>true)});
 const dome=(x,y)=>-x*x/165-(y-12)*(y-12)/338;
 function build(key,generate){
  const v=[],t=[];
@@ -961,35 +961,189 @@ function guides(step,lift){
   }
  })
 }
+// Removable cover study, in the same world frame as the skull viewer at zero lift.
+// Both V19 assemblies stay intact. The underside clears the existing upper face.
+// The model shows a closed outer envelope only. Retention and wall stock are open.
+function buildCrown(step){
+ const a=13.52,b=26.85,mid=1.125,cols=40,rows=72;
+ const xyz=[],norm=[],tri=[],top=[],base=[];
+ const point=(x,y,z,dx,dy,dz)=>{
+  const inv=1/Math.hypot(dx,dy,dz);
+  norm.push(dx*inv,dy*inv,dz*inv);
+  return xyz.push(x,y,z)/3-1;
+ };
+ const quad=(a,b,c,d)=>tri.push(a,b,c,a,c,d);
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ const ease=u=>u*u*(3-2*u);
+ const stations=Array.from({length:rows+1},(_,j)=>Math.sin(Math.PI*(j/rows-.5)));
+ // Resolve the underside transition ahead of the step at y=5.24.
+ if(!step){
+  for(let k=0;k<=4;k++)stations.push((4.88+.05*k-mid)/b);
+  for(let k=0;k<=10;k++)stations.push((6.12-Math.cos(k*Math.PI/20)-mid)/b);
+ }
+ stations.sort((u,v)=>u-v);
+ for(const v of stations){
+  const upper=[],lower=[];
+  top.push(upper);base.push(lower);
+  for(let i=0;i<=cols;i++){
+   // Map the square to a smooth, rounded rectangular plan. Sine spacing
+   // concentrates triangles on the rolled edges of the crown.
+   const u=Math.sin(Math.PI*(i/cols-.5)),k=(1+(u*v)**16)**(-1/16);
+   const X=u*k,Y=v*k,x=a*X,y=mid+b*Y;
+   const s=clamp((y+12)/17),d=clamp((y-4.88)/.24);
+   const r=clamp(6.12-y),arc=Math.sqrt(1-r*r);
+   const rim=step?15.62:12.17+2.70*ease(d)+arc;
+   const slope=step?0:2.7*6*d*(1-d)/.24+(arc?r/arc:0);
+   const rise=step?15.62:12.17+3.70*ease(s);
+   const dy=step?0:3.7*6*s*(1-s)/17;
+   const h=Math.sqrt((1-u**16)*(1-v**16))*k**8;
+   const z=rise+.38+1.15*(1-X*X)+.60*(1-Y*Y)+2.00*h;
+   // Analytic normal of the top graph, multiplied by h to remain
+   // well-defined at the vertical perimeter tangent.
+   upper.push(point(x,y,z,(2.3*X*h+16*X**15)/a,(1.2*Y*h+16*Y**15)/b-dy*h,h));
+   lower.push(point(x,y,rim+.14,0,slope,-1));
+  }
+ }
+ for(let j=1;j<top.length;j++)for(let i=1;i<=cols;i++){
+  const p=top[j-1],q=top[j],r=base[j-1],s=base[j];
+  quad(p[i-1],p[i],q[i],q[i-1]);
+  quad(r[i-1],s[i-1],s[i],r[i]);
+  if(j===1)quad(r[i-1],r[i],p[i],p[i-1]);
+  if(j===top.length-1)quad(s[i],s[i-1],q[i-1],q[i]);
+  if(i===1)quad(s[0],r[0],p[0],q[0]);
+  if(i===cols)quad(r[i],s[i],q[i],p[i]);
+ }
+ const v=new Float32Array(xyz),t=new Uint16Array(tri);
+ return {v,t,normals:new Float32Array(norm),light:new Float32Array(v.length/3),screen:new Float32Array(v.length)};
+}
+
+/* Viewer-only surface substitution. Zero is the highest point of the
+   displayed scan. C is the lowest strip. The teal plane conveys the
+   enclosure shape, not the depth or thickness of actual tissue. */
+const level=step=>step?3.70:1.05;
+function previewSurface(step){
+ const key=step?'step_':'flat_';
+ if(meshes[key+'scan'])return;
+ const {v,t,normals,z}=meshes.surface;
+ const floor=-level(step),start=step?4.45:-25.405;
+ // Clip in the model frame so the inset has real parallax at all angles.
+ const bounds=[[0,1,-13.2],[0,-1,13.2],[1,1,start],[1,-1,27.655],[2,1,floor]];
+ const verts=Array.from(v),ns=Array.from(normals),idx=[],base=[],faces=[];
+ const vertex=i=>[v[3*i],v[3*i+1],v[3*i+2],normals[3*i],normals[3*i+1],normals[3*i+2],i];
+ function keep(p){
+  if(p.length<3)return;
+  const corners=p.map(a=>{
+   if(a[6]===undefined){a[6]=verts.length/3;verts.push(a[0],a[1],a[2]);ns.push(a[3],a[4],a[5])}
+   return a[6]
+  });
+  for(let i=2;i<p.length;i++)idx.push(corners[0],corners[i-1],corners[i]);
+ }
+ function split(p,axis,dir,edge){
+  const inside=[],outside=[];
+  let prev=p[p.length-1],u=dir*(prev[axis]-edge);
+  for(const next of p){
+   const w=dir*(next[axis]-edge);
+   if((w>=0)!==(u>=0)){
+    const r=u/(u-w),x=prev.slice(0,6).map((a,i)=>a+r*(next[i]-a));
+    x[axis]=edge;inside.push(x);outside.push(x);
+   }
+   (w>=0?inside:outside).push(next);
+   prev=next;u=w
+  }
+  keep(outside);
+  return inside
+ }
+ function facet(a,b,c){
+  const i=base.length/3;
+  for(const p of [a,b,c])base.push(p[0],p[1],p[2]);
+  faces.push(i,i+1,i+2);
+ }
+ // Cap only the outer silhouette. Internal mesh fragments are not used
+ // to infer the remaining bone. The cap is a display surface.
+ const candidates=[];
+ for(let j=0;j<t.length;j+=3){
+  if(Math.max(v[3*t[j]+2],v[3*t[j+1]+2],v[3*t[j+2]+2])<=floor)continue;
+  const a=vertex(t[j]),b=vertex(t[j+1]),c=vertex(t[j+2]);
+  const u=b.slice(0,3).map((x,i)=>x-a[i]),w=c.slice(0,3).map((x,i)=>x-a[i]),det=u[0]*w[1]-u[1]*w[0];
+  if(det>1e-8)candidates.push({a,u,w,det})
+ }
+ function obscured(P){
+  return candidates.some(({a,u,w,det})=>{
+   const dx=P[0]-a[0],dy=P[1]-a[1],p=(dx*w[1]-dy*w[0])/det,q=(u[0]*dy-u[1]*dx)/det;
+   return p>=0&&q>=0&&p+q<=1&&a[2]+u[2]*p+w[2]*q>P[2]+.001
+  })
+ }
+ for(let j=0;j<t.length;j+=3){
+  const a=t[j],b=t[j+1],c=t[j+2];
+  if(Math.max(v[3*a+2],v[3*b+2],v[3*c+2])<=floor||
+     bounds.slice(0,4).some(([axis,dir,edge])=>dir*(v[3*a+axis]-edge)<0&&dir*(v[3*b+axis]-edge)<0&&dir*(v[3*c+axis]-edge)<0)){
+   idx.push(a,b,c);continue
+  }
+  let p=[vertex(a),vertex(b),vertex(c)];
+
+  for(const bound of bounds){p=split(p,...bound);if(p.length<3)break}
+  if(p.length<3)continue;
+  const A=vertex(a),B=vertex(b),C=vertex(c);
+  const ux=B[0]-A[0],uy=B[1]-A[1],vx=C[0]-A[0],vy=C[1]-A[1];
+  const area=ux*vy-vx*uy;
+  if(area<=0||obscured([0,1,2].map(k=>p.reduce((v,a)=>v+a[k],0)/p.length)))continue;
+  const below=p.map(a=>[a[0],a[1],floor]);
+  for(let i=2;i<p.length;i++)facet(below[0],below[i-1],below[i]);
+  for(let i=0;i<p.length;i++){
+   const k=(i+1)%p.length,P=p[i],Q=p[k];
+   if(P[2]<=floor&&Q[2]<=floor)continue;
+   if(!bounds.slice(0,4).some(([axis,dir,e])=>P[axis]===e&&Q[axis]===e))continue;
+   // A folded inner layer cannot create a second lip.
+   if(obscured([0,1,2].map(k=>(P[k]+Q[k])*.5)))continue;
+   facet(P,Q,below[k]);facet(P,below[k],below[i])
+  }
+ }
+ const mesh=(v,t)=>({v:new Float32Array(v),t:new Uint16Array(t),screen:new Float32Array(v.length)});
+ meshes[key+'scan']={...mesh(verts,idx),normals:new Float32Array(ns),light:new Float32Array(verts.length/3),z};
+ meshes[key+'inset']=mesh(base,faces);
+}
+
 function project(s,w,h){
  const se=Math.sin(s.el),ce=Math.cos(s.el),sa=Math.sin(s.az),ca=Math.cos(s.az);
  // Keep the cable at negative Y. Turn the flat version lid-down, and
  // raise the stepped shoulder by 3.70 so the low face shares the tangent.
- const flat=s.variant==='flat',sign=flat?-1:1,lift=18*s.split;
+ const flat=s.variant==='flat',sign=flat?-1:1,lift=18*s.split-(s.pocket?level(!flat):0);
+ if(s.pocket)previewSurface(!flat);
+ if(s.cap&&!meshes[s.variant+'_crown'])meshes[s.variant+'_crown']=buildCrown(!flat);
  let x0=1e3,x1=-1e3,y0=1e3,y1=-1e3;
  const active=[];
  guides(!flat,lift);
  for(let i=0;i<names.length;i++){
-  const part=names[i],key=i<5||i===7?s.variant+'_'+part:part;
+  const only=s.empty&&s.pocket;
+  if((i===9&&(!s.cap||!s.show[0]))||(i===10&&!s.pocket))continue;
+  if(only&&i!==6&&i!==10)continue;
+  const part=names[i],key=(i===6&&s.pocket)?s.variant+'_scan':i<5||i===7||i>=9?s.variant+'_'+part:part;
   const {v,t,screen:p,normals,light}=meshes[key];
   const inCAD=i<6;
   for(let j=0;j<v.length;j+=3){
    const x=inCAD?v[j]*sign:v[j],y=v[j+1];
-   const z=inCAD?(flat?15.37-v[j+2]:v[j+2]+.50)+lift:i===7?v[j+2]+lift:v[j+2];
+   const z=inCAD?(flat?15.37-v[j+2]:v[j+2]+.50)+lift:(i===7||i===9)?v[j+2]+lift:v[j+2];
    const a=x*ca-y*sa,u=x*sa+y*ca,b=a*se-z*ce;
    p[j]=u;p[j+1]=b;p[j+2]=a*ce+z*se;
    if(normals){
     const nx=normals[j],ny=normals[j+1],nz=normals[j+2];
     const nr=nx*ca-ny*sa,ns=nx*sa+ny*ca,nt=nr*se-nz*ce,nw=nr*ce+nz*se;
-    light[j/3]=.57+.47*Math.max(0,-.45*ns-.69*nt+.56*nw)+.08*ns+.04*nw;
+    light[j/3]=i===9
+     ?.61+.49*Math.max(0,-.52*ns-.72*nt+.50*nw)+.27*Math.pow(Math.max(0,-.30*ns-.41*nt+.85*nw),19)+.10*Math.pow(1-Math.abs(nw),3)
+     :.57+.47*Math.max(0,-.45*ns-.69*nt+.56*nw)+.08*ns+.04*nw;
    }
-   if(!normals||s.whole){
+   if((i!==6&&!only)||s.whole){
     x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,b);y1=Math.max(y1,b);
    }
   }
-  if(s.show[i]&&!(s.el<-.25&&!s.whole&&(i===6||i===8)))active.push({p,t,v,i,light})
+  if(s.show[i]&&!(s.el<-.25&&!s.whole&&!only&&(i===6||i===8||i===10)))active.push({p,t,v,i,light})
  }
- if(meshes.surface.z&&!s.whole){
+ if(s.empty&&s.pocket&&!s.whole){
+  for(const x of [-21,21])for(const y of (flat?[-13,23]:[-3,34]))for(const z of [-6,1]){
+   const a=x*ca-y*sa,u=x*sa+y*ca,b=a*se-z*ce;
+   x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,b);y1=Math.max(y1,b)
+  }
+ }else if(meshes.surface.z&&!s.whole){
   // Include room below the two strip ends while zoomed in.
   for(const x of [-24,24])for(const y of [-22,20]){
    const z=-16,a=x*ca-y*sa,u=x*sa+y*ca,b=a*se-z*ce;
@@ -1023,7 +1177,7 @@ function shade(s,w,h,out,quick){
    const gloss=Math.pow(Math.max(0,-nx*.304-ny*.46+nz*.834),24)*(gold?78:i===6?3:i===8?0:30);
    const shine=gloss+Math.pow(1-nz,4)*19+Math.max(0,nx*.65-ny*.45-nz*.3)*18;
    const gain=(i===6?.724+sun*.275:i===8?.99:i===7?.84+sun*.47:.595+sun*.558)+Math.max(0,nx)*.105+Math.max(0,-ny)*.05;
-   const fill=(i===5&&Math.max(coords[a+1],coords[b+1],coords[d+1])<=-20.1199)?colors[9]:colors[i];
+   const fill=(i===5&&Math.max(coords[a+1],coords[b+1],coords[d+1])<=-20.1199)?colors[9]:colors[i===9?11:i];
    const r=fill[0]*gain+shine,g=fill[1]*gain+shine,bl=fill[2]*gain+shine;
    const aa=n/det,ab=-m/det,ba=-v/det,bb=u/det;
    const ix=nx*126,iy=ny*126;
@@ -1038,12 +1192,21 @@ function shade(s,w,h,out,quick){
      if(!quick){nxbuf[id]=ix;nybuf[id]=iy}
      const o=id*4;
      let shade=1;
+     if(i===9&&light){
+      const gloss=light[a/3]*(1-f-q)+light[b/3]*f+light[d/3]*q;
+      out[o]=fill[0]*gloss+Math.max(0,gloss-.96)*72;out[o+1]=fill[1]*gloss+Math.max(0,gloss-.96)*57;
+      out[o+2]=fill[2]*gloss+Math.max(0,gloss-.96)*38;out[o+3]=255;continue;
+     }
+     if(i===10){
+      const side=Math.abs(coords[a+2]-coords[b+2])+Math.abs(coords[a+2]-coords[d+2])>.0001;
+      shade=(side?.72:1.07)*(s.empty||!s.show[0]?1:.72+.28*s.split);
+     }
      if(i===6){
       // A soft contact shadow on the illustrative dome only.
       const px=coords[a]+f*(coords[b]-coords[a])+q*(coords[d]-coords[a]);
       const py=coords[a+1]+f*(coords[b+1]-coords[a+1])+q*(coords[d+1]-coords[a+1]);
       if(light){
-       if(s.show[8]&&Math.abs(Math.abs(px)-16)<.98){
+       if(!s.empty&&s.show[8]&&Math.abs(Math.abs(px)-16)<.98){
         const hole=py< -9?0:py<9?1:2;
         const target=meshes.surface.z[2*hole+(px>0?1:0)];
         const dist=(Math.abs(px)-16)**2+(py-(hole===0?-19:hole===1?1.5:16.3))**2;
@@ -1058,7 +1221,7 @@ function shade(s,w,h,out,quick){
       const spread=5+s.split*9;
       const ru=Math.max(0,Math.abs(px)-11)/spread,rv=Math.max(0,Math.abs(py-1.125)-24)/spread;
       const core=s.show[0]||s.show[1]||s.show[5];
-      if(core&&s.el>0)shade*=1-.30*(1-.75*s.split)*Math.exp(-ru*ru-rv*rv);
+      if(!s.empty&&core&&s.el>0)shade*=1-.30*(1-.75*s.split)*Math.exp(-ru*ru-rv*rv);
      }
      out[o]=r*shade;out[o+1]=g*shade;out[o+2]=bl*shade;out[o+3]=255;
     }
@@ -1141,7 +1304,7 @@ window.mountSkull=function(canvas,onChange=()=>{}){
   const w=Math.max(1,Math.round(width*ratio)),h=Math.max(1,Math.round(height*ratio));
   if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}
   const pixels=context.createImageData(w,h),ppm=shade(s,w,h,pixels.data,fast)*width/w;
-  context.putImageData(pixels,0,0);onChange({view:s.view,ppm,lift:s.split*18,underside:s.el<-.25&&!s.whole,whole:s.whole})
+  context.putImageData(pixels,0,0);onChange({view:s.view,ppm,lift:s.split*18,underside:s.el<-.25&&!s.whole&&!s.empty,whole:s.whole})
  }
  function draw(fast=false){
   if(raf)cancelAnimationFrame(raf);clearTimeout(timer);
@@ -1160,7 +1323,7 @@ window.mountSkull=function(canvas,onChange=()=>{}){
   s.zoom=z;draw(true)
  }
  function spin(x,y){
-  s.az+=x;s.el=clamp(s.el+y,-Math.PI/2,Math.PI/2);s.view='free';draw(true)
+  s.az+=x;s.el=clamp(s.el+y,s.empty?.08:-Math.PI/2,Math.PI/2);s.view='free';draw(true)
  }
  canvas.onwheel=e=>{
   e.preventDefault();
@@ -1205,7 +1368,10 @@ window.mountSkull=function(canvas,onChange=()=>{}){
  window.addEventListener('resize',resize);
  draw();
  return {
-  setVariant(v){s.variant=v==='step'?'step':'flat';fit()},
+  concept(mode,cap){
+   s.pocket=mode==='pocket'||mode==='empty';s.empty=mode==='empty';s.cap=!!cap;draw()
+  },
+  setVariant(v){if(s.variant===v)return;s.variant=v==='step'?'step':'flat';fit()},
   whole(on){s.whole=!!on;fit()},
   preset,fit,zoom:factor=>zoom(factor),explode(percent){s.split=clamp(percent*.01,0,1);draw(true)},
   show(layer,visible){

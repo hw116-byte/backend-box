@@ -174,30 +174,86 @@ for(const a of all('[data-bundle]')){
  })
 }
 
-let skull,skloading;
+/* Transverse section at C, Y = 16.30 mm. All coordinates in mm, same
+   scale on both axes. Only the outer envelope of the M3#1808 scan is
+   traced. The fill below it is schematic and conveys no bone thickness.
+   The strip and housing are always shown with zero viewer lift. */
+function stripSection(step,pocket){
+ const station=step?3.7:1.05;
+ // Top intersections with the rendered triangle mesh, left to right.
+ const left='M-23.5 -2.778 -21.4308 -2.393 -19.272 -2.1103 -15.8872 -1.6434 -14.3499 -1.4958 -13.2 -1.3346';
+ const mid=' -12.9777 -1.3034 -10.6105 -1.1379 -7.2866 -.9728 -4.6646 -1.267 -3.1009 -1.3339 -.2086 -1.2536 3.3428 -1.257 4.1664 -1.2524 5.9124 -1.1872 11.2409 -1.0809 13.2 -1.1627';
+ const right=' 15.4187 -1.2554 18.011 -1.3626 19.1377 -1.3962 21.4393 -2.0286 22.1597 -2.2405 23.0713 -3.132 23.5 -3.506';
+ // Only the small crest on the left reaches the lower lid at this section.
+ const cut=step?' -13.2 -3.7 13.2 -3.7 13.2 -1.1627':mid.replace(' -7.2866 -.9728',' -8.8404 -1.05 -6.5986 -1.05');
+ const rim=step?'M-13.2 -1.3346V-3.7H13.2V-1.1627':'M-8.8404 -1.05H-6.5986';
+ const surface=left+(pocket?cut:mid)+right;
+ const tub=step
+   ?'M-12.57 14.62H-11.57V4.2H-12.57Z M11.57 14.62H12.57V4.2H11.57Z M-12.57 3.7V.65A.65 .65 0 0 1 -11.92 0H11.92A.65 .65 0 0 1 12.57 .65V3.7H11.57V1.485H9.2V1H-9.2V1.485H-11.57V3.7Z'
+   :'M-12.57 1.5V15.22A.65 .65 0 0 0 -11.92 15.87H11.92A.65 .65 0 0 0 12.57 15.22V1.5H11.57V14.385H9.2V14.87H-9.2V14.385H-11.57V1.5Z';
+ const lid=step?'M-12.57 15.62H12.57V14.62H11.42V13.62H10.42V14.62H-10.42V13.62H-11.42V14.62H-12.57Z':'M-12.57 0H12.57V.9H-12.57Z';
+ const title=(step?'Step':'Flat')+' side down at strip C, '+(pocket?'pocket concept with original surface dashed':'uncut surface')+'. Box lowered. Cover and electronics omitted.';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" width="100%" style="display:block" role="img" aria-label="${title}">
+ <g transform="translate(150 100) scale(6 -6)" stroke-linejoin="round">
+ <path d="${surface}V-5H-23.5Z" fill="#f0e2c9"/>
+ <path d="${surface}" fill="none" stroke="#987b53" stroke-width=".18"/>
+ <g transform="translate(0 ${pocket?-station:0})">
+ <rect x="-11.57" y="${step?1:1.5}" width="23.14" height="${step?13.62:13.37}" fill="#eaf3f8"/>
+ <path d="${tub}" fill="#215b80"/>
+ <path d="${lid}" fill="#afd1e6" stroke="#306486" stroke-width=".12"/>
+ <path transform="translate(0 ${station})" fill="#ffbe43" stroke="#a0680c" stroke-width=".11" d="M-22.57 0H-16.9V.4H-22.57Z M-15.1 0H-6.23V.4H-15.1Z M-4.43 0H4.43V.4H-4.43Z M6.23 0H15.1V.4H6.23Z M16.9 0H22.57V.4H16.9Z"/>
+ </g>
+ ${pocket?`<path d="M-13.2 -1.3346${mid}" stroke="#875c32" stroke-width=".2" stroke-dasharray=".72 .46" fill="none"/><path d="${rim}" fill="none" stroke="#00847b" stroke-width=".34"/>`:''}
+ </g></svg>`;
+}
+
+let skull,skloading,surface='scan',startView='whole';
 function skullNotes(){
- const step=variant==='step';
- $('sk-face').textContent=step?'The lid faces out. On the uncut scan, the step holds the shoulder up.':'The flat lid faces the skull. Curvature leaves space under the strip ends.';
- $('sk-exits').textContent=step?'Exit centers sit 10.42 mm above the housing shoulder.':'Exit centers sit 1.50 mm above the lid face.';
+ const step=variant==='step',pocket=surface!=='scan',empty=surface==='empty';
+ const bare=$('sk-bare').checked&&!empty,cap=$('sk-cap').checked&&!bare&&!empty;
+ const face=step?'The lid faces out.':'The lid faces the skull.';
+ const note=pocket?(step?'The projecting step fits inside the illustrated recess. A and B sit 1 mm above C.':'Only part of the scan reaches the flat lid, so the pocket follows an irregular outline.'):(step?'The projecting step holds the shoulder above the scan.':'The skull curves away from the strip ends.');
+ $('sk-face').textContent=face+' '+note;
+ $('sk-exits').textContent=step?'Exit centers sit 10.42 mm above the shoulder.':'Exit centers sit 1.50 mm above the lid.';
+ $('sk-section-plot').innerHTML=stripSection(step,pocket);
+ $('sk-section-text').innerHTML=pocket?'<b>Teal marks the pocket.</b> Dashes trace the uncut surface. The lowest strip aligns with the top of the scan. Gaps remain at the holes.':'Both outer holes sit above the uncut surface. Choose <b>Pocket concept</b> to compare the lowered position.';
+ $('sk-tag').hidden=!pocket&&!cap;
+ $('sk-tag').textContent=empty?'Illustrative pocket':pocket?(cap?'Pocket + cover concept':'Pocket concept'):'Cover concept';
  if(skull)skull.setVariant(variant);
 }
 function skFile(src){return new Promise((resolve,reject)=>{
- const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?wing=10';document.head.appendChild(s)
+ const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='v19/skull/'+src+'.js?shape=1';document.head.appendChild(s)
 })}
 function skSync(){
- const bare=$('sk-bare').checked;
+ const empty=surface==='empty',bare=$('sk-bare').checked&&!empty;
+ for(const el of all('[data-surface]'))press(el,el.dataset.surface===surface);
+ $('sk-stage').classList.toggle('is-empty',empty);
  for(const part of ['tub','lid','dummy'])skull?.show(part,!bare);
- skull?.show('guides',$('sk-lines').checked);
- skull?.show('probes',$('sk-probes').checked&&!bare);
- $('sk-probes').disabled=bare
+ skull?.show('guides',$('sk-lines').checked&&!empty);
+ skull?.show('probes',$('sk-probes').checked&&!bare&&!empty);
+ $('sk-probes').disabled=$('sk-cap').disabled=bare||empty;
+ $('sk-lines').disabled=$('sk-bare').disabled=empty;
+ for(const b of all('[data-sk]'))b.disabled=empty&&['side','end'].includes(b.dataset.sk);
+ skull?.concept(surface,$('sk-cap').checked&&!bare&&!empty);
+ skullNotes()
 }
 function skView(name){
+ startView=name;
  if(name==='end'){$('sk-bare').checked=false;$('sk-probes').checked=true;skSync()}
  skull?.whole(name==='whole');skull?.preset(name==='whole'?'iso':name)
 }
 function skLift(n){
  $('sk-lift').value=n;progress($('sk-lift'));skull?.explode(n);
- $('sk-height').value=+(n*.18).toFixed(1)+' mm';press($('sk-rest'),+n===0);press($('sk-up'),+n===100)
+ $('sk-height').value=+(n*.18).toFixed(1)+' mm';press($('sk-rest'),+n===0);press($('sk-up'),+n===100);
+ $('sk-rest').textContent=surface==='scan'?'First contact':'Lower box'
+}
+function skChoose(mode,lift){
+ const was=surface;surface=mode;
+ $('sk-bare').checked=false;
+ skSync();
+ skLift(lift??(mode==='scan'?0:mode==='empty'?+$('sk-lift').value:was==='empty'?0:70));
+ skView(mode==='empty'?'inset':mode==='pocket'?'reveal':'iso');
+ save(false)
 }
 async function skullStart(){
  if(skull){skull.redraw();return}
@@ -207,25 +263,34 @@ async function skullStart(){
   await Promise.all([skFile('ovine'),skFile('mount')]);
   if(!window.ovineMesh?.v?.length||!window.mountSkull)throw Error('Model unavailable');
   skull=window.mountSkull($('sk-cad'),({view,ppm,whole,underside})=>{
-   all('[data-sk]').forEach(b=>press(b,whole?b.dataset.sk==='whole':b.dataset.sk===view));
+   const preset=whole?'whole':['reveal','inset'].includes(view)?'iso':view;
+   all('[data-sk]').forEach(b=>press(b,preset===b.dataset.sk));
    const mm=[.1,.2,.5,1,2,5,10,20,50,100,200].filter(n=>n*ppm<Math.min($('sk-field').clientWidth*.235,116)).pop()||.1;
    $('sk-scale').style.width=mm*ppm+'px';$('sk-scale').firstElementChild.textContent=mm+' mm';
    $('sk-hidden').hidden=!underside
   });
   $('sk-loading').hidden=true;
-  skull.setVariant(variant);skView($('sk-bare').checked?'top':'whole');skSync();skLift(+$('sk-lift').value);
+  skSync();skView(startView);skLift(+$('sk-lift').value);
  }catch(err){$('sk-loading').innerHTML='The 3D model could not load. <a href="v19/downloads/V19_Skull_Interface.pdf?wing=10">Open the comparison PDF</a>.'}
  finally{skloading=false}
 }
-all('[data-sk]').forEach(b=>b.onclick=()=>skView(b.dataset.sk));
+all('[data-sk]').forEach(b=>b.onclick=()=>skView(surface==='empty'&&b.dataset.sk==='iso'?'inset':b.dataset.sk));
+all('[data-surface]').forEach(b=>b.onclick=()=>{if(surface!==b.dataset.surface)skChoose(b.dataset.surface)});
+all('[data-sk-demo]').forEach(b=>b.onclick=()=>{
+ setVersion(b.dataset.skDemo);$('sk-cap').checked=$('sk-probes').checked=true;skChoose('pocket',70);
+ $('skull').scrollIntoView({block:'start'})
+});
+$('sk-return').onclick=()=>skChoose('pocket',0);
+$('sk-cap').onchange=()=>{skSync();if($('sk-cap').checked&&startView==='whole')skView('iso');save(false)};
 $('sk-lines').onchange=$('sk-probes').onchange=skSync;
 $('sk-bare').onchange=()=>{skSync();skView($('sk-bare').checked?'top':'iso')};
-$('sk-up').onclick=()=>skLift(100);$('sk-rest').onclick=()=>skLift(0);
+$('sk-up').onclick=()=>{skLift(100);save(false)};$('sk-rest').onclick=()=>{skLift(0);save(false)};
 $('sk-lift').oninput=e=>skLift(+e.target.value);
+$('sk-lift').onchange=()=>save(false);
 $('sk-minus').onclick=()=>skull?.zoom(.8);$('sk-plus').onclick=()=>skull?.zoom(1.25);
 $('sk-fit').onclick=()=>skull?.fit();
 $('sk-reset').onclick=()=>{
- $('sk-lines').checked=$('sk-probes').checked=true;$('sk-bare').checked=false;skull?.reset();skSync();skLift(0);skView('whole')
+ surface='scan';$('sk-lines').checked=$('sk-probes').checked=true;$('sk-bare').checked=$('sk-cap').checked=false;skull?.reset();skSync();skLift(0);skView('whole');save(false)
 };
 $('sk-max').onclick=()=>{
  const on=$('sk-stage').classList.toggle('full'),b=$('sk-max');b.innerHTML=icon(on?'collapse':'expand');b.title=on?'Exit expanded view':'Expand skull view';b.setAttribute('aria-label',b.title);skull?.redraw()
@@ -248,7 +313,13 @@ function urlFor(tab){
  const u=new URL(location.href);u.search='';u.hash='';
  if(tab!=='model')u.searchParams.set('view',tab);
  if(tab==='drawings'&&page)u.searchParams.set('sheet',page);
- if(variant==='step')u.searchParams.set('v','pocket');return u
+ if(variant==='step')u.searchParams.set('v',tab==='skull'?'step':'pocket');
+ if(tab==='skull'){
+  if(surface!=='scan')u.searchParams.set('surface',surface);
+  if($('sk-cap').checked)u.searchParams.set('cover','1');
+  if(surface!=='empty'&&(surface==='pocket'||+$('sk-lift').value))u.searchParams.set('lift',$('sk-lift').value)
+ }
+ return u
 }
 function save(push){
  if(location.protocol!=='file:')history[push?'pushState':'replaceState']({},'',urlFor(screen));
@@ -272,7 +343,15 @@ all('[data-go]').forEach(a=>a.addEventListener('click',e=>{
 }));
 function load(){
  const q=new URLSearchParams(location.search),v=['step','pocket'].includes(q.get('v'))?'step':'flat';
- if(variant!==v)setVersion(v);route(q.get('view'),q.get('sheet')||0);
+ if(variant!==v)setVersion(v);
+ if(q.get('view')==='skull'){
+  surface=['pocket','empty'].includes(q.get('surface'))?q.get('surface'):'scan';
+  $('sk-cap').checked=q.get('cover')==='1';$('sk-bare').checked=false;
+  const n=q.has('lift')?+q.get('lift'):NaN;
+  skSync();skLift(Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):surface==='pocket'?70:0);
+  skView(surface==='empty'?'inset':surface==='pocket'?'reveal':$('sk-cap').checked?'iso':'whole');
+ }
+ route(q.get('view'),q.get('sheet')||0);
  all('nav a').forEach(a=>a.href=urlFor(a.dataset.go));
  if(screen==='downloads'&&['#kit','#viewer'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView({block:'center'})
 }
