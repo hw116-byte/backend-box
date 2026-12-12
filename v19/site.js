@@ -222,7 +222,7 @@ function stripSection(step,pocket,curve){
  </g></svg>`;
 }
 
-let skull,skloading,surface='scan',startView='whole';
+let skull,skloading,surface='scan',startView='whole',detailed=false;
 function skullNotes(){
  const step=variant==='step',pocket=surface!=='scan',empty=surface==='empty';
  $('step-base-option').hidden=!step;
@@ -246,7 +246,8 @@ function skSync(){
  for(const el of all('[data-surface]'))press(el,el.dataset.surface===surface);
  $('sk-stage').classList.toggle('is-empty',empty);
  for(const part of ['tub','lid','dummy'])skull?.show(part,!bare);
- skull?.show('guides',$('sk-lines').checked&&!empty);
+ skull?.show('guides',detailed&&$('sk-lines').checked&&!empty);
+ $('review-pocket').hidden=surface!=='pocket';
  skull?.show('probes',$('sk-probes').checked&&!bare&&!empty);
  $('sk-probes').disabled=bare||empty;
  $('sk-lines').disabled=$('sk-bare').disabled=empty;
@@ -255,6 +256,7 @@ function skSync(){
 }
 function skView(name){
  startView=name;
+ all('[data-review]').forEach(b=>press(b,b.dataset.review===name));
  if(name==='under'&&$('sk-bare').checked){$('sk-bare').checked=false;skSync()}
  if(name==='end'){$('sk-bare').checked=false;$('sk-probes').checked=true;skSync()}
  skull?.whole(name==='whole');skull?.preset(name==='whole'?'iso':name)
@@ -272,6 +274,22 @@ function skChoose(mode,lift){
  skView(mode==='empty'?'inset':mode==='pocket'?'reveal':'iso');
  save(false)
 }
+// Presentation presets always show the enclosure, plates and probe tails together.
+function present(view){
+ surface=view==='reveal'?'pocket':'scan';
+ $('sk-bare').checked=false;$('sk-probes').checked=true;$('sk-curve').checked=true;
+ skSync();skLift(surface==='pocket'?70:0);skView(view)
+}
+all('[data-review]').forEach(b=>b.onclick=()=>{present(b.dataset.review);save(false)});
+$('review-reset').onclick=()=>{skView(startView);save(false)};
+$('show-details').onclick=()=>{
+ detailed=true;skSync();route('skull');save(true);$('show-presentation').focus({preventScroll:true})
+};
+$('show-presentation').onclick=()=>{
+ detailed=false;
+ present(surface==='scan'?(startView==='whole'?'whole':'iso'):'reveal');
+ route('skull');save(true);$('show-details').focus({preventScroll:true})
+};
 async function skullStart(){
  if(skull){skull.redraw();return}
  if(skloading)return;
@@ -338,9 +356,11 @@ function urlFor(tab){
  if(variant==='step')u.searchParams.set('v',tab==='skull'?'step':'pocket');
  if(tab==='skull'){
   if(surface!=='scan')u.searchParams.set('surface',surface);
-  if(variant==='step')u.searchParams.set('curve',$('sk-curve').checked?'1':'0');
+  if(detailed)u.searchParams.set('details','1');
+  if(variant==='step'&&!$('sk-curve').checked)u.searchParams.set('curve','0');
+  if(startView==='iso'&&surface==='scan')u.searchParams.set('angle','iso');
   if(startView==='under'&&surface!=='empty')u.searchParams.set('angle','under');
-  if(surface!=='empty'&&(surface==='pocket'||+$('sk-lift').value))u.searchParams.set('lift',$('sk-lift').value)
+  if(surface!=='empty'&&+$('sk-lift').value!==(surface==='pocket'?70:0))u.searchParams.set('lift',$('sk-lift').value)
  }
  return u
 }
@@ -350,6 +370,8 @@ function save(push){
 }
 function route(tab,n){
  screen=screens.includes(tab)?tab:'model';
+ document.body.classList.toggle('presenting',screen==='skull'&&!detailed);
+ document.body.classList.toggle('engineering',screen==='skull'&&detailed);
  for(const id of screens)$(id).hidden=id!==screen;
  all('nav a').forEach(a=>current(a,a.dataset.go===screen));
  document.title='Backend Box V19 · '+({'model':'3D model',drawings:'Drawings',skull:'Sheep skull interface',dogbone:'Dogbone',downloads:'Downloads'})[screen];
@@ -369,16 +391,20 @@ function load(){
  if(variant!==v)setVersion(v);
  if(q.get('view')==='skull'){
   surface=['pocket','empty'].includes(q.get('surface'))?q.get('surface'):'scan';
+  detailed=q.get('details')==='1'||['#sk-compare','#sk-risd'].includes(location.hash)||
+    surface==='empty'||q.get('angle')==='under'||q.has('lift')||(v==='step'&&q.get('curve')==='0');
   $('sk-curve').checked=v!=='step'||q.get('curve')!=='0';$('sk-bare').checked=false;
+  if(!detailed)$('sk-probes').checked=true;
   const n=q.has('lift')?+q.get('lift'):NaN;
   skSync();skLift(Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):surface==='pocket'?70:0);
-  skView(surface==='empty'?'inset':q.get('angle')==='under'?'under':surface==='pocket'?'reveal':v==='step'&&q.get('curve')==='1'?'iso':'whole');
+  skView(surface==='empty'?'inset':q.get('angle')==='under'?'under':surface==='pocket'?'reveal':(q.get('angle')==='iso'||v==='step'&&q.get('curve')==='1')?'iso':'whole');
  }
  if(v==='flat'&&q.has('curve')&&location.protocol!=='file:'){
    const clean=new URL(location.href);clean.searchParams.delete('curve');history.replaceState({},'',clean)
   }
  route(q.get('view'),q.get('sheet')||0);
  all('nav a').forEach(a=>a.href=urlFor(a.dataset.go));
+ if(screen==='skull'&&['#sk-compare','#sk-risd'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView({block:'start'});
  if(screen==='downloads'&&['#kit','#viewer'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView({block:'center'})
 }
 window.addEventListener('popstate',load);load()

@@ -7,10 +7,10 @@
 <meta name="description" content="Inspect the 4K enclosure, compare both mounting orientations and download the V19 drawings, STEP models and print plates.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23126a71'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='22' font-family='Arial'%3E4K%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="v19/style.css?shape=step3">
+<link rel="stylesheet" href="v19/style.css?view=present1">
 <script defer src="v19/sheets.js?wing=10"></script>
 <script defer src="v19/model.js?wing=10"></script>
-<script defer src="v19/site.js?shape=step3"></script>
+<script defer src="v19/site.js?view=present1"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,7 +35,8 @@
 <main>
 <div class="heading-row">
 <div class="title-link"><h1>Backend Box V19</h1>
-<a class="primary main-dl" href="?view=downloads#kit" data-bundle="kit">Download kit</a></div>
+<a class="primary main-dl" href="?view=downloads#kit" data-bundle="kit">Download kit</a>
+<button id="show-presentation" class="primary">Presentation view</button></div>
 <nav aria-label="Project views" class="approach-switch">
 <a href="?" data-go="model" aria-current="page">3D model</a>
 <a href="?view=skull" data-go="skull"><span class="long-tab">Skull interface</span><span class="short-tab">Skull</span></a>
@@ -87,6 +88,14 @@
 <div id="skull" hidden>
 <div class="sk-layout">
 <section id="sk-stage" aria-label="Enclosure and sheep skull comparison">
+<div class="present-only review-top">
+<h1>Sheep skull mount</h1>
+<div class="review-choice" role="group" aria-label="Enclosure orientation">
+<button data-v="flat" aria-pressed="true">Flat side down</button>
+<button data-v="step" aria-pressed="false">Step side down</button>
+</div>
+<button id="show-details">Technical view <i data-i="more"></i></button>
+</div>
 <div class="toolbar">
 <div class="cluster sk-views" role="group" aria-label="Skull views">
 <button data-sk="whole" aria-pressed="true">Whole skull</button>
@@ -111,11 +120,27 @@
 <div id="sk-tag" hidden></div>
 <div id="sk-loading" role="status">Loading the sheep skull…</div>
 <div id="sk-hidden" hidden>Skull hidden for underside view</div>
+<div class="present-only review-rotate"><span>Drag to rotate</span><button id="review-reset" title="Reset camera" aria-label="Reset camera"><i data-i="reset"></i></button></div>
 </div>
 <div class="stage-bottom">
 <span id="sk-scale"><span>10 mm</span></span><span class="hint">Drag to rotate <span>·</span> Scroll to zoom</span>
 <div class="cluster tools"><button id="sk-minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button id="sk-fit" title="Fit view" aria-label="Fit view"><i data-i="fit"></i></button><button id="sk-plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button></div></div>
 <div class="explode"><div id="sk-only-note"><span>Teal shows the concept surface.</span><button id="sk-return">Lower box into view</button></div><button id="sk-rest">First contact</button><input type="range" aria-label="Lift enclosure for inspection" min="0" max="100" id="sk-lift" value="0"><button id="sk-up">Lift box</button><output for="sk-lift" id="sk-height">0 mm</output></div>
+<div class="present-only review-bottom">
+<div class="review-key"><span>Plates</span><span>Probes</span><span id="review-pocket" hidden>Pocket</span></div>
+<div class="review-choice" role="group" aria-label="Presentation views">
+<button data-review="whole" aria-pressed="true">Whole skull</button>
+<button data-review="iso" aria-pressed="false">Close-up</button>
+<button data-review="reveal" aria-pressed="false">Show pocket</button>
+</div>
+<button class="review-info" popovertarget="review-about" aria-label="Concept only. About this view and scan credit">Concept only <i data-i="info"></i></button>
+<div id="review-about" popover>
+<h2>About this view</h2>
+<p>The gold plates and purple probes show how the enclosure sits on the skull. Only the step-side-down version has a curved base. The pocket and probe paths are illustrative. Fit and fixation are unverified.</p>
+<p><a href="https://doi.org/10.18563/journal.m3.280" target="_blank" rel="noopener">Hemelsdaël et al. (2025), MorphoMuseuM e280</a> · Ovis aries UM_RR_2331, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. With thanks to ISEM, Université de Montpellier. Skull reoriented, simplified and colored, with an optional simulated recess, for noncommercial review under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</p>
+<button popovertarget="review-about" popovertargetaction="hide" class="primary">Close</button>
+</div>
+</div>
 </section>
 <aside class="sk-info">
 <section class="sk-version"><h2>Sheep skull interface</h2>
