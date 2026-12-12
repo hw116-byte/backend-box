@@ -663,7 +663,7 @@ for(const [name,[pos,idx]] of Object.entries(meshes)){
 const names=['tub','lid','strip_A','strip_B','strip_C','dummy','surface','probes','guides','shoe','inset','screw','axis'];
 const colors=['185d87','aec8dd','eda83e','eda83e','eda83e','2c966f','e9d6ae','8647cb','116a70','3d5165','5fbbb5','397aa6','b7c6d4','24787c'].map(s=>s.match(/../g).map(x=>parseInt(x,16)));
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const angles={plan:[-Math.PI/2,Math.PI/2],assembly:[-.48,1.13],portrait:[-1.29,1.12],screw:[-1.075,.565],iso:[-.69,.46],reveal:[-.72,.62],inset:[-.67,1.04],under:[-1.035,-.40],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
+const angles={assembly:[-.48,1.13],portrait:[-1.29,1.12],screw:[-1.075,.565],iso:[-.69,.46],reveal:[-.72,.62],inset:[-.67,1.04],under:[-1.035,-.40],side:[0,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],end:[-Math.PI/2,0]};
 const fresh=()=>({variant:'flat',view:'iso',az:angles.iso[0],el:angles.iso[1],zoom:1,dx:0,dy:0,split:0,flex:1,hardware:false,focus:false,seat:1,whole:false,pocket:false,empty:false,curve:false,show:names.map(()=>true)});
 const dome=(x,y)=>-x*x/165-(y-12)*(y-12)/338;
 function build(key,generate){
@@ -1140,22 +1140,6 @@ function project(s,w,h){
   const u=outer*sa+nearY*ca,b=(outer*ca-nearY*sa)*se-(plateTop+2.02)*ce;
   x0=u-5.65;x1=u+5.65;y0=b-5.75;y1=b+5.75
  }
- // Two independent straight assemblies in a fixed orthographic plan.
- // Duplicate only hardware, never the skull. Depth separates the overlay
- // from the backdrop and has no anatomical interpretation.
- if(s.plan){
-  const dx=s.plan==='aligned'?23.25:18.25,dy=s.plan==='aligned'?0:3.70;
-  for(const item of active.slice()){
-   if(item.i===6)continue;
-   const src=item.p,copy=src.slice();
-   for(let j=0;j<src.length;j+=3){
-    src[j]-=dx;copy[j]+=dx;src[j+1]+=dy;copy[j+1]-=dy;
-    src[j+2]+=35;copy[j+2]+=35
-   }
-   active.push({...item,p:copy})
-  }
-  x0=-63;x1=63;y0=-60;y1=59
- }
  const scale=Math.min(w*.91/(x1-x0),h*.84/(y1-y0))*s.zoom;
  const cx=w*(.5+s.dx)-(x0+x1)*.5*scale,cy=h*(.489+s.dy)-(y0+y1)*.5*scale;
  for(const {p} of active)for(let j=0;j<p.length;j+=3){
@@ -1225,7 +1209,7 @@ function shade(s,w,h,out,quick){
       const spread=5+s.split*9;
       const ru=Math.max(0,Math.abs(px)-11)/spread,rv=Math.max(0,Math.abs(py-1.125)-24)/spread;
       const core=s.show[0]||s.show[1]||s.show[5];
-      if(!s.plan&&!s.empty&&core&&s.el>0)shade*=1-.30*(1-.75*s.split)*Math.exp(-ru*ru-rv*rv);
+      if(!s.empty&&core&&s.el>0)shade*=1-.30*(1-.75*s.split)*Math.exp(-ru*ru-rv*rv);
      }
      out[o]=r*shade;out[o+1]=g*shade;out[o+2]=bl*shade;out[o+3]=255;
     }
@@ -1339,11 +1323,11 @@ window.mountSkull=function(canvas,onChange=()=>{}){
  canvas.onkeydown=e=>{
   const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
   if(a){
-   if(s.plan||e.shiftKey){s.dx+=a[0]*.05;s.dy+=a[1]*.05;draw(true)}
+   if(e.shiftKey){s.dx+=a[0]*.05;s.dy+=a[1]*.05;draw(true)}
    else spin(a[0]*.115,a[1]*.115)
   }else if(e.key==='+'||e.key==='=')zoom(1.2);
   else if(e.key==='-')zoom(1/1.2);
-  else if(e.key==='Home')preset(s.plan?'plan':s.focus?'screw':s.hardware&&!s.whole?'assembly':'iso');
+  else if(e.key==='Home')preset(s.focus?'screw':s.hardware&&!s.whole?'assembly':'iso');
   else if(e.key==='0')fit();
   else return;
   e.preventDefault()
@@ -1364,7 +1348,7 @@ window.mountSkull=function(canvas,onChange=()=>{}){
    const after=pair(),r=canvas.getBoundingClientRect();
    zoom(after[2]/before[2],(before[0]-r.left)/r.width,(before[1]-r.top)/r.height);
    s.dx+=(after[0]-before[0])/r.width;s.dy+=(after[1]-before[1])/r.height;
-  }else if(s.plan||prev.pan||e.shiftKey){s.dx+=dx/canvas.clientWidth;s.dy+=dy/canvas.clientHeight;draw(true)}
+  }else if(prev.pan||e.shiftKey){s.dx+=dx/canvas.clientWidth;s.dy+=dy/canvas.clientHeight;draw(true)}
   else if(points.size===1)spin(dx*.008,dy*.008)
  };
  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(points.delete(e.pointerId))draw()};
@@ -1375,7 +1359,6 @@ window.mountSkull=function(canvas,onChange=()=>{}){
  draw();
  return {
   baseProfile:{topFace,underFace,crown,register,floorAt,formed,placed,crossFrame},
-  plan(layout){s.plan=layout;if(layout)preset('plan');draw()},
   curvature(value,fast=false){s.flex=clamp(value,0,1);draw(fast)},
   hardware(on,focus,fraction,fast=false){
    s.hardware=!!on;s.focus=!!on&&focus;s.seat=clamp(fraction,0,1);draw(fast)

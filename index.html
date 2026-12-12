@@ -7,10 +7,10 @@
 <meta name="description" content="Inspect the 4K enclosure, compare both mounting orientations and download the V19 drawings, STEP models and print plates.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23126a71'/%3E%3Ctext x='20' y='28' text-anchor='middle' fill='white' font-size='22' font-family='Arial'%3E4K%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="v19/style.css?wings=slim2">
+<link rel="stylesheet" href="v19/style.css?wings=single">
 <script defer src="v19/sheets.js?wing=10"></script>
 <script defer src="v19/model.js?wing=10"></script>
-<script defer src="v19/site.js?wings=slim2"></script>
+<script defer src="v19/site.js?wings=single"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -125,19 +125,14 @@
 <button id="move-six" hidden>Lift screws</button>
 <button id="bend-six" hidden>Straighten wings</button>
 <button id="lower-box" hidden>Lower box</button>
-<div id="layout-choice" class="review-choice" role="group" aria-label="Two box layouts" hidden>
-<button data-plan="staggered" aria-pressed="true">Staggered</button>
-<button data-plan="aligned" aria-pressed="false">Aligned</button>
 </div>
-</div>
-<div id="plan-label" class="present-only" hidden><b id="pair-size"></b><span>Top view · Footprint only</span></div>
 <div id="review-section" class="present-only" hidden>
 <h2 id="slice-caption"></h2>
 <div id="slice-figure"></div>
 <p>Dashed line shows the original skull surface. Teal marks the simulated pocket.</p>
 </div>
 <a class="present-only" id="pad-link" href="?view=dogbone" data-go="dogbone" hidden>Dogbone drawing <i data-i="more"></i></a>
-<div class="present-only review-rotate"><span id="gesture">Drag to rotate</span><button id="review-reset" title="Reset camera" aria-label="Reset camera"><i data-i="reset"></i></button></div>
+<div class="present-only review-rotate"><span>Drag to rotate</span><button id="review-reset" title="Reset camera" aria-label="Reset camera"><i data-i="reset"></i></button></div>
 </div>
 <div class="stage-bottom">
 <span id="sk-scale"><span>10 mm</span></span><span class="hint">Drag to rotate <span>·</span> Scroll to zoom</span>
@@ -152,7 +147,6 @@
 <div class="review-key"><span>Plates</span><span id="review-probes">Probes</span><span id="review-pocket" hidden>Pocket</span><span id="review-silver">Screws</span></div>
 <div class="review-choice" role="group" aria-label="Presentation views">
 <button data-review="iso" aria-pressed="true">Close-up</button>
-<button data-review="pair" aria-pressed="false">Two boxes</button>
 <button data-review="whole" aria-pressed="false"><span class="extra-word">Whole </span>skull</button>
 <button data-review="reveal" aria-pressed="false">Pocket</button>
 <button data-review="section" aria-pressed="false">Section</button>
@@ -162,7 +156,7 @@
 <div id="review-about" popover>
 <h2>About this model</h2>
 <p><b>Concept for veterinary review.</b> Each 10 mm wing includes its round end. The custom plate is 0.40 mm thick. The screw head rests directly on the plate. Only the bench view shows a full example screw.</p>
-<p>Each wing curves independently over a reference scan. The pocket, bends and probe paths are illustrations. The two-box view compares unbent footprints from above. It cannot establish fit, bone thickness or fixation. No hardware has been selected.</p>
+<p>Each wing curves independently over a reference scan. The pocket, bends and probe paths are illustrations. The model cannot establish fit, bone thickness or fixation. No hardware has been selected.</p>
 <p><a href="?view=dogbone">Plate dimensions and screw clearance →</a></p>
 <p><a href="https://doi.org/10.18563/journal.m3.280" target="_blank" rel="noopener">Hemelsdaël et al. (2025), MorphoMuseuM e280</a> · Ovis aries UM_RR_2331, <a href="https://doi.org/10.18563/m3.sf.1808" target="_blank" rel="noopener">M3#1808</a>. With thanks to ISEM, Université de Montpellier. Skull reoriented, simplified and colored, with an optional simulated recess, for noncommercial review under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</p>
 <button popovertarget="review-about" popovertargetaction="hide" class="primary">Close</button>
@@ -187,7 +181,7 @@
 <div class="sk-flags"><label><input id="sk-probes" type="checkbox" checked> Show example paths</label></div>
 </section>
 <section class="sk-more">
-<div class="bench-links"><a href="#sk-compare">Compare both ↓</a><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" target="_blank" rel="noopener">Uncut skull PDF</a><a href="#sk-risd">RISD scan ↓</a></div>
+<div class="bench-links"><a href="#sk-compare">Compare orientations ↓</a><a href="v19/downloads/V19_Skull_Interface.pdf?wing=10" target="_blank" rel="noopener">Uncut skull PDF</a><a href="#sk-risd">RISD scan ↓</a></div>
 </section>
 </aside>
 
@@ -202,11 +196,6 @@
 <figcaption><h3>Flat side down</h3><p>The flat lid faces the floor of the pocket. The wings follow the surface on each side.</p><button class="sk-preview" data-sk-demo="flat">Inspect flat side down ↑</button></figcaption></figure>
 </div>
 <p class="sk-note">The stepped fixture uses removable side pieces and has only <a href="?view=drawings&amp;sheet=14" data-go="drawings" data-sheet="14">0.035 mm above strip C</a>. The model cannot establish the strength or bend radius of the wings.</p>
-</section>
-<section id="sk-pair-scale">
-<div class="row"><h2>Two boxes on one skull</h2><a href="?view=skull&amp;angle=pair" class="under">Compare layouts →</a></div>
-<p class="sk-note">Each housing measures 25.14 × 51.80 mm. The examples below use straight wings, with 1.36 mm between the nearest parts. They exclude the cables and probes from the dimensions. The projected outlines alone cannot show whether both boxes will sit on the skull.</p>
-<div class="pair-list"><a href="?view=skull&amp;angle=pair"><b>Staggered</b>81.64 × 59.20 mm</a><a href="?view=skull&amp;angle=pair&amp;layout=aligned"><b>Aligned</b>91.64 × 51.80 mm</a></div>
 <details class="size-refs"><summary>Scale references from primate research</summary>
 <p>The <a href="https://www.nature.com/articles/s41597-022-01180-1#Fig1" target="_blank" rel="noopener">1,024-channel macaque pedestal in Chen et al., Fig. 1</a> shows a connector supported by a custom base that follows the skull. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5996767/" target="_blank" rel="noopener">smaller external connector</a> was about 9 mm in diameter and 16.5 mm tall. Those measurements describe the connector alone. Neither study establishes fit for this enclosure or for sheep.</p>
 </details>
@@ -256,7 +245,7 @@
 <div class="striplinks">
 <a href="v19/downloads/V19_Dogbone_Review.pdf?fit=10" target="_blank" rel="noopener">Review drawing · PDF</a>
 <a href="v19/downloads/V19_Dogbone_Review_only.step?fit=10" download>Dogbone · STEP</a>
-<a href="v19/downloads/V19_Bench_Review.zip?fit=10" download>Both assemblies · ZIP</a>
+<a href="v19/downloads/V19_Bench_Review.zip?fit=single" download>Bench models · ZIP</a>
 </div></div>
 <div class="cols pad-spec">
 <section>
@@ -323,7 +312,7 @@
 <h2>Thin wings · 40.74 mm between outer centers</h2>
 <div class="pad-links"><a href="v19/downloads/V19_Dogbone_Review.pdf?fit=10" target="_blank" rel="noopener">Review drawing · PDF</a>
 <a href="v19/downloads/V19_Dogbone_Review_only.step?fit=10" download>Dogbone · STEP</a>
-<a href="v19/downloads/V19_Bench_Review.zip?fit=10" download>Both bench assemblies · ZIP</a></div>
+<a href="v19/downloads/V19_Bench_Review.zip?fit=single" download>Bench models · ZIP</a></div>
 <h2 class="baseline-label">Original kit · 32 mm between outer centers</h2><div id="files"></div>
 <div class="caution"><i data-i="info"></i><p>All print plates are unsliced. Select a printer, material and supports before printing. The CAD model omits the unused bottom DF40 connector.</p></div>
 
