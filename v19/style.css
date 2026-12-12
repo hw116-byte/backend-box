@@ -427,3 +427,70 @@ main,main:has(.workspace:not([hidden])){padding:16px 11px;gap:12px}#inspector{di
  header.bar .bar-links{text-align:right}
  .bench-focus #review-title{font-size:16px}
 }
+/* Keep the comparison and geometry controls next to the rendering. */
+.presenting #fit-actions{position:absolute;top:12px;left:clamp(12px,2.6vw,48px);display:flex;gap:7px}
+.presenting #fit-actions>button{display:block;position:static;padding:0 13px;min-height:40px;background:#fffffff5;border:1px solid var(--rule);color:var(--sea);font-size:14px;font-weight:600;border-radius:6px}
+.presenting #fit-actions>button:hover{background:#e5f4f2}
+#layout-choice{background:white;box-shadow:0 1px 6px #254a5020}
+#layout-choice button{min-height:34px;padding:6px 12px;font-size:14px}
+.presenting #plan-label{display:grid;gap:4px;position:absolute;right:clamp(12px,2.6vw,48px);bottom:14px;padding:10px 14px;background:#ffffffed;border-radius:7px;box-shadow:0 1px 6px #254a5012;text-align:right;font-size:13px;color:#486166;pointer-events:none}
+#plan-label b{font-size:17px;color:#124c54;font-variant-numeric:tabular-nums}
+#sk-stage.plan #sk-cad{cursor:grab}
+.presenting #review-section{position:absolute;inset:0;background:#f5f8f8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5vh;padding:12px;text-align:center}
+#review-section h2{font-size:clamp(16px,2vw,23px)}
+#slice-figure{min-height:0;width:min(97%,1160px);flex:0 1 auto}
+#slice-figure svg{max-height:100%;height:100%}
+#review-section p{font-size:clamp(13px,1.4vw,16px);color:var(--muted);line-height:1.4;max-width:46em}
+.presenting .slice :is(.review-rotate,#review-scale){display:none}
+.review-bottom .review-choice button{padding-inline:clamp(5px,1.08vw,16px)}
+.review-bottom button[data-review="whole"]{text-transform:capitalize}
+.review-key #review-silver::after{display:none}
+#sk-pair-scale{border-top:1px solid var(--rule);padding:24px 0 6px;margin-top:14px}
+#sk-pair-scale h2{font-size:clamp(18px,2vw,25px)}
+.pair-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.pair-list a{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:16px;background:var(--pale);border-radius:7px;font-variant-numeric:tabular-nums}
+.pair-list b,.size-refs summary,.size-refs a{color:var(--sea);font-weight:600;cursor:pointer}
+.pair-list a:hover,.size-refs summary:hover,.size-refs a{text-decoration:underline}
+.size-refs{line-height:1.55;color:var(--muted);font-size:15px}
+.size-refs p{margin-top:8px;max-width:76ch}
+.baseline-label{margin:22px 0 16px}
+@media (max-width:1140px){
+ .presenting .review-bottom{grid-template-columns:auto 1fr auto;gap:9px;padding-inline:14px}
+ .review-bottom .review-choice{justify-self:center}
+ .review-bottom .review-choice button{padding-inline:6px;font-size:14px}
+ .review-key{gap:8px;font-size:13px}
+}
+@media(max-width:890px){
+ .review-bottom .review-choice button{padding-inline:4px;font-size:13px}
+ .extra-word{display:none}
+ .review-key,.review-info{font-size:12px}
+}
+@media(max-width:800px) and (min-height:501px){
+ .presenting .review-bottom{grid-template-columns:1fr auto;padding:9px 10px;gap:6px}
+ .review-bottom .review-choice{grid-column:1/-1;grid-row:1;width:min(100%,520px)}
+ .review-bottom .review-choice button{padding-inline:3px;font-size:clamp(11px,3.15vw,14px)}
+ .review-bottom .review-choice{gap:1px;padding:3px}
+}
+@media(max-width:760px),(max-height:500px){
+ .presenting #fit-actions{top:6px;left:8px;gap:5px}
+ .presenting #fit-actions>button,#layout-choice button{font-size:13px;padding:0 9px;min-height:36px}
+ .presenting .review-rotate span{display:none}
+ .presenting .review-rotate{padding:0;top:6px;right:8px}
+ .presenting #plan-label{right:8px;bottom:8px;padding:8px 9px;gap:2px;font-size:11px}
+ #plan-label b{font-size:14px}
+ .pair-list a{padding:10px;font-size:13px}
+}
+@media(max-height:500px){
+ .presenting .review-bottom{display:flex;justify-content:center;padding-block:3px}
+ .review-bottom .review-choice{width:auto}
+ .review-bottom .review-choice button{font-size:12px}
+ .review-key{display:none}
+ #review-section p{font-size:12px}
+ .review-info{font-size:0;gap:0}
+}
+@media(max-width:370px){
+ .review-bottom .review-choice button{font-size:11px;padding-inline:1px}
+ .presenting .review-bottom{padding-inline:6px}
+ .review-key{font-size:11px;gap:5px}
+ .review-info{font-size:11px}
+}
