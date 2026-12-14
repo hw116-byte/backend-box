@@ -38,11 +38,12 @@ aside p{font-size:14px;line-height:1.4}
 #other:has(svg[height="445"]){max-width:330px}.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}a{text-decoration:none;color:#08685f;font-weight:600}a:hover{text-decoration:underline}a.sheet{padding:9px 15px;border-radius:8px;color:#fff;background:#00766b;font-size:14px}
 @media(max-width:580px){header{align-items:flex-start}.links{flex-direction:column-reverse;gap:6px;font-size:12px}a.sheet{font-size:12px;padding:8px 11px}.kicker{max-width:196px;font-size:10px}h1{font-size:22px;gap:7px}nav button{padding:7px 10px;font-size:13px}footer{gap:8px}footer span{font-size:11px}}
 button{transition:none!important}.stage[hidden],#backup[hidden]{display:none!important}footer .links{justify-content:flex-end} @media(max-width:580px){footer .links{white-space:nowrap;gap:4px}}
+.view-row{display:flex;align-items:center;column-gap:9px;flex-wrap:wrap;margin-bottom:14px}.view-row nav{margin:0;padding:0}.skull-fit{font-size:14px;font-weight:650;padding:8px 14px;color:#00675c;background:#def2ee;border:1px solid #aed5cb;border-radius:7px}.skull-fit:hover{background:#cde9e3;text-decoration:none}@media(max-width:800px){.view-row{gap:5px}.view-row nav{display:contents}.skull-fit{font-size:13px;padding:7px 10px}}
 </style></head>
 <body>
 <main>
 <header><div><div class="kicker">Flush snap fit &nbsp; / &nbsp; Mechanical prototype</div><h1>Backend Box <b>V20</b></h1></div><div class="links"><a href="../">Back to V19</a><a href="sections.png?flush=20" class="sheet">Cross sections ↗</a></div></header>
-<nav aria-label="Model views"></nav>
+<div class="view-row"><a class="skull-fit" href="skull/">Skull fit ↗</a><nav aria-label="Model views"></nav></div>
 <div id="backup"><a href="overview.png?flush=20"><img src="overview.png?flush=20" alt="4K enclosure with internal snap, closed wall and section drawings" style="display:block;width:100%;max-width:1160px;margin:auto"></a></div><div class="stage" hidden>
 <section id="viewport" aria-label="3D print model">
 <div class="topline"><div class="eyebrow" id="angle"></div><button id="reset">↺ &nbsp;Reset view</button></div>
