@@ -2,76 +2,178 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Backend Box V20 · Skull fit</title>
-<meta name="description" content="Compare two V20 enclosures, step down and flat cap down, on the RISD sheep cranium. Lift the enclosure, inspect the simulated recess and separate the parts.">
-<meta property="og:image" content="https://hw116-byte.github.io/backend-box/v20/skull/compare.png">
-<link rel="icon" href="data:,">
-<style>
-*{box-sizing:border-box}body{margin:0;color:#153246;background:#f3f6f7;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--teal:#006e65;--line:#d6e0e4;--mute:#516878}button,input{font:inherit;color:inherit}button,a{touch-action:manipulation}button{border:none;cursor:pointer;background:transparent;font-size:14px;font-weight:580;padding:9px 13px;border-radius:7px}button:hover{background:#e9f1f2}a{text-decoration:none;color:var(--teal);font-weight:600}a:hover{text-decoration:underline}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #40bbaa;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1px;display:flex;align-items:center;gap:10px;font-weight:670}h1 b{font-size:16px;letter-spacing:.01em;background:#e0f1ef;border:1px solid #bedfd9;border-radius:7px;color:var(--teal);padding:3px 8px}.brand{display:flex;align-items:center;gap:17px}.brand>span{font-size:21px;letter-spacing:-.5px;border-left:1px solid #c5d4d8;padding-left:17px;color:#4c6678}
-main{max-width:1920px;margin:auto;padding:0 clamp(14px,3vw,54px)}
-header,.row,.links,.line,.rail,footer,.group,.tabs,.presets,.modes{display:flex;align-items:center}header,footer,.rail,.row,.line{justify-content:space-between}header{padding:21px 0 18px}.links{gap:20px;font-size:14px}.links button,.outline{border:1px solid #c7d6dc;background:#fff;color:#234659}.rail{gap:14px;flex-wrap:wrap;margin-bottom:15px}.modes{background:#e2eaee;padding:4px;gap:3px;border-radius:10px}.modes button{padding:9px 18px;color:#3b596a}.modes [aria-pressed=true]{color:white;background:#11374c;box-shadow:0 1px 4px #28435725}.tabs{gap:4px}.tabs button{color:#416071}.tabs [aria-pressed=true]{color:var(--teal);background:#daeeeb}.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(316px,27vw,410px);border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden;box-shadow:0 2px 5px #1c405207}
-#stage{position:relative;min-height:clamp(586px,calc(100svh - 242px),1100px);overflow:hidden;isolation:isolate;background:linear-gradient(150deg,#fafcfb,#eaf0f2);border-right:1px solid var(--line)}canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}
-#badges,#slice{position:absolute;inset:0;pointer-events:none;display:flex}#slice{background:#fbfcfd;z-index:1;padding:62px 0 42px;align-items:center}#badges{z-index:2}.badge{flex:1;display:flex;align-items:flex-start;padding:17px 19px}.badge+.badge{border-left:1px solid #c4d5db}.badge span{border-radius:7px;color:#234358;line-height:1.3;background:#ffffffed;padding:7px 10px;border:1px solid #d8e3e6;font-size:13px;font-weight:600;box-shadow:0 1px 4px #21405606}.badge span::before{display:inline-block;content:'';width:9px;height:9px;border-radius:2px;background:#18a287;margin-right:7px}.badge.flat span::before{background:#438bcc}
-#controls{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:3;pointer-events:none}#controls button,.hint{pointer-events:auto;border:1px solid #d7e0e4;background:#fffffff0;padding:7px 10px;font-size:13px;border-radius:7px}#controls button:hover,.links button:hover{background:#dcecea}.hint{font-size:12px;color:#526b78;pointer-events:none}.group{gap:6px}.group button{min-width:32px}#controls button[aria-pressed=true]{background:#d4f3ed;color:#005e52;border-color:#82cfc4}
-aside{display:flex;flex-direction:column}aside>section{padding:20px 22px}aside>section+section{border-top:1px solid var(--line)}.eyebrow{color:var(--teal);font-size:11px;letter-spacing:.125em;text-transform:uppercase;font-weight:700}h2{font-size:21px;letter-spacing:-.42px;margin:5px 0}p{font-size:14px;color:var(--mute);line-height:1.45}.sliders{display:grid;gap:17px}.sliders label{font-size:15px;font-weight:650}.sliders output{font-size:13px;font-variant-numeric:tabular-nums;color:var(--teal);font-weight:660}.sliders input{margin:5px 0 1px;display:block;width:100%;height:22px;accent-color:#00776d;cursor:ew-resize}.sliders .row+input{background:white}.line{font-size:12px;color:var(--mute)}.presets{gap:7px;margin-top:-2px}.presets button{border:1px solid #c9d8dd;flex:1;font-size:13px;padding:9px 4px}.presets button:first-child{background:#006f66;border-color:#006f66;color:white}.presets button:first-child:hover{background:#005c56}
-#miniSect{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:200px}.small{color:#006d65;font-size:12px;padding:4px 0 4px 6px}#mini{display:flex;flex-direction:column;gap:6px}#mini svg,#slice svg{display:block;max-height:100%;width:100%;height:auto;min-width:0}.legend{display:flex;gap:6px 12px;flex-wrap:wrap;color:#425e6f;font-size:12px}.legend span:before{content:'';display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:5px;border-radius:2px;background:var(--c)}
-footer{align-items:flex-start;padding:14px 0 17px;gap:12px 18px;color:#4a6271;font-size:12.5px;flex-wrap:wrap}footer span{max-width:760px}footer a{font-size:inherit}.notes{border-top:1px solid var(--line);font-size:13px;color:#526878;padding:12px 0 22px}.notes summary{cursor:pointer;font-weight:600}.notes p{margin:7px 0;max-width:920px;font-size:13px}.notes a{color:#006860}#loading{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:600;color:#315664;pointer-events:none}#loading span{background:white;padding:12px 18px;border-radius:10px}.stack #badges,.stack #slice{flex-direction:column}.stack .badge+.badge{border-left:none;border-top:1px solid #c4d5db}.stack #slice{padding:0}.stack #slice svg{height:50%;padding:37px 5px 17px}.stack #slice svg:last-child{padding-bottom:38px}#stage.drawing #controls{justify-content:flex-end}#stage.drawing canvas{visibility:hidden}[hidden]{display:none!important}
-@media(max-width:1150px){aside>section{padding:17px}.hint{display:none}.tabs{gap:0}.tabs button,.modes button{padding:9px 12px}.links{gap:13px}.brand>span{font-size:18px}.badge{padding:12px}.badge span{font-size:12px}.rail{gap:7px}}
-@media(max-width:885px){main{padding:0 12px}.layout{display:flex;flex-direction:column}#stage{border:0;border-bottom:1px solid var(--line);height:clamp(354px,51svh,670px);min-height:0}#stage.stack{height:clamp(465px,60svh,710px)}aside{display:grid;grid-template-columns:1fr 1fr}aside>section:first-child{grid-column:2;grid-row:1}aside>section:nth-child(2){border-top:0;border-right:1px solid var(--line);grid-row:1;grid-column:1}aside>section:last-child{grid-column:1/-1}#mini{flex-direction:row}header{padding:14px 0 10px;gap:8px}.links{font-size:13px}.brand{gap:9px}.brand>span{padding-left:9px}.rail{margin-bottom:9px}h1{font-size:23px}h1 b{font-size:13px}.tabs button,.modes button{font-size:13px;padding:8px 10px}.tabs{justify-content:space-between;flex:1}.modes{justify-content:center}.modes button{flex:1;white-space:nowrap}.rail>*{flex-basis:100%}#mini svg{max-height:232px}}
-@media(max-width:610px){.brand>span,.links>a:not(:first-child){display:none}.links{gap:10px;font-size:12px}h1{font-size:20px;gap:6px}.links button{font-size:12px;padding:7px}main{padding:0 8px}.modes button{font-size:13px;padding:8px 6px}.tabs button{padding:6px 7px;font-size:12px}.badge{padding:9px}.badge span{padding:6px 9px}.layout{border-radius:11px}#controls{left:9px;bottom:9px;right:9px}#controls button{font-size:12px;padding:6px 8px}aside{display:flex}aside>section:first-child{order:2;border-top:1px solid var(--line)}aside>section:nth-child(2){order:1;border:none}aside>section:last-child{order:3}aside>section{padding:14px 15px}.sliders{gap:10px}.sliders input{height:23px;margin-top:2px}.sliders label{font-size:14px}.presets{gap:7px}#mini{flex-direction:column}footer{padding:12px 4px;gap:5px}.eyebrow{font-size:10px}#stage{height:clamp(310px,44svh,520px)}#stage.stack{height:clamp(450px,57svh,640px)}.notes{padding-inline:5px}}
-@media(max-width:370px){.tabs button{font-size:11px;padding:6px 4px}h1{font-size:17px}.links{gap:6px}.links button{font-size:11px}.modes button{font-size:12px}}
-#mini svg{min-height:0;flex:1 1 auto}
-@media(min-width:886px){
-.layout{height:clamp(676px,calc(100svh - 231px),1180px)}#stage{height:100%;min-height:0}
-aside{height:100%;min-height:0}aside>section{padding-block:16px}aside>section:first-child{min-height:151px}
-#miniSect{min-height:0}#mini{max-height:100%;min-height:0;flex:1 1 0}#mini svg{max-height:100%;width:100%;height:0}
+<title>Backend Box V20 · Skull fit comparison</title>
+<meta name="description" content="Compare the step-down and flat-down designs on a 3D sheep skull. Lift the housing or separate the parts to inspect the fit.">
+<meta property="og:title" content="Backend Box V20 · Skull fit comparison">
+<meta property="og:description" content="See how the recessed step and flat cap sit on the same skull. Rotate both views together or open a cross section.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://hw116-byte.github.io/backend-box/v20/skull/review.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Step-down and flat-down housings side by side on the RISD sheep skull">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23047f74' d='m16 1 15 8v14L16 31 1 23V9Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='m0 14 16 8 16-8M16 31V16L0 8m16 8 16-8'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#102f40;--soft:#526975;--teal:#00766b;--line:#dce5e7;--lite:#edf3f4;--glow:0 2px 5px #122e4210,0 8px 28px #122e4209;color-scheme:light}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button,input,summary{font:inherit;color:inherit}button,summary,a{touch-action:manipulation;cursor:pointer}button,summary{font-size:14px;font-weight:560;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.2;padding:0 13px;background:none;border:0;border-radius:8px;white-space:nowrap;min-height:38px;transition:background .16s,color .16s}button:hover,summary:hover{background:var(--lite);color:var(--teal)}button:disabled{opacity:.48;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #15ac9e;outline-offset:3px}summary{list-style:none}summary::-webkit-details-marker{display:none}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;color:var(--teal)}
+button svg,summary svg,a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+svg.chev,.menu a svg{width:14px;height:14px}details[open]>summary .chev{transform:rotate(180deg)}
+main{margin:auto;max-width:1950px;padding:0 clamp(16px,2.6vw,48px)}
+header{position:relative;z-index:8;height:84px;display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:12px}
+.brand,.links,.modes,.tabs,.zoom,.row,.legend,footer{display:flex;align-items:center}
+.brand{gap:11px}.mark{width:33px;height:33px}h1{font-size:23px;letter-spacing:-.85px;white-space:nowrap;font-weight:680}h1 span{font-weight:500;letter-spacing:-.4px;color:#69808b;margin-left:2px}
+.links{justify-self:end;gap:9px}.links summary{color:#365061}.links #share{background:var(--teal);color:white;padding:0 16px}.links #share:hover{background:#015e57}
+.modes{background:#eff3f4;border-radius:12px;padding:4px;gap:2px}
+.modes button{color:#4b606e;padding:0 16px;min-height:36px}
+.modes button:hover{color:var(--teal);background:#e3ebed}
+.modes button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #0727291c,0 0 0 1px #163e4910;font-weight:650}
+.modes button[aria-pressed=true] svg{color:var(--teal)}
+.popup{position:relative}.popup[open] summary{background:#e7f4f1;color:var(--teal)}
+.menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;padding:7px;border:1px solid var(--line);border-radius:13px;min-width:218px;box-shadow:0 12px 40px #123a4a1f,0 1px 4px #123a4a0f}
+.menu a,.menu button{min-height:38px;font-size:14px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:7px;width:100%;text-decoration:none;font-weight:510}
+.menu a:hover{background:var(--lite)}.menu a svg{color:var(--soft)}
+.workspace{position:relative;background:radial-gradient(ellipse at 50% 30%,#f8fafb 0,#edf2f4 100%);border:1px solid #dfe7e9;overflow:hidden;border-radius:17px}
+#stage{position:relative;height:clamp(420px,calc(100svh - 269px),1100px);isolation:isolate;overflow:hidden}
+#stage.stack{min-height:580px}
+canvas,#badges,#slice,#loading{display:block;position:absolute;inset:0;width:100%;height:100%}
+canvas{cursor:grab}canvas:active{cursor:grabbing}#badges,#slice{display:flex;pointer-events:none}
+#slice{align-items:center;padding:58px 0 72px;background:#fff;z-index:1}#slice svg{display:block;width:100%;height:100%;min-width:0;min-height:0;flex:1}
+#stage.drawing canvas{visibility:hidden}.drawing~#controls .hint{visibility:hidden}.drawing~#controls .zoom #reset{border-left:0}
+#badges{z-index:2}.badge{display:flex;align-items:flex-start;flex:1 1 0;padding:22px 24px}.badge+.badge{border-left:1px solid #cfdcdf}
+.badge span{font-size:15px;font-weight:650;letter-spacing:-.24px;color:#1a3646;display:inline-flex;align-items:center;gap:9px;padding:5px 9px 5px 0;text-shadow:0 1px 4px #fff}
+.badge span:before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#06947f;box-shadow:0 0 0 3px #d4eee8}
+.badge.flat span:before{background:#3683c6;box-shadow:0 0 0 3px #d5e6f6}
+.badge small{font-size:13px;color:#536b78;font-weight:450;letter-spacing:0}
+.stack #badges,.stack #slice{flex-direction:column}.stack .badge+.badge{border-left:0;border-top:1px solid #c5d4da}.stack #slice{padding:0}.stack #slice svg{width:100%;height:50%;padding:44px 4px 17px}.stack #slice svg:last-child{padding-bottom:60px}
+#loading{display:grid;place-items:center;background:#f1f6f7;z-index:3;pointer-events:none;color:var(--soft);font-size:14px}#loading span{display:flex;gap:10px;align-items:center}#loading span:before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid #c9d9dd;border-top-color:var(--teal);animation:spin 1s infinite linear}@keyframes spin{to{transform:rotate(360deg)}}
+#display{position:absolute;top:18px;right:18px;z-index:5}#display summary,.zoom,.tabs{background:#fffffffa;border:1px solid #d9e3e6;border-radius:10px;box-shadow:var(--glow)}
+#display summary{font-size:13px;min-height:36px;gap:8px;padding:0 12px}#display summary:hover,#display[open] summary{color:var(--teal);border-color:#93c6c0}#display i{background:var(--teal);border-radius:50%;width:6px;height:6px}
+#display .menu{width:244px}.hardware{padding:9px 10px 14px;margin-bottom:5px;border-bottom:1px solid var(--line)}.hardware strong{font-weight:600;font-size:14px}.hardware small{font-size:12px;color:var(--soft)}
+.choices{display:flex;width:100%;margin-top:10px;background:var(--lite);padding:3px;border-radius:8px}.choices button{justify-content:center;min-height:31px}.choices button[aria-pressed=true]{background:var(--ink);color:white}
+#display .menu>button[aria-pressed=true],#toggles button[aria-pressed=true]{background:#e8f5f3;color:#00675d}#reveal{margin-top:4px;background:var(--teal);color:white;justify-content:center}#reveal:hover{background:#006559}
+#controls{position:absolute;left:18px;right:18px;bottom:18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;pointer-events:none}
+#controls>*{pointer-events:auto}.tabs{padding:4px;gap:2px;justify-self:center;border-radius:13px}.tabs button{padding:0 16px;min-height:35px;font-size:13px;color:#3e5665}.tabs button[aria-pressed=true]{background:var(--ink);color:white}
+.zoom{justify-self:end;overflow:hidden}.zoom button{min-width:36px;min-height:36px;padding:0;border-radius:0}.zoom #reset{border-left:1px solid var(--line)}.zoom #out,.zoom #in{font-size:20px}
+#controls .hint{font-size:12px;pointer-events:none;color:#344f5c;justify-self:start;padding:6px 9px;border-radius:7px;background:#f8fbfce6}
+.caption{display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;gap:clamp(22px,4.5vw,76px);padding:21px 5px 23px;min-height:124px}
+h2{font-size:21px;letter-spacing:-.52px;font-weight:660;line-height:1.22;margin-bottom:6px}.context p{font-size:14px;line-height:1.47;color:var(--soft);max-width:58ch}
+.row{justify-content:space-between;gap:8px}
+.slider label{font-size:15px;font-weight:620;white-space:nowrap;letter-spacing:-.18px}.slider output{font-size:13px;margin-left:5px;font-weight:450;color:var(--soft);font-variant-numeric:tabular-nums}.slider button,#expand{font-size:13px;padding:0 10px;min-height:32px;gap:5px;color:var(--teal);border:1px solid #cdddda}.slider button svg{width:16px;height:16px}#play{padding-inline:11px;background:#e8f6f3;border-color:transparent}#play:hover{background:#d6eeea}
+.slider input{--v:0%;appearance:none;-webkit-appearance:none;margin:6px 0 0;background:none;display:block;width:100%;height:25px;cursor:pointer;accent-color:var(--teal);touch-action:pan-y}
+.slider input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--teal) var(--v),#dee7ea var(--v))}
+.slider input::-webkit-slider-thumb{appearance:none;margin-top:-5.5px;width:16px;height:16px;border:2px solid white;border-radius:50%;background:var(--teal);box-shadow:0 0 0 1px #00766b31,0 1px 4px #23405124}
+.slider input::-moz-range-track{height:5px;border-radius:5px;background:#dee7ea}
+.slider input::-moz-range-progress{background:var(--teal);height:5px}.slider input::-moz-range-thumb{width:13px;height:13px;background:var(--teal);border:2px solid white;border-radius:50%}
+footer{border-top:1px solid var(--line);padding:13px 4px 16px;gap:14px;font-size:12.5px;color:var(--soft);flex-wrap:wrap}
+.credit{margin-left:auto}.credit a{color:#395a65}.credit a:hover{color:var(--teal)}#notes{display:contents}#notes summary{padding:0 2px;min-height:28px;color:var(--teal);font-size:13px}#notes summary svg:first-child{width:16px;height:16px}
+.notesBody{flex:1 0 100%;order:5;display:grid;grid-template-columns:1fr 1.25fr;gap:5vw;align-items:start;border-top:1px solid var(--line);padding:24px 0;font-size:14px;line-height:1.55}
+h3{font-size:17px;color:var(--ink);letter-spacing:-.3px}.notesBody p{margin:10px 0}.notesBody p:last-child{font-size:12px}.prose{max-width:94ch}.legend{gap:6px 14px;flex-wrap:wrap;font-size:12px}.legend span:before{content:'';display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:5px;border-radius:2px;background:var(--c)}
+#mini svg{width:100%;height:auto;max-height:275px;margin-top:12px}#notice{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:18px;box-shadow:var(--glow);background:var(--ink);color:#fff;font-size:14px;border-radius:10px;padding:10px 18px}
+[hidden]{display:none!important}
+
+@media(max-width:1120px){
+ .hint{visibility:hidden}.caption{gap:3vw}header{height:74px}
+ .modes button{padding:0 11px;font-size:13px}.links{gap:5px}.links summary,.links #share{font-size:13px;padding:0 10px}.brand{gap:8px}.mark{height:28px;width:28px}h1{font-size:20px}.tabs button{padding-inline:11px}
+ .badge{padding:17px 20px}.badge small{display:none}
 }
-@media(min-width:886px) and (max-width:1220px){.layout{height:clamp(700px,calc(100svh - 207px),1180px)}aside>section:first-child{min-height:163px}}
-#stage.drawing #slice{background:white}.drawing .hint{display:none}#slice svg{flex:1 1 0}
-#stage.stack #slice svg{width:100%;height:50%;min-height:0}
-@media(max-width:885px){#mini{min-height:100px;max-height:475px}#mini svg{max-height:218px}.sliders{order:1}aside>section:first-child{order:2}#miniSect{order:3}}
-#stage:not(.drawing) .badge span{font-weight:640}.presets button[aria-pressed=true]{background:#e3f2f0;color:#005f58}
-#play,#explode{font-weight:600;border:1px solid #c7dbd9;padding:3px 7px;margin:0 5px 0 0;background:#f4fbf9}#play:hover,#explode:hover{background:#def1ed}.sliders output{min-width:32px;text-align:right}
-.hardware{display:grid;grid-template-columns:1fr auto;gap:2px 9px;align-items:center}
-.hardware strong{font-size:14px}.hardware small{color:var(--mute);font-size:12px}.choices{display:flex;gap:3px;padding:3px;background:#edf3f6;border-radius:8px;grid-column:2;grid-row:1/3}
-.choices button{padding:6px 8px;min-width:29px;font-size:13px;color:#32586c}
-.choices button[aria-pressed=true]{background:#163e50;color:white}.choices button:disabled{opacity:.45}
-@media(min-width:886px){.sliders{gap:12px}#miniSect{gap:6px}aside>section{padding-block:13px}aside>section:first-child{min-height:145px}.legend{font-size:11px}}
-@media(max-width:1260px){.hint{display:none}.tabs button{padding-inline:8px}.tabs{gap:1px}}
-@media(max-width:740px){.tabs button{padding-inline:4px;font-size:11px}.hardware strong{font-size:13px}.choices button{min-width:26px}}
-@media(max-width:510px){#controls{bottom:8px;left:7px;right:7px;gap:3px}.group{gap:3px}#controls button{font-size:11px;min-width:0;padding:7px 6px}.badge span{font-size:11px}}
-@media(max-width:374px){#controls button{font-size:10px;padding:6px 4px}.tabs button{padding-inline:2px;font-size:10px}.links{gap:5px}}
+@media(max-width:915px){
+ .links summary span,.links summary .chev,.links #share span{display:none}.links summary,.links #share{width:38px;border:1px solid var(--line);padding:0}.links{gap:8px}
+ .modes button{padding-inline:10px}.tabs button{padding:0 10px}.caption{grid-template-columns:1fr 1fr;gap:14px 28px;padding:18px 0}.context{grid-column:1/-1}.context p{max-width:none}h2{font-size:19px;margin-bottom:3px}
+ #stage{height:clamp(395px,calc(100svh - 327px),740px)}#stage.stack{min-height:500px}.notesBody{grid-template-columns:1fr 1fr;gap:3vw}footer{gap:5px 14px}.credit{margin-left:0}
+ #controls{left:12px;right:12px;bottom:12px}#display{top:12px;right:12px}.zoom button{min-width:32px;min-height:34px}
+}
+@media(max-width:760px){
+ main{padding:0 12px}header{height:auto;grid-template-columns:1fr auto;gap:10px;padding:12px 0}.links{grid-column:2;grid-row:1}.modes{grid-column:1/-1;grid-row:2;width:100%}.modes button{flex:1;font-size:14px;min-height:36px}
+ .links #share span,.links summary span{display:inline}.links summary,.links #share{width:auto;padding:0 12px;min-height:35px}.menu{min-width:198px}
+ .workspace{border-radius:14px}#stage{height:clamp(315px,45svh,520px)}#stage.stack{height:clamp(407px,51svh,650px);min-height:0}
+ .badge{padding:12px 15px}.badge span{font-size:13px;gap:7px;padding:4px 0}.badge span:before{width:8px;height:8px}.badge small{display:inline;font-size:12px}.stack .badge small{display:none}
+ #controls{display:block;position:relative;inset:auto}.tabs{width:100%;display:flex;justify-content:space-between;gap:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}.tabs button{padding:0 5px;flex:1 0 auto;font-size:13px;min-height:36px}.hint{display:none}.zoom{position:absolute;bottom:calc(100% + 10px);right:10px}.zoom button{min-height:34px;min-width:34px}
+ #display{top:9px;right:10px}#display summary{padding:0 9px;min-height:33px;font-size:12px;gap:5px}.popup summary svg{width:17px;height:17px}#display .menu{max-height:clamp(290px,calc(45svh - 13px),501px);overflow:auto;overscroll-behavior:contain}
+ .stack #slice svg:last-child{padding-bottom:38px}#slice{padding:48px 0 39px}
+ .caption{gap:13px 24px;padding:15px 2px}.slider label{font-size:14px}.slider output{font-size:12px}.notesBody{grid-template-columns:1fr;gap:20px}#mini svg{max-height:240px}
+}
+@media(max-width:565px){
+ header{gap:8px;padding:10px 0}main{padding:0 9px}.links summary span{display:none}.links summary{width:35px;padding:0}.links #share{padding:0 10px;font-size:12px;gap:5px}.links{gap:6px}.brand{gap:7px}.mark{width:26px;height:26px}h1{font-size:19px;letter-spacing:-.6px}
+ .modes button{font-size:13px;gap:6px;padding:0 5px;min-height:35px}.modes button svg{width:16px}
+ .badge small{display:none}.tabs button{font-size:12px;padding-inline:4px}.caption{grid-template-columns:1fr;gap:9px;padding:14px 4px}.context{grid-row:3;padding-top:10px;border-top:1px solid var(--line)}h2{font-size:18px}.context p{font-size:13px}.slider input{margin-top:0;height:24px}.slider button{min-height:30px}footer{padding:10px 4px;gap:3px 10px}.limit,.credit{font-size:11.5px}.limit{flex:1 1 auto}#notes summary{font-size:12px}
+}
+@media(max-width:365px){.links #share span,.modes button svg{display:none}.links #share{width:35px;padding:0}.tabs button{font-size:11.5px;padding:0 3px}.modes button{font-size:12px}.slider label{font-size:13px}.workspace{border-radius:12px}.tabs{padding:4px 2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.custom .badge span,.detailView .badge span{background:#f9fcfded;border-radius:7px;padding:5px 10px 5px 12px;margin-left:-9px}
+@media(min-width:761px){.tabs{grid-column:2}.zoom{grid-column:3}}
+
 </style></head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="sheet" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4ZM14 3v6h6M8 13h8m-8 4h5"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-3.5-2.5 2.4-2.4a4.3 4.3 0 0 1 6 6l-2.4 2.4m-5 5-2.4 2.4a4.3 4.3 0 0 1-6-6l2.4-2.4"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M3.5 5v6H9M4 10a8.2 8.2 0 1 1 1.7 7.2"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="17" r="2.4"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M12 5v14"/></symbol>
+<symbol id="stepicon" viewBox="0 0 24 24"><path d="M2 5h20v10H11v4H2ZM2 11h20"/></symbol>
+<symbol id="flaticon" viewBox="0 0 24 24"><path d="M2 5h9v4h11v10H2ZM2 15h20"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 6 10-4 10 4-10 4ZM2 12l10 4 10-4M2 18l10 4 10-4"/></symbol>
+</defs></svg>
 <main>
-<header><div class="brand"><h1>Backend Box <b>V20</b></h1><span>Skull fit</span></div>
-<div class="links"><a href="details.png">Fit details</a><a href="compare.png">Comparison sheet</a><a href="../#section">Step-down snaps</a><button id="share">Copy link</button></div></header>
-<div class="rail">
-<div class="modes" role="group" aria-label="Face toward skull"><button data-mode="step">Step down</button><button data-mode="flat">Flat down</button><button data-mode="both">Compare</button></div>
-<div class="tabs" role="group" aria-label="View"><button data-view="fit">Close-up</button><button data-view="whole">Whole skull</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="probe">Probe</button><button data-view="section">Section</button></div>
+<header>
+<div class="brand">
+<svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path fill="#0b887a" d="M2 21 18 13l16 8v6l-16 8-16-8Z"/><path fill="#086359" d="m18 29 16-8v6l-16 8Z"/><path fill="#226f9a" d="M2 9 18 1l16 8v8l-16 8-16-8Z"/><path fill="#124462" d="m18 17 16-8v8l-16 8Z"/><path fill="#6fbce8" d="M2 9 18 1l16 8-16 8Z"/></svg>
+<h1>Backend Box <span>V20</span></h1></div>
+<div class="modes" role="group" aria-label="Mounting orientation">
+<button data-mode="step"><svg><use href="#stepicon"/></svg>Step down</button>
+<button data-mode="flat"><svg><use href="#flaticon"/></svg>Flat down</button>
+<button data-mode="both"><svg><use href="#split"/></svg>Compare</button></div>
+<div class="links">
+<details class="popup" id="resources">
+<summary aria-label="Drawings" title="Drawings"><svg><use href="#sheet"/></svg><span>Drawings</span><svg class="chev"><use href="#chev"/></svg></summary>
+<nav class="menu" aria-label="Drawings">
+<a href="compare.png" target="_blank" rel="noopener">Comparison sheet<svg><use href="#arrow"/></svg></a>
+<a href="details.png" target="_blank" rel="noopener">Fit details<svg><use href="#arrow"/></svg></a>
+<a href="../#section">Step-down snap fit<svg><use href="#arrow"/></svg></a>
+</nav></details>
+<button id="share" title="Copy link to this view" aria-label="Copy link to this view"><svg><use href="#link"/></svg><span>Copy link</span></button>
+</div></header>
+<div class="workspace">
+<div id="stage">
+<div id="loading" role="status"><span>Loading skull model…</span></div><div id="badges"></div><div id="slice" hidden></div>
 </div>
-<div class="layout">
-<div id="stage"><div id="loading"><span>Loading RISD skull…</span></div><div id="badges"></div><div id="slice" hidden></div>
-<div id="controls"><div class="group" id="toggles"><button id="clear">Clear shell</button><button id="only">Hide box</button><button id="previous">Earlier fit</button></div><span class="hint">Drag to rotate · Scroll to zoom</span>
-<div class="group"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">↺ Reset</button></div></div></div>
-<aside>
-<section><div class="eyebrow">RISD sheep cranium</div><h2 id="title">Step down</h2><p id="description"></p></section>
-<section class="sliders">
-<div><div class="row"><label for="lift">Lift off skull</label><div class="group"><button class="small" id="play" aria-label="Play lift and reseat">▶ Play</button><output id="liftValue">0%</output></div></div><input id="lift" type="range" min="0" max="100" value="0"><div class="line"><span>Seated</span><span>Surface exposed</span></div></div>
-<div><div class="row"><label for="open">Separate parts</label><div class="group"><button class="small" id="explode">Explode</button> <output id="openValue">0%</output></div></div><input id="open" type="range" min="0" max="100" value="0"><div class="line"><span>Assembled</span><span>Exploded</span></div></div>
-<div class="hardware"><strong>Screws per wing</strong><small id="count">12 heads</small><div class="choices" role="group" aria-label="Screw heads per wing"><button data-count="0">0</button><button data-count="1">1</button><button data-count="2">2</button><button data-count="3">3</button></div></div>
-<div class="presets"><button id="reveal">Show recess</button><button id="before">Original scan</button></div>
+<details class="popup" id="display">
+<summary aria-label="Display options" title="Display options"><svg><use href="#settings"/></svg><span>Display</span><i hidden></i></summary>
+<div class="menu">
+<div class="hardware"><div class="row"><strong>Screws per wing</strong><small id="count"></small></div>
+<div class="choices" role="group" aria-label="Screw heads per wing"><button data-count="0">0</button><button data-count="1">1</button><button data-count="2">2</button><button data-count="3">3</button></div></div>
+<div id="toggles"><button id="clear">Clear shell</button><button id="only">Hide box</button><button id="previous">Earlier fit</button></div>
+<button id="before">Original scan</button><button id="reveal">Show recess</button>
+</div></details>
+<div id="controls">
+<span class="hint">Drag to rotate · Scroll to zoom</span>
+<div class="tabs" role="group" aria-label="View"><button data-view="fit">Fit</button><button data-view="whole">Full skull</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="probe">Probe</button><button data-view="section">Section</button></div>
+<div class="zoom">
+<button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="reset" aria-label="Reset view" title="Reset view"><svg><use href="#rotate"/></svg></button>
+</div></div></div>
+<section class="caption" aria-label="Fit and movement">
+<div class="context"><h2 id="title">Skull fit</h2><p id="description"></p></div>
+<div class="slider"><div class="row"><label for="lift">Lift off skull <output id="liftValue" for="lift">0%</output></label><button id="play" aria-label="Play lift and reseat"><svg viewBox="0 0 24 24"><path d="M6 4 19 12 6 20Z" fill="currentColor" stroke="none"/></svg><span>Play</span></button></div><input id="lift" type="range" min="0" max="100" value="0"></div>
+<div class="slider"><div class="row"><label for="open">Separate parts <output id="openValue" for="open">0%</output></label><button id="explode"><svg><use href="#layers"/></svg><span>Explode</span></button></div><input id="open" type="range" min="0" max="100" value="0"></div>
 </section>
-<section id="miniSect"><div class="row"><div class="eyebrow">Lengthwise section</div><button class="small" id="expand">Enlarge ↗</button></div><div id="mini"></div><div class="legend"><span style="--c:#609dd4">Flat half</span><span style="--c:#1ba786">Stepped half</span><span style="--c:#eab34e">Dogbones</span><span style="--c:#db754b" id="cutKey">Step</span><span id="shoulderKey" style="--c:#e3b14b">Shoulder</span><span id="lineKey" style="--c:#208aca">Channel</span></div></section>
-</aside>
-</div>
-<footer><span><strong>Visual fit study</strong> · Exterior scan only. Screw heads and recesses are illustrative. Bone thickness is unknown.</span><span><a href="https://sketchfab.com/3d-models/sheep-cranium-9c5119ed83414d5db68462b5e5344dd9">Sheep Cranium 36.99</a> · RISD Nature Lab, 2021 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
-<details class="notes"><summary>About the fit and screw display</summary>
-<p><b>Step down.</b> The housing now sits farther toward the body and pitches down over the rear curve. Orange shows the step, gold the shoulder where it meets the surface, and blue a short channel from the shared probe opening. Choose Earlier fit for the previous pose and single-hole wings. The section follows the long axis of each housing. A dashed line shows the original contour.</p>
-<p><b>Flat down.</b> The one-piece green shell has a single 2 × 1 mm outlet just above the 0.70 mm blue cap. Its center is 1.20 mm above the exterior. The strip and cable positions are unchanged. The earlier position and unmodified scan remain as the comparison. The rear strip has 0.381 mm clearance to J3 when seated on the plate. At the other edge of the slot that falls to 0.131 mm, assuming the PCB stays in place.</p>
-<p><b>Dogbones.</b> Each of the three strips has three openings per end. Choose 0 to see all 18 holes. The default shows two heads per wing as one example. Selecting a count returns the box to its seated position. The heads lift away with the controls. Formed wings illustrate the rear curve in the lower fit. The print stock and flat-down wings are straight. Gaps remain, especially at the rear roots.</p>
-<p><b>Limits.</b> The two-color bundle marks the shared outlet. The flat-down illustration bends slightly upward after exiting to clear the original scan. The full internal ribbon path and bend radius are unverified. The scan lacks calibrated scale and inner geometry. Screw penetration, location suitability, fixation, flexible routing, seal and physical fit are unverified. This viewer provides no surgical plan.</p>
-<p><a href="compare.png">Comparison sheet</a> · <a href="../#section">Step-down snaps</a></p><p>RISD Nature Lab, Rhode Island School of Design, <em>Sheep Cranium (Ovis aries) 36.99</em>. Reoriented, welded, shaded and overlaid with a virtual seat. No endorsement implied. For design review only.</p></details>
+<footer>
+<details id="notes">
+<summary><svg><use href="#info"/></svg>Fit notes<svg class="chev"><use href="#chev"/></svg></summary>
+<div class="notesBody">
+<section id="miniSect"><div class="row"><h3>Lengthwise section</h3><button id="expand">Enlarge ↗</button></div><div id="mini"></div>
+<div class="legend"><span style="--c:#609dd4">Flat half</span><span style="--c:#1ba786">Stepped half</span><span style="--c:#eab34e">Dogbones</span><span style="--c:#db754b" id="cutKey">Step</span><span id="shoulderKey" style="--c:#e3b14b">Shoulder</span><span id="lineKey" style="--c:#208aca">Channel</span></div></section>
+<div class="prose"><h3>What the model shows</h3>
+<p><b>Step down.</b> The stepped half sits in an illustrative recess. The shoulder follows a shallower part of the rear curve. Lift the box to see the step in orange, the shoulder in gold and the short probe channel in blue. The dashed line in section marks the original surface.</p>
+<p><b>Flat down.</b> The blue cap rests on the original scan. The green shell has a 2 × 1 mm outlet at the cap seam, centered 1.20 mm above the outside face. The rear strip has 0.381 mm clearance to J3 when seated. At the opposite edge of the slot the modeled clearance is 0.131 mm with the PCB fixed.</p>
+<p><b>Dogbones.</b> Three strips provide six wings with three holes each. The step-down view illustrates bent wings. The flat-down view and print stock use straight strips. Gaps remain at some roots. Under Display, select zero screws to inspect the holes or Earlier fit to see the previous step-down position and single-hole strips.</p>
+<p><b>Limits.</b> The lead marks the shared outlet. The full route, bend radius, seal, fixation and physical fit remain untested. The external scan lacks calibrated scale and inner geometry. The recess and screw heads are illustrations for bench review only.</p>
+<p>RISD Nature Lab, Rhode Island School of Design, <em>Sheep Cranium (Ovis aries) 36.99</em>. Reoriented, welded, shaded and overlaid with a virtual seat. No endorsement implied.</p></div>
+</div></details>
+<span class="limit">Exterior scan only. Bone thickness is unknown.</span>
+<span class="credit"><a href="https://sketchfab.com/3d-models/sheep-cranium-9c5119ed83414d5db68462b5e5344dd9">RISD Nature Lab · Sheep Cranium</a> · 2021 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+</footer>
+<div id="notice" role="status" aria-live="polite" hidden></div>
 </main>
 <!-- The MIT License
 
@@ -1588,7 +1690,7 @@ function getBytes(s){
 }
 const clamp=t=>Math.max(0,Math.min(t,1));
 const smooth=t=>clamp(t)**2*(3-2*clamp(t));
-let earlier=false,screws=2,playing=0;
+let earlier=false,screws=2,playing=0,initialCamera=null;
 let mode='step',view='fit',lift=0,open=0,clearShell=false,hide=false,original=false,ready=false,stack=false;
 let w=1,h=1,vw=1,vh=1,renderer,cam,orbit,scene;
 const views=['fit','whole','side','top','probe','section'],modes=['step','flat','both'];
@@ -1600,6 +1702,10 @@ const fromURL=()=>{
  open=Math.round(clamp((Number(params.get('open'))||0)/100)*100);
  earlier=params.has('earlier')&&mode!=='flat';screws=/^[0-3]$/.test(params.get('screws'))?Number(params.get('screws')):2;
  if(view==='probe')earlier=false;
+ const last=params.get('from');
+ lastView=view!=='section'?view:views.includes(last)&&last!=='section'?last:'fit';
+ const state=(params.get('cam')||'').split(',').map(Number);
+ if(view!=='section'&&state.length===7&&state.every(v=>Number.isFinite(v)&&Math.abs(v)<2500)&&state[6]>=.27&&state[6]<=13&&Math.hypot(...state.slice(0,3))>0.5)initialCamera=state;
  clearShell=params.has('clear');original=params.has('original');hide=params.has('hide')||original
 };
 function locationForState(){
@@ -1608,6 +1714,11 @@ function locationForState(){
  if(earlier)q.set('earlier','1');if(screws!==2)q.set('screws',screws);
  if(lift)q.set('lift',lift);if(open)q.set('open',open);if(clearShell)q.set('clear','1');
  if(original)q.set('original','1');else if(hide)q.set('hide','1');
+ if(view==='section'&&lastView!=='fit')q.set('from',lastView);
+ if(cam&&dragged&&view!=='section'){
+  const a=[...cam.position.clone().sub(orbit.target).normalize().toArray(),...orbit.target.toArray(),cam.zoom];
+  q.set('cam',a.map((v,i)=>Number(v.toFixed(i<3?5:3))).join(','))
+ }
  if(u.protocol==='file:')u.hash=q.toString();else u.search=q.toString();
  return u.href
 }
@@ -1794,18 +1905,18 @@ function draw(){
 }
 function requestDraw(){if(!scheduled&&!changing){scheduled=true;requestAnimationFrame(draw)}}
 function frame(reset=false){
- if(!cam)return;
+ if(!cam||!orbit)return;
  changing=true;
  const q=poses(),side=view==='side',whole=view==='whole',top=view==='top';
  const maximum=hide?0:q.up+q.gap;
  const probe=view==='probe';
- const center=whole?vec(6,14,-36+maximum*.30):probe?vec(mode==='flat'?1.5:mode==='both'?5.5:9,14.5,1.5+maximum*.48):hide?vec(26,14.5,-2):vec(46+q.unplug*.5,14.5,1+maximum*.43);
+ const center=whole?vec(6,14,-36+maximum*.30):probe?vec(mode==='flat'?1.5:mode==='both'?5.5:9,14.5,1.5+maximum*.48):hide?vec(26,14.5,-2):vec(46+q.unplug*.5,14.5,(mode==='both'&&view==='fit'&&!stack?-3:1)+maximum*.43);
  if(reset){
-  cam.zoom=1;cam.position.copy(center).add(vec(...vectors[view]).normalize().multiplyScalar(370));orbit.target.copy(center);dragged=false
+  stage.classList.remove('custom');cam.zoom=1;cam.position.copy(center).add(vec(...vectors[view]).normalize().multiplyScalar(370));orbit.target.copy(center);dragged=false
  }else if(!dragged){
   cam.position.add(center.clone().sub(orbit.target));orbit.target.copy(center)
  }
- const width=whole?269:probe?(mode==='both'?49:42):hide?98:140+q.unplug*1.25;
+ const width=whole?269:probe?(mode==='both'?49:42):hide?98:(mode==='both'&&view==='fit'?132:140)+q.unplug*1.25;
  const height=whole?176+maximum*.65:probe?34+maximum:hide?76:top?88:side?66+maximum:89+maximum*.88;
  const unit=Math.max(width/vw,height/vh);
  cam.left=-unit*vw/2;cam.right=-cam.left;cam.top=unit*vh/2;cam.bottom=-cam.top;
@@ -1813,7 +1924,7 @@ function frame(reset=false){
 }
 function resize(){
  w=stage.clientWidth;h=stage.clientHeight;
- stack=mode==='both'&&(w<690||w/h<(view==='section'?2.55:1.13));stage.classList.toggle('stack',stack);
+ stack=mode==='both'&&(w<720||w/h<(view==='section'?1.55:1.01));stage.classList.toggle('stack',stack);
  w=stage.clientWidth;h=stage.clientHeight;vw=mode==='both'&&!stack?w*.5:w;vh=stack?h*.5:h;
  if(renderer)renderer.setSize(w,h,false);
  if(cam)cam.aspect=vw/vh;if(orbit)orbit.zoomToCursor=mode!=='both';
@@ -1823,8 +1934,10 @@ function change(active,cmd){for(const b of $$('.'+active+' button'))b.setAttribu
 function display(reset=false){
  const flips=faces(),section=view==='section';
  change('modes','mode');change('tabs','view');
- $('#explode').textContent=open===100?'Rejoin':'Explode';$('#lift').value=lift;$('#open').value=open;
+ $('#explode span').textContent=open===100?'Rejoin':'Explode';$('#lift').value=lift;$('#open').value=open;
  $('#liftValue').textContent=lift+'%';$('#openValue').textContent=open+'%';
+ for(const [k,n] of [['lift',lift],['open',open]])$('#'+k).style.setProperty('--v',n+'%');
+ $('#display i').hidden=!(earlier||hide||original||clearShell||screws!==2);
  for(const [id,val,yes,no] of [['clear',clearShell,'Solid shell','Clear shell'],['only',hide,'Show box','Hide box'],['before',original,'Return to fit','Original scan']]){
   $('#'+id).setAttribute('aria-pressed',val+'');$('#'+id).textContent=val?yes:no
  }
@@ -1841,21 +1954,32 @@ function display(reset=false){
   b.disabled=earlier&&mode==='step';
  }
  $('#count').textContent=earlier&&mode==='step'?'Original strips':hide?'Box hidden':Math.max(open,lift)>=14?'Heads removed':screws===0?'18 holes':screws*6+' heads';
- $('#badges').innerHTML=flips.map(f=>'<div class="badge '+(f?'flat':'step')+'"><span>'+(f?'Flat down':'Step down')+' · '+(original?'Original scan':f?'Uncut surface':earlier?'Earlier fit':'Lower fit')+'</span></div>').join('');
- $('#slice').hidden=!section;stage.classList.toggle('drawing',section);
- $('#out').hidden=$('#in').hidden=$('#toggles').hidden=section;$('.hint').hidden=section;
+ $('#badges').innerHTML=flips.map(f=>'<div class="badge '+(f?'flat':'step')+'"><span>'+(f?'Flat down':'Step down')+'<small>'+(original?'Original scan':f?'Original surface':earlier?'Earlier fit':'Simulated recess')+'</small></span></div>').join('');
+ $('#slice').hidden=!section;stage.classList.toggle('drawing',section);stage.classList.toggle('detailView',view==='probe');
+ $('#out').hidden=$('#in').hidden=$('#toggles').hidden=section;
  if(section)$('#slice').innerHTML=flips.map(f=>diagram(f,true,false)).join('');
- $('#mini').innerHTML=flips.map(f=>diagram(f)).join('');
+ $('#mini').hidden=section;
+ if(!section&&$('#notes').open)$('#mini').innerHTML=flips.map(f=>diagram(f)).join('');
  const title=$('#title'),note=$('#description');
- title.textContent=original?'Original surface':view==='probe'?'Shared probe outlet':mode==='both'?'Two V20 housings':mode==='flat'?'Flat cap on the skull':earlier?'Earlier position':'Lower on the rear curve';
- note.textContent=mode==='flat'?'The shared 2 × 1 mm outlet sits just above the flat blue cap. The probe exits low toward the nose. The main cable still exits at the rear.':earlier?'The earlier step-down box sat higher and farther toward the nose. Only the step was recessed.':mode==='both'?'Both probe outlets are low on the nose wall. The step-down version has formed wings. The flat cap keeps its straight strips.':'The rear shoulder sits in a shallow recess. The step sits deeper. A single channel lines up with the probe outlet.';
- if(lift>0||hide)note.textContent=mode==='flat'?'Teal outlines the cap on the uncut surface.':earlier?'Orange shows the earlier step-only recess.':'Orange shows the step, gold the shallow shoulder, and blue the probe channel. The original curve returns at the rear edge.';
- if(open>0&&!hide)note.textContent=open<16?'The screw heads lift away as the rear plug slides out.':mode==='both'?'The front strip rises with the PCB in the step-down version. All three stay on the flat cap in the other version.':mode==='flat'?'The stepped shell lifts off. All three dogbones and the internal catches stay with the flat blue cap.':'The front strip rises with the PCB. The other two stay on the green tray. The probe bundle marks the outlet.';
- if(view==='probe'){
-  title.textContent=mode==='flat'?'Outlet at the cap seam':mode==='both'?'Low outlets on both housings':'Shared probe outlet';
-  note.textContent=hide?(mode==='flat'?'Teal outlines the flat cap on the uncut surface. Choose Show box to restore the outlet.':'The blue channel aligns with the step-down outlet. Choose Show box to restore the probe bundle.'):mode==='flat'?'The green shell has a single 2 × 1 mm opening at the lower edge. The blue cap forms its floor. The former upper opening is closed.':mode==='both'?'Both bundles leave the nose wall just above the 0.70 mm base. Only the step-down view has a channel in the scan.':'The purple and blue bundle exits through the shared 2 × 1 mm opening. Lift or hide the box to see the channel beneath it.';
+ let heading=mode==='both'?'Two mounting options':mode==='flat'?'Flat cap on the surface':earlier?'Earlier step position':'Recessed step';
+ let copy=mode==='flat'?'The blue cap rests on the original surface. The probe exits at the bottom edge of the green shell.':earlier?'Only the step sits in the recess. The box sits farther toward the nose.':mode==='both'?'The step sits in a simulated recess. The flat cap rests on the original surface.':'The green step sits deeper than the rear shoulder. A short channel lines up with the probe outlet.';
+ if(mode==='both'&&earlier)copy='The earlier step-down design has a recess under the step only. The flat cap sits on the uncut surface.';
+ if(lift>0||hide){
+  heading=mode==='both'?'Contact surfaces':mode==='flat'?'Flat cap footprint':earlier?'Earlier recess':'Under the enclosure';
+  copy=mode==='flat'?'Teal marks where the flat cap meets the original surface.':earlier?'Orange marks the earlier recess beneath the step.':mode==='both'?'The step-down recess includes a blue probe channel. Teal outlines the flat cap on the uncut surface.':'Orange marks the step, gold the shoulder and blue the probe channel.';
  }
- if(original)note.textContent='The original RISD exterior is shown with the housings and overlays hidden. Return to fit to restore the comparison.';
+ if(open>0&&!hide){
+  heading='Inside the enclosure';
+  copy=open<16?'The screw heads lift away as the rear plug slides out.':mode==='both'?'The front strip lifts with the step-down PCB. All three strips stay on the flat cap in the other design.':mode==='flat'?'The green shell lifts away. The three strips and snap catches stay on the blue cap.':'The front strip lifts with the PCB. Two strips remain on the green tray.';
+ }
+ if(view==='probe'){
+  heading=mode==='flat'?'Outlet at the cap seam':mode==='both'?'Low probe outlets':'Shared probe outlet';
+  copy=hide?(mode==='flat'?'Teal marks the flat cap footprint. Choose Show box under Display to restore the outlet.':'The blue channel lines up with the step-down outlet. Choose Show box under Display to restore the probe.'):mode==='flat'?'The blue cap forms the floor of a single 2 × 1 mm opening in the green shell.':mode==='both'?'Both bundles exit through a 2 × 1 mm opening at the bottom of the nose wall. Only the step-down model has a channel.':'The bundle exits through one 2 × 1 mm opening. Lift the box to see the channel beneath it.';
+ }
+ if(section&&!hide){heading='Lengthwise section';copy='The nose is on the left and the cable exits on the right. '+(mode==='flat'?'The flat cap rests on the original surface.':'The dashed line marks the original skull surface.')}
+ if(original){heading='Original skull surface';copy='The RISD scan shows the exterior only. Choose Return to fit under Display to restore the housing.'}
+ if(title.textContent!==heading)title.textContent=heading;
+ if(note.textContent!==copy)note.textContent=copy;
  if(reset||!w||w===1)resize();frame(reset);
 }
 function setView(k){if(k==='probe'){earlier=false;original=hide=false;}view=k;if(k!=='section')lastView=k;display(true);record()}
@@ -1869,23 +1993,24 @@ for(const t of ['lift','open']){
 }
 for(const b of $$('[data-count]'))b.onclick=()=>{
  screws=+b.dataset.count;hide=original=false;lift=open=0;
- if(view==='section')view=lastView='top';
- display(false);record()
+ const switched=view==='section';
+ if(switched)view=lastView='top';
+ display(switched);record()
 };
 $('#previous').onclick=()=>{
  earlier=!earlier;original=false;
  if(lastView==='probe')lastView='fit';
  display(false);record()
 };
-function stopPlay(){
+function stopPlay(save=true){
  if(!playing)return;
- cancelAnimationFrame(playing);playing=0;$('#play').textContent='▶ Play';$('#play').setAttribute('aria-label','Play lift and reseat');record()
+ cancelAnimationFrame(playing);playing=0;$('#play span').textContent='Play';$('#play svg path').setAttribute('d','M6 4 19 12 6 20Z');$('#play').setAttribute('aria-label','Play lift and reseat');if(save)record()
 }
 $('#play').onclick=()=>{
  if(playing){stopPlay();return}
  if(view==='top')view=lastView='fit';
  hide=original=false;open=0;display(true);
- $('#play').textContent='Pause';$('#play').setAttribute('aria-label','Pause lift');
+ $('#play span').textContent='Pause';$('#play svg path').setAttribute('d','M5 5h5v14H5ZM14 5h5v14h-5Z');$('#play').setAttribute('aria-label','Pause lift');
  const start=performance.now(),current=lift;
  function tick(time){
   const t=(time-start)/3100;
@@ -1896,9 +2021,9 @@ $('#play').onclick=()=>{
  }
  playing=requestAnimationFrame(tick)
 };
-document.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.id!=='play')stopPlay()},true);
+document.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#play'))stopPlay()},true);
 document.addEventListener('input',stopPlay,true);
-$('#expand').onclick=()=>setView(view==='section'?lastView:'section');
+$('#expand').onclick=()=>{setView(view==='section'?lastView:'section');$('#notes').open=false;$('.workspace').scrollIntoView({block:'nearest'});$('.tabs [aria-pressed=true]').focus({preventScroll:true})};
 $('#clear').onclick=()=>{clearShell=!clearShell;display();record()};
 $('#only').onclick=()=>{if(original)original=false;hide=!hide;display(true);record()};
 $('#before').onclick=()=>{original=!original;hide=original;display(true);record()};
@@ -1910,13 +2035,27 @@ $('#reveal').onclick=()=>{
 $('#explode').onclick=()=>{open=open===100?0:100;hide=original=false;display(true);record()};
 $('#reset').onclick=()=>{lift=open=0;hide=original=clearShell=earlier=false;screws=2;display(true);record()};
 $('#in').onclick=()=>zoom(1.22);$('#out').onclick=()=>zoom(1/1.22);
-function zoom(n){if(cam){cam.zoom=Math.max(.27,Math.min(13,cam.zoom*n));cam.updateProjectionMatrix();requestDraw()}}
+function zoom(n){if(cam){stage.classList.add('custom');dragged=true;cam.zoom=Math.max(.27,Math.min(13,cam.zoom*n));cam.updateProjectionMatrix();requestDraw();record()}}
 $('#share').onclick=async()=>{
  if(location.protocol==='file:'){location.href='https://hw116-byte.github.io/backend-box/v20/skull/?'+new URL(locationForState()).hash.slice(1);return}
- try{await navigator.clipboard.writeText(locationForState());$('#share').textContent='Copied';setTimeout(()=>$('#share').textContent='Copy link',1700)}
+ try{await navigator.clipboard.writeText(locationForState());$('#notice').hidden=false;$('#notice').textContent='Link copied';clearTimeout(toast);toast=setTimeout(()=>$('#notice').hidden=true,1900)}
  catch{window.prompt('Copy this view',locationForState())}
 };
-if(location.protocol==='file:')$('#share').textContent='Open online';
+let toast;
+if(location.protocol==='file:'){$('#share span').textContent='Open online';$('#share').title='Open online';$('#share').setAttribute('aria-label','Open online')}
+function dismiss(menu,back=false){menu.open=false;if(back)menu.querySelector('summary').focus({preventScroll:true})}
+for(const panel of $$('.popup')){
+ panel.addEventListener('toggle',()=>{if(panel.open)for(const other of $$('.popup'))if(other!==panel)dismiss(other)});
+ panel.addEventListener('focusout',e=>{if(e.relatedTarget&&!panel.contains(e.relatedTarget))dismiss(panel)});
+ panel.addEventListener('click',e=>{if(e.target.closest('button,a'))dismiss(panel,!!e.target.closest('button'))})
+}
+document.addEventListener('pointerdown',e=>{for(const p of $$('.popup[open]'))if(!p.contains(e.target))dismiss(p)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const p of $$('.popup[open]'))dismiss(p,true)});
+$('#notes').addEventListener('toggle',()=>{
+ if(!$('#notes').open)return;
+ display();
+ const notes=$('#notes summary');if(notes.getBoundingClientRect().top>innerHeight*.60)notes.scrollIntoView({block:'start'})
+});
 function init(){
  scene=new T.Scene();cam=new T.OrthographicCamera(-60,60,45,-45,.1,1400);cam.up.set(0,0,1);
  renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
@@ -1924,7 +2063,8 @@ function init(){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  stage.prepend(renderer.domElement);renderer.domElement.setAttribute('aria-label','Rotate the 3D skull and enclosure. Scroll to zoom.');
  orbit=new OrbitControls(cam,renderer.domElement);orbit.zoomToCursor=true;orbit.screenSpacePanning=true;orbit.minZoom=.27;orbit.maxZoom=13;orbit.zoomSpeed=1.07;
- orbit.addEventListener('change',requestDraw);orbit.addEventListener('start',()=>{dragged=true});
+ orbit.addEventListener('change',requestDraw);orbit.addEventListener('start',()=>{dragged=true;stage.classList.add('custom')});
+ orbit.addEventListener('end',record);
  const sky=new T.HemisphereLight(0xf8fbff,0xded9d3,1.52);sky.position.set(0,0,1);scene.add(sky);
  const key=new T.DirectionalLight(0xfff7ed,2.06);key.position.set(-30,-57,168);key.target.position.set(29,14,2);scene.add(key,key.target);
  key.castShadow=true;key.shadow.mapSize.set(1536,1536);key.shadow.normalBias=.026;key.shadow.bias=-.00014;
@@ -2025,9 +2165,21 @@ function placeDetails(flip,q){
 
 fromURL();display(true);
 new ResizeObserver(resize).observe(stage);
+function restoreView(){
+ display(true);
+ if(initialCamera&&orbit){
+  stage.classList.add('custom');
+  const a=initialCamera;orbit.target.fromArray(a,3);cam.position.fromArray(a).normalize().multiplyScalar(370).add(orbit.target);
+  cam.zoom=a[6];dragged=true;cam.updateProjectionMatrix();orbit.update();initialCamera=null
+ }
+ draw();
+}
+function readLink(){stopPlay(false);initialCamera=null;fromURL();if(ready)restoreView()}
+window.addEventListener('hashchange',readLink);
+if(location.protocol!=='file:')window.addEventListener('popstate',readLink);
 async function start(){
  try{
-  init();display(true);await loadScan();ready=true;$('#loading').hidden=true;display(true);draw();
+  init();display(true);await loadScan();ready=true;$('#loading').hidden=true;restoreView();
   window.fitViewer={state:()=>({mode,view,lift,open,hide,original,clearShell,stack,ready,earlier,screws}),transform,poses,draw,diagram,model:body,flatBody,renderer,cam,mount,headSets,miscs,priorStrips}
  }catch(e){console.error(e);$('#loading').hidden=true;setView('section');$('#description').textContent='The 3D view could not load. The section and sliders are available. Open the comparison sheet for both views.'}
 }
