@@ -11,6 +11,9 @@
 <script defer src="v19/sheets.js?wing=10"></script>
 <script defer src="v19/model.js?wing=10"></script>
 <script defer src="v19/site.js?shape=roll5"></script>
+<style>.review-links{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap}.review-links #show-details{white-space:nowrap}.review-links .v20-jump,.bar-links .v20-jump{border:1px solid #92c5bd;background:#e8f6f2;color:#115852;white-space:nowrap;border-radius:5px;padding:4px 9px;font-weight:650}
+@media(max-width:1050px){.review-links{gap:6px}.review-links .v20-jump{padding:5px 7px;font-size:13px}}
+@media(max-width:640px){.bar-links{flex-wrap:wrap;justify-content:flex-end;gap:3px 10px}.bar-links .v20-jump{padding:3px 6px}header.bar a.brand{white-space:normal;max-width:47%}.review-links{gap:5px;flex-direction:column;align-items:flex-end}.review-links .v20-jump{font-size:12px;padding:3px 6px}.review-links #show-details{min-height:20px;padding:0;font-size:12px}}</style>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,7 +33,7 @@
 </svg>
 <header class="bar">
 <a class="brand" href="https://hw116-byte.github.io/4K-System/">4K neural recording · Backend Box</a>
-<div class="bar-links"><a href="https://hw116-byte.github.io/4K-System/"><b>System overview</b></a><a class="datasheet" href="https://hw116-byte.github.io/4K-System/datasheet/">Datasheet</a><a href="v17.html">V17 archive</a><a class="repo" href="https://github.com/hw116-byte/backend-box">GitHub files</a></div>
+<div class="bar-links"><a class="v20-jump" href="v20/#section">V20 flush snap <span aria-hidden="true">↗</span></a><a href="https://hw116-byte.github.io/4K-System/"><b>System overview</b></a><a class="datasheet" href="https://hw116-byte.github.io/4K-System/datasheet/">Datasheet</a><a href="v17.html">V17 archive</a><a class="repo" href="https://github.com/hw116-byte/backend-box">GitHub files</a></div>
 </header>
 <main>
 <div class="heading-row">
@@ -94,7 +97,7 @@
 <button data-v="step" aria-pressed="true">Step side down</button>
 <button data-v="flat" aria-pressed="false">Flat side down</button>
 </div>
-<button id="show-details">Technical view <i data-i="more"></i></button>
+<div class="review-links"><a class="v20-jump" href="v20/#section">V20 flush snap <span aria-hidden="true">↗</span></a><button id="show-details">Technical view <i data-i="more"></i></button></div>
 </div>
 <div class="toolbar">
 <div class="cluster sk-views" role="group" aria-label="Skull views">
